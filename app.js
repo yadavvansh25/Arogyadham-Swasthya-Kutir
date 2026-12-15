@@ -88,7 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
   try { initRasoeeMenu(); } catch (e) { console.warn('rasoee menu issue:', e); }
   try { initMealPlanModalListeners(); } catch (e) { console.warn('meal plan listeners issue:', e); }
   try { initActionDelegation(); } catch (e) { console.warn('action delegation issue:', e); }
-  try { initSanctuaryCarousels(); } catch (e) { console.warn('carousels init issue:', e); }
 
   // Ensure hero background video starts playing immediately without delay
   const heroVid = document.getElementById('heroVideo');
@@ -2845,15 +2844,15 @@ window.closeAuthModal = closeAuthModal;
 window.switchAuthTab = switchAuthTab;
 window.togglePasswordVisibility = togglePasswordVisibility;
 window.handleGoogleSignIn = typeof handleGoogleSignIn !== 'undefined' ? handleGoogleSignIn : () => {};
-window.handleEmailSignIn = handleEmailSignIn;
-window.handleEmailSignUp = handleEmailSignUp;
+window.handleEmailSignIn = typeof handleEmailSignIn !== 'undefined' ? handleEmailSignIn : () => {};
+window.handleEmailSignUp = typeof handleEmailSignUp !== 'undefined' ? handleEmailSignUp : () => {};
 window.handleCheckEmailVerification = typeof handleCheckEmailVerification !== 'undefined' ? handleCheckEmailVerification : () => {};
 window.handleResendVerificationEmail = typeof handleResendVerificationEmail !== 'undefined' ? handleResendVerificationEmail : () => {};
 window.handleSignOutFromVerify = typeof handleSignOutFromVerify !== 'undefined' ? handleSignOutFromVerify : () => {};
 window.openEmailVerificationGuardModal = typeof openEmailVerificationGuardModal !== 'undefined' ? openEmailVerificationGuardModal : () => {};
 window.closeEmailVerificationGuardModal = typeof closeEmailVerificationGuardModal !== 'undefined' ? closeEmailVerificationGuardModal : () => {};
 window.forgotPasswordNotice = typeof forgotPasswordNotice !== 'undefined' ? forgotPasswordNotice : () => {};
-window.handleAuthSubmit = handleEmailSignIn;
+window.handleAuthSubmit = window.handleEmailSignIn;
 window.sendPhoneOTP = typeof sendPhoneOTP !== 'undefined' ? sendPhoneOTP : () => {};
 window.verifyPhoneOTP = typeof verifyPhoneOTP !== 'undefined' ? verifyPhoneOTP : () => {};
 window.resendPhoneOTP = typeof resendPhoneOTP !== 'undefined' ? resendPhoneOTP : () => {};
@@ -2890,17 +2889,17 @@ window.openBookingDrawer = openBookingDrawer;
 window.closeBookingDrawer = closeBookingDrawer;
 window.openBookingCheckout = openBookingCheckout;
 window.closeBookingCheckout = closeBookingCheckout;
-window.adjustNights = adjustNights;
-window.applyPromoCode = applyPromoCode;
-window.handleReservationSubmit = handleReservationSubmit;
-window.handleDirectCheckout = handleDirectCheckout;
+window.adjustNights = typeof adjustNights !== 'undefined' ? adjustNights : () => {};
+window.applyPromoCode = typeof applyPromoCode !== 'undefined' ? applyPromoCode : () => {};
+window.handleReservationSubmit = typeof handleReservationSubmit !== 'undefined' ? handleReservationSubmit : () => {};
+window.handleDirectCheckout = typeof handleDirectCheckout !== 'undefined' ? handleDirectCheckout : () => {};
 window.openMenuModal = openMenuModal;
 window.closeMenuModal = closeMenuModal;
 window.showFacilityModal = showFacilityModal;
 window.closeFacilityModal = closeFacilityModal;
 window.switchDiningTab = switchDiningTab;
 window.clearDiningSearch = clearDiningSearch;
-window.filterDiningCategory = filterDiningCategory;
+window.filterDiningCategory = typeof filterDiningCategory !== 'undefined' ? filterDiningCategory : () => {};
 window.addToDiningCart = addToDiningCart;
 window.addDishToBill = addToDiningCart;
 window.addToOrder = addToDiningCart;
@@ -2911,9 +2910,9 @@ window.clearDiningBill = clearDiningCart;
 window.calculateDiningBill = calculateDiningBill;
 window.updateDiningBillUI = updateDiningBillUI;
 window.reserveTableWithOrder = reserveTableWithOrder;
-window.shareDiningWhatsApp = shareDiningWhatsApp;
+window.shareDiningWhatsApp = typeof shareDiningWhatsApp !== 'undefined' ? shareDiningWhatsApp : () => {};
 window.shareOrderOnWhatsApp = shareOrderOnWhatsApp;
-window.filterPasoeeCategory = filterPasoeeCategory;
+window.filterPasoeeCategory = typeof filterPasoeeCategory !== 'undefined' ? filterPasoeeCategory : () => {};
 window.addToPasoeeCart = addToPasoeeCart;
 window.addPasoeeToCart = addToPasoeeCart;
 window.changePasoeeQty = changePasoeeQty;
@@ -3003,170 +3002,6 @@ window.openMenuPdfModal = openMenuPdfModal;
 window.closeMenuPdfModal = closeMenuPdfModal;
 window.openMenuPageZoom = openMenuPageZoom;
 window.closeMenuPageZoom = closeMenuPageZoom;
-
-/* ================= REUSABLE CROSSFADE IMAGE CAROUSELS ================= */
-/**
- * Initializes all Sanctuary crossfade image carousels on the page with
- * previous/next controls, clickable indicator dots, touch swipe support,
- * and automatic 5-second rotation that resets on manual interaction.
- */
-function initSanctuaryCarousels() {
-  const sliders = document.querySelectorAll(
-    '[data-sanctuary-carousel], [data-suite-slider], #swasthyaKutirCardSlider, #panchvatiCardSlider, #aaharViharSlider, #panchvatiRasoiSlider'
-  );
-  if (!sliders.length) return;
-
-  const SLIDE_SELECTOR = '.swasthya-slide, .panchvati-slide, .aahar-slide, .rasoi-slide, .suite-slide, [data-carousel-slide]';
-  const DOT_SELECTOR = '.swasthya-dot, .panchvati-dot, .aahar-dot, .rasoi-dot, .suite-dot, [data-carousel-dot]';
-
-  function createArrowButton(direction) {
-    const isPrev = direction === 'prev';
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `sanctuary-carousel-arrow sanctuary-carousel-arrow--${isPrev ? 'prev' : 'next'}`;
-    btn.setAttribute(isPrev ? 'data-carousel-prev' : 'data-carousel-next', '');
-    btn.setAttribute('aria-label', isPrev ? 'Previous image' : 'Next image');
-    btn.innerHTML = isPrev
-      ? '<svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>'
-      : '<svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
-    return btn;
-  }
-
-  sliders.forEach((slider) => {
-    if (slider.dataset.carouselInit === '1') return;
-    slider.dataset.carouselInit = '1';
-
-    const slides = slider.querySelectorAll(SLIDE_SELECTOR);
-    if (slides.length < 2) return;
-
-    const dots = slider.querySelectorAll(DOT_SELECTOR);
-    const intervalTime = Number(slider.dataset.interval) || 5000;
-
-    let currentIndex = 0;
-    slides.forEach((slide, idx) => {
-      if (slide.classList.contains('opacity-100')) {
-        currentIndex = idx;
-      }
-    });
-
-    let timerId = null;
-
-    function syncSlides(nextIndex) {
-      const targetIndex = ((nextIndex % slides.length) + slides.length) % slides.length;
-      if (targetIndex === currentIndex) return;
-
-      slides[currentIndex].classList.remove('opacity-100', 'z-10');
-      slides[currentIndex].classList.add('opacity-0', 'z-0');
-      if (dots[currentIndex]) {
-        dots[currentIndex].classList.remove('bg-white', 'w-3.5');
-        dots[currentIndex].classList.add('bg-white/40', 'w-1.5');
-        dots[currentIndex].setAttribute('aria-current', 'false');
-      }
-
-      currentIndex = targetIndex;
-
-      slides[currentIndex].classList.remove('opacity-0', 'z-0');
-      slides[currentIndex].classList.add('opacity-100', 'z-10');
-      if (dots[currentIndex]) {
-        dots[currentIndex].classList.remove('bg-white/40', 'w-1.5');
-        dots[currentIndex].classList.add('bg-white', 'w-3.5');
-        dots[currentIndex].setAttribute('aria-current', 'true');
-      }
-    }
-
-    function resetTimer() {
-      if (timerId !== null) {
-        clearInterval(timerId);
-      }
-      timerId = setInterval(() => {
-        syncSlides(currentIndex + 1);
-      }, intervalTime);
-    }
-
-    function navigateTo(index) {
-      syncSlides(index);
-      resetTimer();
-    }
-
-    let prevBtn = slider.querySelector('[data-carousel-prev]');
-    let nextBtn = slider.querySelector('[data-carousel-next]');
-    if (!prevBtn) {
-      prevBtn = createArrowButton('prev');
-      slider.appendChild(prevBtn);
-    }
-    if (!nextBtn) {
-      nextBtn = createArrowButton('next');
-      slider.appendChild(nextBtn);
-    }
-
-    prevBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      navigateTo(currentIndex - 1);
-    });
-
-    nextBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      navigateTo(currentIndex + 1);
-    });
-
-    dots.forEach((dot, idx) => {
-      dot.classList.add('sanctuary-carousel-dot');
-      if (!dot.hasAttribute('role') && dot.tagName !== 'BUTTON') {
-        dot.setAttribute('role', 'button');
-      }
-      if (!dot.hasAttribute('tabindex') && dot.tagName !== 'BUTTON') {
-        dot.setAttribute('tabindex', '0');
-      }
-      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
-      dot.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
-
-      dot.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        navigateTo(idx);
-      });
-
-      dot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          e.stopPropagation();
-          navigateTo(idx);
-        }
-      });
-    });
-
-    // Touch swipe support for mobile/tablet usability
-    let touchStartX = 0;
-    let touchStartY = 0;
-    slider.addEventListener(
-      'touchstart',
-      (e) => {
-        if (!e.touches || !e.touches.length) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      },
-      { passive: true }
-    );
-    slider.addEventListener(
-      'touchend',
-      (e) => {
-        if (!e.changedTouches || !e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          navigateTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
-        }
-      },
-      { passive: true }
-    );
-
-    resetTimer();
-  });
-}
-
-window.initSanctuaryCarousels = initSanctuaryCarousels;
 
 
 

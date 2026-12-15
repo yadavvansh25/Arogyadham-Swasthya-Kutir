@@ -671,11 +671,12 @@ body {
 }
 
 /* ================= SANCTUARY IMAGE CAROUSEL CONTROLS ================= */
-.sanctuary-carousel-arrow {
+.slider-nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 25;
+  z-index: 30;
+  pointer-events: auto;
   width: 34px;
   height: 34px;
   border-radius: 9999px;
@@ -694,47 +695,50 @@ body {
 }
 
 @media (min-width: 640px) {
-  .sanctuary-carousel-arrow {
+  .slider-nav-btn {
     width: 36px;
     height: 36px;
   }
 }
 
-.sanctuary-carousel-arrow--prev {
+.slider-nav-prev {
   left: 0.75rem;
 }
 
-.sanctuary-carousel-arrow--next {
+.slider-nav-next {
   right: 0.75rem;
 }
 
-.sanctuary-carousel-arrow:hover {
+.slider-nav-btn:hover {
   background-color: #b98944;
   border-color: #b98944;
   transform: translateY(-50%) scale(1.08);
   box-shadow: 0 4px 14px rgba(185, 137, 68, 0.45);
 }
 
-.sanctuary-carousel-arrow:active {
+.slider-nav-btn:active {
   transform: translateY(-50%) scale(0.96);
 }
 
-.sanctuary-carousel-arrow:focus-visible {
+.slider-nav-btn:focus-visible {
   outline: 2px solid #dfc28d;
   outline-offset: 2px;
 }
 
-.sanctuary-carousel-arrow svg {
+.slider-nav-btn svg {
   width: 16px;
   height: 16px;
   pointer-events: none;
 }
 
+.slider-dot-btn,
 .sanctuary-carousel-dot {
   position: relative;
   cursor: pointer;
+  pointer-events: auto;
 }
 
+.slider-dot-btn::after,
 .sanctuary-carousel-dot::after {
   content: "";
   position: absolute;

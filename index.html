@@ -480,6 +480,79 @@
       font-size: 10.5px;
       background-color: rgba(20, 20, 20, 0.9);
     }
+
+    /* Sanctuary Image Slider Navigation Controls */
+    .slider-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      pointer-events: auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(12, 19, 31, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(223, 194, 141, 0.55);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 640px) {
+      .slider-nav-btn {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    .slider-nav-prev {
+      left: 0.75rem;
+    }
+
+    .slider-nav-next {
+      right: 0.75rem;
+    }
+
+    .slider-nav-btn:hover {
+      background-color: #b98944;
+      border-color: #b98944;
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 4px 14px rgba(185, 137, 68, 0.45);
+    }
+
+    .slider-nav-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    .slider-nav-btn:focus-visible {
+      outline: 2px solid #dfc28d;
+      outline-offset: 2px;
+    }
+
+    .slider-nav-btn svg {
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .slider-dot-btn {
+      position: relative;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .slider-dot-btn::after {
+      content: "";
+      position: absolute;
+      inset: -7px -2px;
+    }
   </style>
 </head>
 
@@ -774,13 +847,13 @@
 
                   <!-- Previous / Next Controls -->
                   <button type="button" data-carousel-prev aria-label="Previous image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--prev">
+                    class="slider-nav-btn slider-nav-prev">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
                   <button type="button" data-carousel-next aria-label="Next image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--next">
+                    class="slider-nav-btn slider-nav-next">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
@@ -788,11 +861,11 @@
 
                   <!-- Minimal Slider Indicators -->
                   <div
-                    class="absolute bottom-2.5 right-3 z-20 flex items-center space-x-1.5 bg-black/40 px-2 py-0.5 rounded-full backdrop-blur-sm">
-                    <span class="swasthya-dot w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="swasthya-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="swasthya-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="swasthya-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    class="absolute bottom-2.5 right-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/40 px-2 py-0.5 rounded-full backdrop-blur-sm">
+                    <span class="swasthya-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -889,24 +962,24 @@
 
                   <!-- Previous / Next Controls -->
                   <button type="button" data-carousel-prev aria-label="Previous image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--prev">
+                    class="slider-nav-btn slider-nav-prev">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
                   <button type="button" data-carousel-next aria-label="Next image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--next">
+                    class="slider-nav-btn slider-nav-next">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
                   </button>
 
                   <!-- Minimal Slider Dots Indicator -->
-                  <div class="absolute bottom-3 left-3 z-20 flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                    <span class="panchvati-dot w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="panchvati-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="panchvati-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="panchvati-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                  <div class="absolute bottom-3 left-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                    <span class="panchvati-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -1090,24 +1163,24 @@
 
                   <!-- Previous / Next Controls -->
                   <button type="button" data-carousel-prev aria-label="Previous image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--prev">
+                    class="slider-nav-btn slider-nav-prev">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
                   <button type="button" data-carousel-next aria-label="Next image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--next">
+                    class="slider-nav-btn slider-nav-next">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
                   </button>
 
                   <!-- Minimal Slider Dots Indicator -->
-                  <div class="absolute bottom-3 right-3 z-20 flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                    <span class="aahar-dot w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="aahar-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="aahar-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="aahar-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                  <div class="absolute bottom-3 right-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                    <span class="aahar-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -1180,13 +1253,13 @@
 
                   <!-- Previous / Next Controls -->
                   <button type="button" data-carousel-prev aria-label="Previous image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--prev">
+                    class="slider-nav-btn slider-nav-prev">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
                   <button type="button" data-carousel-next aria-label="Next image"
-                    class="sanctuary-carousel-arrow sanctuary-carousel-arrow--next">
+                    class="slider-nav-btn slider-nav-next">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
@@ -1194,11 +1267,11 @@
 
                   <!-- Minimal Slider Dots Indicator -->
                   <div
-                    class="absolute bottom-3 right-3 z-20 flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                    <span class="rasoi-dot w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="rasoi-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="rasoi-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="rasoi-dot w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    class="absolute bottom-3 right-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                    <span class="rasoi-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -2961,6 +3034,145 @@
         const r2Html = ROW2_REVIEWS.map(createCard).join("");
         row1El.innerHTML = r1Html + r1Html;
         row2El.innerHTML = r2Html + r2Html;
+      }
+    })();
+  </script>
+
+  <!-- Self-Contained Sanctuary Crossfade Carousel Engine -->
+  <script>
+    (function () {
+      function initAllSliders() {
+        var containers = document.querySelectorAll(
+          '[data-sanctuary-carousel], #swasthyaKutirCardSlider, #panchvatiCardSlider, #aaharViharSlider, #panchvatiRasoiSlider, [data-suite-slider]'
+        );
+        if (!containers.length) return;
+
+        containers.forEach(function (slider) {
+          if (slider.dataset.carouselBound === '1') return;
+          slider.dataset.carouselBound = '1';
+
+          var slides = slider.querySelectorAll('img');
+          if (slides.length < 2) return;
+
+          var dots = slider.querySelectorAll('.swasthya-dot, .panchvati-dot, .aahar-dot, .rasoi-dot, .suite-dot, .slider-dot-btn');
+          var prevBtn = slider.querySelector('.slider-nav-prev, [data-carousel-prev]');
+          var nextBtn = slider.querySelector('.slider-nav-next, [data-carousel-next]');
+          var intervalMs = Number(slider.getAttribute('data-interval')) || 5000;
+
+          var currentIndex = 0;
+          for (var i = 0; i < slides.length; i++) {
+            if (slides[i].classList.contains('opacity-100')) {
+              currentIndex = i;
+              break;
+            }
+          }
+
+          var timerId = null;
+
+          function showSlide(nextIndex) {
+            var target = ((nextIndex % slides.length) + slides.length) % slides.length;
+            if (target === currentIndex) return;
+
+            slides[currentIndex].classList.remove('opacity-100', 'z-10');
+            slides[currentIndex].classList.add('opacity-0', 'z-0');
+            if (dots[currentIndex]) {
+              dots[currentIndex].classList.remove('bg-white', 'w-3.5');
+              dots[currentIndex].classList.add('bg-white/40', 'w-1.5');
+              dots[currentIndex].setAttribute('aria-current', 'false');
+            }
+
+            currentIndex = target;
+
+            slides[currentIndex].classList.remove('opacity-0', 'z-0');
+            slides[currentIndex].classList.add('opacity-100', 'z-10');
+            if (dots[currentIndex]) {
+              dots[currentIndex].classList.remove('bg-white/40', 'w-1.5');
+              dots[currentIndex].classList.add('bg-white', 'w-3.5');
+              dots[currentIndex].setAttribute('aria-current', 'true');
+            }
+          }
+
+          function resetAutoSlide() {
+            if (timerId !== null) {
+              clearInterval(timerId);
+            }
+            timerId = setInterval(function () {
+              showSlide(currentIndex + 1);
+            }, intervalMs);
+          }
+
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              showSlide(currentIndex - 1);
+              resetAutoSlide();
+            });
+          }
+
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              showSlide(currentIndex + 1);
+              resetAutoSlide();
+            });
+          }
+
+          dots.forEach(function (dot, idx) {
+            dot.classList.add('slider-dot-btn');
+            if (dot.tagName !== 'BUTTON') {
+              dot.setAttribute('role', 'button');
+              dot.setAttribute('tabindex', '0');
+            }
+            dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+            dot.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
+
+            dot.addEventListener('click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              showSlide(idx);
+              resetAutoSlide();
+            });
+
+            dot.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                showSlide(idx);
+                resetAutoSlide();
+              }
+            });
+          });
+
+          // Mobile swipe support
+          var touchStartX = 0;
+          var touchStartY = 0;
+          slider.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches.length) {
+              touchStartX = e.touches[0].clientX;
+              touchStartY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+          slider.addEventListener('touchend', function (e) {
+            if (e.changedTouches && e.changedTouches.length) {
+              var dx = e.changedTouches[0].clientX - touchStartX;
+              var dy = e.changedTouches[0].clientY - touchStartY;
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                showSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+                resetAutoSlide();
+              }
+            }
+          }, { passive: true });
+
+          resetAutoSlide();
+        });
+      }
+
+      if (document.readyState !== 'loading') {
+        initAllSliders();
+      } else {
+        document.addEventListener('DOMContentLoaded', initAllSliders);
       }
     })();
   </script>
