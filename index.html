@@ -1531,7 +1531,7 @@
 
           <!-- Hanging Frames Track -->
           <div id="prTrack"
-            class="relative flex items-start justify-start md:justify-center gap-6 sm:gap-8 lg:gap-10 pt-8 min-w-max md:min-w-0 px-4">
+            class="relative flex items-start justify-start md:justify-center gap-5 sm:gap-6 lg:gap-7 pt-8 min-w-max md:min-w-0 px-4">
             <!-- Frames injected via Vanilla JS -->
           </div>
         </div>
@@ -2331,7 +2331,7 @@
     <div id="prModalDialog"
       class="relative z-10 grid w-full max-w-4xl max-h-[90dvh] overflow-y-auto items-center gap-6 sm:gap-8 md:grid-cols-2 bg-[#FAF8F5] p-5 sm:p-10 rounded-sm shadow-2xl border border-sanctuaryGold/30 transition-all duration-300 transform opacity-0 scale-95">
       <!-- Left: 3D Flippable Frame -->
-      <div class="pr-flip-scene w-full aspect-[4/5] max-w-[320px] mx-auto cursor-pointer" id="prFlipScene"
+      <div class="pr-flip-scene w-full aspect-[4/3] max-w-[400px] mx-auto cursor-pointer" id="prFlipScene"
         title="Click frame to flip Front / Back">
         <div id="prFlipCard" class="pr-flip-card relative w-full h-full">
           <!-- Front Face -->
@@ -2889,16 +2889,16 @@
         <!-- Swing Unit Container (Hanging Wires + Picture Lamp + Framed Print) -->
         <div class="pr-swing-unit flex flex-col items-center" style="--base-tilt: ${initialTilt}deg;">
           <!-- Hanging Steel Wires -->
-          <svg aria-hidden="true" class="w-32 h-7 overflow-visible pointer-events-none" viewBox="0 0 128 28">
-            <line x1="64" y1="0" x2="26" y2="28" stroke="#6b7280" stroke-width="1" stroke-opacity="0.65" />
-            <line x1="64" y1="0" x2="102" y2="28" stroke="#6b7280" stroke-width="1" stroke-opacity="0.65" />
+          <svg aria-hidden="true" class="w-40 h-7 overflow-visible pointer-events-none" viewBox="0 0 160 28">
+            <line x1="80" y1="0" x2="32" y2="28" stroke="#6b7280" stroke-width="1" stroke-opacity="0.65" />
+            <line x1="80" y1="0" x2="128" y2="28" stroke="#6b7280" stroke-width="1" stroke-opacity="0.65" />
           </svg>
 
           <!-- Brass Picture Lamp Hood -->
-          <div aria-hidden="true" class="w-20 h-2 rounded-full bg-gradient-to-r from-amber-700 via-amber-400 to-amber-700 shadow-md -mb-1 z-20 transition-transform duration-300 group-hover:scale-105 pointer-events-none"></div>
+          <div aria-hidden="true" class="w-24 h-2 rounded-full bg-gradient-to-r from-amber-700 via-amber-400 to-amber-700 shadow-md -mb-1 z-20 transition-transform duration-300 group-hover:scale-105 pointer-events-none"></div>
 
           <!-- Framed Print Body -->
-          <div class="pr-frame-body relative w-44 sm:w-48 aspect-[4/5] bg-white transition-all duration-500 ease-out group-hover:shadow-2xl ${frameClass} ${item.mat ? 'pr-mat' : ''}">
+          <div class="pr-frame-body relative w-56 sm:w-64 aspect-[4/3] bg-white transition-all duration-500 ease-out group-hover:shadow-2xl ${frameClass} ${item.mat ? 'pr-mat' : ''}">
             <div class="relative w-full h-full overflow-hidden bg-gray-100">
               <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none" />
               <!-- Warm Gallery Spotlight Cone -->
