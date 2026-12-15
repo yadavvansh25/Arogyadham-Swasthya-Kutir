@@ -179,29 +179,43 @@
       font-size: 10.5px;
       background-color: rgba(20, 20, 20, 0.9);
     }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    @keyframes mobileDrawerOpen {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #mobile-nav-menu:not(.hidden) {
+      animation: mobileDrawerOpen 0.22s ease-out;
+    }
   </style>
 </head>
-<body class="bg-sanctuaryIvory text-sanctuaryDark font-sans antialiased selection:bg-sanctuaryGold selection:text-white min-h-screen flex flex-col justify-between pt-20 overflow-x-hidden">
+<body class="bg-sanctuaryIvory text-sanctuaryDark font-sans antialiased selection:bg-sanctuaryGold selection:text-white min-h-screen flex flex-col justify-between pt-20 overflow-x-hidden max-w-full">
 
   <!-- ================= 1. STREAMLINED TOP NAVIGATION (HERITAGE SANCTUARY STYLE) ================= -->
   <header id="sanctuary-nav" class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b border-white/10 text-white transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 lg:gap-6">
 
       <!-- LEFT: EXACT FLAME EMBLEM & BRAND TYPOGRAPHY -->
-      <a href="./index.html" class="flex items-center gap-3.5 md:gap-4 group shrink-0" aria-label="Arogyadham Swasthya Kutir">
+      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3.5 md:gap-4 group shrink-0 min-w-0" aria-label="Arogyadham Swasthya Kutir">
         <!-- THE REFINED SOLID-BLACK BOXED EMBLEM (EXACT SAME LOGO AS IMAGE) -->
-        <div class="relative flex items-center justify-center w-[52px] h-[52px] md:w-14 md:h-14 bg-black shrink-0 shadow-2xl rounded-sm transition-all duration-300 group-hover:scale-105 overflow-hidden">
+        <div class="relative flex items-center justify-center w-11 h-11 sm:w-[52px] sm:h-[52px] md:w-14 md:h-14 bg-black shrink-0 shadow-2xl rounded-sm transition-all duration-300 group-hover:scale-105 overflow-hidden">
           <img src="./assets/images/logo.png" alt="Arogyadham Swasthya Kutir Emblem" class="w-full h-full object-contain" />
         </div>
 
         <!-- THE BRAND TYPOGRAPHY -->
-        <div class="flex flex-col select-none justify-center">
+        <div class="flex flex-col select-none justify-center min-w-0">
           <!-- Uppercase Luxury Serif "AROGYADHAM" -->
-          <span class="text-base sm:text-lg md:text-[23px] font-cinzel tracking-[0.16em] text-white font-medium transition-colors duration-300 group-hover:text-sanctuaryGold leading-none mb-1 md:mb-1.5">
+          <span class="text-[15px] sm:text-lg md:text-[23px] font-cinzel tracking-[0.14em] sm:tracking-[0.16em] text-white font-medium transition-colors duration-300 group-hover:text-sanctuaryGold leading-none mb-1 md:mb-1.5 truncate">
             AROGYADHAM
           </span>
           <!-- Sub-brand label "SWASTHYA KUTIR" in gold with high letter-spacing -->
-          <span class="text-[9px] sm:text-[10px] md:text-[10.5px] font-serif tracking-[0.24em] font-medium text-sanctuaryGold uppercase leading-none">
+          <span class="text-[8.5px] sm:text-[10px] md:text-[10.5px] font-serif tracking-[0.2em] sm:tracking-[0.24em] font-medium text-sanctuaryGold uppercase leading-none truncate">
             SWASTHYA KUTIR
           </span>
         </div>
@@ -232,13 +246,13 @@
       </nav>
 
       <!-- ZONE 3: RIGHT UTILITIES (EQUAL SPACING & EXACT ALIGNMENT) -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <!-- Instagram Button -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Instagram Button (Desktop & Tablet >= 640px; inside drawer on mobile) -->
         <a 
           href="https://www.instagram.com/arogyadham_swasthya_kutir?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw==" 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="flex items-center justify-center w-9 h-9 rounded-sm bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md transition-all duration-300 hover:scale-105 hover:opacity-90"
+          class="hidden sm:flex items-center justify-center w-9 h-9 rounded-sm bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md transition-all duration-300 hover:scale-105 hover:opacity-90"
           title="Follow us on Instagram"
           aria-label="Instagram"
         >
@@ -252,7 +266,7 @@
           href="https://wa.me/917670265334?text=Namaste%2C%20I%20would%20like%20to%20enquire%20about%20stay%20and%20wellness%20packages%20at%20Arogyadham%20Swasthya%20Kutir." 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="flex items-center justify-center w-9 h-9 rounded-sm bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-md transition-all duration-300 hover:scale-105"
+          class="flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-md transition-all duration-300 hover:scale-105 shrink-0"
           title="Chat on WhatsApp"
           aria-label="WhatsApp"
         >
@@ -264,7 +278,7 @@
         <!-- Direct Call Dialer Button (Square, White Background, Black Phone Icon) -->
         <a 
           href="tel:+917670265334" 
-          class="flex items-center justify-center w-9 h-9 rounded-sm bg-white hover:bg-gray-100 border border-gray-300 text-black shadow-md transition-all duration-300 hover:scale-105 shrink-0"
+          class="flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-white hover:bg-gray-100 border border-gray-300 text-black shadow-md transition-all duration-300 hover:scale-105 shrink-0"
           title="Call Reception: +91 76702 65334"
           aria-label="Call Reception"
         >
@@ -273,11 +287,11 @@
           </svg>
         </a>
 
-        <!-- BOOK A STAY Button with GA4 Tracking -->
+        <!-- BOOK A STAY Button (Desktop & Tablet >= 640px; inside drawer on mobile) -->
         <a 
           href="./index.html#booking-widget" 
           onclick="gtag('event', 'click_book_stay', {'event_category': 'CTA'});"
-          class="sanctuary-interactive-btn sanctuary-btn-nav whitespace-nowrap"
+          class="hidden sm:inline-flex sanctuary-interactive-btn sanctuary-btn-nav whitespace-nowrap"
         >
           <span class="sanctuary-btn-dot" aria-hidden="true"></span>
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
@@ -289,7 +303,7 @@
 
         <!-- Mobile Hamburger Icon (< 1024px) -->
         <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
-          class="lg:hidden flex items-center justify-center w-9 h-9 text-white hover:text-sanctuaryGold transition-colors" aria-label="Toggle Menu">
+          class="lg:hidden flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 text-white hover:text-sanctuaryGold transition-colors shrink-0" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav-menu">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
@@ -297,49 +311,52 @@
     </div>
 
     <!-- MOBILE RESPONSIVE DRAWER (< 1024px) -->
-    <div id="mobile-nav-menu" class="hidden lg:hidden bg-black/95 backdrop-blur-xl border-t border-white/10 px-6 py-6 space-y-4 text-xs uppercase tracking-[0.18em] text-white font-medium shadow-2xl">
-      <div class="flex flex-col space-y-3 pb-3 border-b border-white/10">
-        <a href="./swasthya-kutir.html#mandakini" onclick="toggleMobileMenu(true);" class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+    <div id="mobile-nav-menu" class="hidden lg:hidden bg-black/95 backdrop-blur-xl border-t border-white/10 px-6 py-6 space-y-4 text-xs uppercase tracking-[0.18em] text-white font-medium shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
+      <div class="flex flex-col space-y-1 pb-3 border-b border-white/10">
+        <a href="./swasthya-kutir.html#mandakini" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Mandakini Cottage</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
-        <a href="./swasthya-kutir.html#paishwani" onclick="toggleMobileMenu(true);" class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+        <a href="./swasthya-kutir.html#paishwani" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Paishwani Cottage</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
-        <a href="./swasthya-kutir.html#vaidehi" onclick="toggleMobileMenu(true);" class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+        <a href="./swasthya-kutir.html#vaidehi" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Vaidehi Suite &amp; Twin</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
-        <a href="./panchvati.html" onclick="toggleMobileMenu(true);" class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+        <a href="./panchvati.html" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Panchwati Wing</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
-        <a href="./aahar-vihar-menu.html" onclick="toggleMobileMenu(true);" class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+        <a href="./aahar-vihar-menu.html" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Aahar-Vihar Menu</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
-        <a href="./panchvati-pasoee-menu.html" onclick="toggleMobileMenu(true);" class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+        <a href="./panchvati-pasoee-menu.html" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Panchvati Pasoee Menu</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
-        <a href="./index.html#services-section" onclick="toggleMobileMenu(true);" class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between">
+        <a href="./index.html#services-section" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between">
           <span>Campus Services</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
       </div>
 
-      <!-- Direct Tap-to-Call in Mobile Drawer -->
-      <div class="pt-2">
-        <a href="tel:+917670265334" class="w-full flex items-center justify-center space-x-2 text-xs font-semibold text-white hover:text-sanctuaryGold tracking-wider transition-colors border border-white/20 hover:border-sanctuaryGold py-3 rounded-sm bg-black/40">
+      <!-- Direct Tap-to-Call & Instagram in Mobile Drawer -->
+      <div class="pt-2 space-y-2.5">
+        <a href="tel:+917670265334" class="w-full min-h-[44px] flex items-center justify-center space-x-2 text-xs font-semibold text-white hover:text-sanctuaryGold tracking-wider transition-colors border border-white/20 hover:border-sanctuaryGold py-3 rounded-sm bg-black/40">
           <i data-lucide="phone-call" class="w-4 h-4 text-sanctuaryGold"></i>
           <span>DIRECT CALL: +91 76702 65334</span>
+        </a>
+        <a href="https://www.instagram.com/arogyadham_swasthya_kutir?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] flex items-center justify-center space-x-2 text-xs font-semibold text-white tracking-wider transition-opacity hover:opacity-90 py-3 rounded-sm bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]">
+          <span>FOLLOW ON INSTAGRAM</span>
         </a>
       </div>
 
       <!-- Book a Stay Button in Mobile Drawer -->
       <div class="pt-1">
-        <button type="button" onclick="window.location.href='./index.html#rooms-section'; toggleMobileMenu(true);" class="w-full sanctuary-interactive-btn">
+        <button type="button" onclick="window.location.href='./index.html#rooms-section'; toggleMobileMenu(true);" class="w-full min-h-[44px] sanctuary-interactive-btn justify-center">
           <span class="sanctuary-btn-dot" aria-hidden="true"></span>
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
           <span class="sanctuary-btn-label-hover">
@@ -352,7 +369,7 @@
   </header>
 
   <!-- BANNER & NOTICE -->
-  <section class="bg-white border-b border-sanctuaryBorder py-12 px-4 sm:px-6 lg:px-8 text-center">
+  <section class="bg-white border-b border-sanctuaryBorder py-10 sm:py-12 px-4 sm:px-6 lg:px-8 text-center">
     <div class="max-w-4xl mx-auto space-y-3">
       <span class="text-xs uppercase tracking-[0.25em] text-sanctuaryGold font-bold">SATVIK GASTRONOMY</span>
       <h1 class="font-cinzel tracking-[0.16em] text-2xl sm:text-4xl text-gray-900 uppercase font-bold">
@@ -394,10 +411,10 @@
             type="text" 
             placeholder="Search Satvik dishes (e.g. Paratha, Dosa, Paneer, Kheer, Biryani)..."
             oninput="handleSearch(this.value)"
-            class="w-full h-11 pl-10 pr-9 bg-white border border-sanctuaryBorder focus:border-sanctuaryGold text-xs text-sanctuaryDark rounded-sm outline-none transition-colors shadow-sm"
+            class="w-full h-11 pl-10 pr-11 bg-white border border-sanctuaryBorder focus:border-sanctuaryGold text-base sm:text-xs text-sanctuaryDark rounded-sm outline-none transition-colors shadow-sm"
           />
           <i data-lucide="search" class="w-4 h-4 text-sanctuaryGold absolute left-3.5 top-3.5"></i>
-          <button id="search-clear-btn" onclick="clearSearch()" class="hidden absolute right-3 top-3.5 text-gray-400 hover:text-sanctuaryDark">
+          <button id="search-clear-btn" onclick="clearSearch()" aria-label="Clear Search" class="hidden absolute right-0.5 top-0.5 w-10 h-10 flex items-center justify-center text-gray-400 hover:text-sanctuaryDark">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -415,22 +432,22 @@
       <!-- Bottom Row: Sticky Jump Navigation Pills -->
       <div class="flex items-center space-x-2 overflow-x-auto py-1 scrollbar-none border-t border-sanctuaryBorder/50 pt-2.5">
         <span class="text-[11px] uppercase font-bold tracking-widest text-sanctuaryGold shrink-0 mr-1">Jump to:</span>
-        <a href="#section-breakfast" class="jump-pill px-3.5 py-1.5 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
+        <a href="#section-breakfast" class="jump-pill min-h-[44px] inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
           Breakfast
         </a>
-        <a href="#section-starters" class="jump-pill px-3.5 py-1.5 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
+        <a href="#section-starters" class="jump-pill min-h-[44px] inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
           Starters &amp; Soups
         </a>
-        <a href="#section-millets" class="jump-pill px-3.5 py-1.5 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
+        <a href="#section-millets" class="jump-pill min-h-[44px] inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
           Millet Delights
         </a>
-        <a href="#section-mains" class="jump-pill px-3.5 py-1.5 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
+        <a href="#section-mains" class="jump-pill min-h-[44px] inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
           Royal Mains
         </a>
-        <a href="#section-breads-rice" class="jump-pill px-3.5 py-1.5 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
+        <a href="#section-breads-rice" class="jump-pill min-h-[44px] inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
           Breads &amp; Rice
         </a>
-        <a href="#section-desserts" class="jump-pill px-3.5 py-1.5 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
+        <a href="#section-desserts" class="jump-pill min-h-[44px] inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-sm border border-sanctuaryBorder bg-white text-sanctuaryDark hover:border-sanctuaryGold hover:text-sanctuaryGold hover:bg-sanctuaryIvory transition-all whitespace-nowrap shadow-sm">
           Desserts &amp; Beverages
         </a>
       </div>
@@ -439,9 +456,7 @@
   </section>
 
   <!-- MASTER SECTION CONTAINER -->
-  <main id="menu-sections-container" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full space-y-16">
-    <!-- Populated dynamically section-wise by JavaScript -->
-  </main>
+  <main id="menu-sections-container" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex-grow w-full space-y-12 sm:space-y-16">
     <!-- Populated dynamically section-wise by JavaScript -->
   </main>
 
@@ -460,7 +475,7 @@
   </div>
 
   <!-- ================= SANCTUARY LUXURY FOOTER ================= -->
-  <footer class="bg-sanctuaryNavy text-white/70 py-16 text-xs mt-16 border-t border-sanctuaryGold/20">
+  <footer class="bg-sanctuaryNavy text-white/70 py-12 sm:py-16 text-xs mt-12 sm:mt-16 border-t border-sanctuaryGold/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
 
@@ -514,7 +529,7 @@
             </p>
           </div>
           <div class="pt-2">
-            <a href="./index.html#rooms-section" class="btn-sanctuary-primary inline-flex items-center justify-center py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer bg-sanctuaryGold hover:bg-sanctuaryGoldHover text-white rounded-sm">
+            <a href="./index.html#rooms-section" class="btn-sanctuary-primary min-h-[44px] inline-flex items-center justify-center py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer bg-sanctuaryGold hover:bg-sanctuaryGoldHover text-white rounded-sm">
               Book a Stay
             </a>
           </div>
@@ -1766,13 +1781,16 @@
 
     function toggleMobileMenu(forceClose = false) {
       const menu = document.getElementById('mobile-nav-menu');
+      const btn = document.getElementById('mobile-menu-btn');
       if (menu) {
         if (forceClose === true) {
           menu.classList.add('hidden');
         } else {
           menu.classList.toggle('hidden');
         }
-        document.body.style.overflow = menu.classList.contains('hidden') ? '' : 'hidden';
+        const isClosed = menu.classList.contains('hidden');
+        document.body.style.overflow = isClosed ? '' : 'hidden';
+        if (btn) btn.setAttribute('aria-expanded', isClosed ? 'false' : 'true');
       }
     }
 

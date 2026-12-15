@@ -121,6 +121,32 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* Wellness 3D Coverflow Stage */
+    #wellnessCoverflow {
+      --cf-card: clamp(220px, 68vw, 300px);
+    }
+
+    @media (min-width: 640px) {
+      #wellnessCoverflow {
+        --cf-card: clamp(240px, 28vw, 310px);
+      }
+    }
+
+    #cfDots button {
+      position: relative;
+    }
+
+    #cfDots button::after {
+      content: "";
+      position: absolute;
+      inset: -12px -8px;
+    }
+
     .cf-stage {
       perspective: calc(var(--cf-card) * 3);
       touch-action: pan-y;
@@ -488,8 +514,8 @@
       transform: translateY(-50%);
       z-index: 30;
       pointer-events: auto;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
@@ -505,19 +531,22 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    @media (min-width: 640px) {
-      .slider-nav-btn {
-        width: 36px;
-        height: 36px;
-      }
-    }
-
     .slider-nav-prev {
-      left: 0.75rem;
+      left: 0.5rem;
     }
 
     .slider-nav-next {
-      right: 0.75rem;
+      right: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .slider-nav-prev {
+        left: 0.75rem;
+      }
+
+      .slider-nav-next {
+        right: 0.75rem;
+      }
     }
 
     .slider-nav-btn:hover {
@@ -553,6 +582,31 @@
       position: absolute;
       inset: -7px -2px;
     }
+
+    @keyframes mobileDrawerOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #mobile-nav-menu:not(.hidden) {
+      animation: mobileDrawerOpen 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .pr-stage-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pr-stage-scroll::-webkit-scrollbar {
+      display: none;
+    }
   </style>
 </head>
 
@@ -562,28 +616,28 @@
   <!-- ================= 1. STREAMLINED TOP NAVIGATION (HERITAGE SANCTUARY STYLE) ================= -->
   <header id="sanctuary-nav"
     class="fixed top-0 left-0 right-0 z-50 bg-black/60 backdrop-blur-md border-b border-white/10 text-white transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
 
       <!-- LEFT: EXACT FLAME EMBLEM & BRAND TYPOGRAPHY -->
-      <a href="./index.html" class="flex items-center gap-3.5 md:gap-4 group shrink-0"
+      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3.5 md:gap-4 group shrink-0 min-w-0"
         aria-label="Arogyadham Swasthya Kutir">
         <!-- THE REFINED SOLID-BLACK BOXED EMBLEM (EXACT SAME LOGO AS IMAGE) -->
         <div
-          class="relative flex items-center justify-center w-[52px] h-[52px] md:w-14 md:h-14 bg-black shrink-0 shadow-2xl rounded-sm transition-all duration-300 group-hover:scale-105 overflow-hidden">
+          class="relative flex items-center justify-center w-11 h-11 sm:w-[52px] sm:h-[52px] md:w-14 md:h-14 bg-black shrink-0 shadow-2xl rounded-sm transition-all duration-300 group-hover:scale-105 overflow-hidden">
           <img src="./assets/images/logo.png" alt="Arogyadham Swasthya Kutir Emblem"
             class="w-full h-full object-contain" />
         </div>
 
         <!-- THE BRAND TYPOGRAPHY -->
-        <div class="flex flex-col select-none justify-center">
+        <div class="flex flex-col select-none justify-center min-w-0">
           <!-- Uppercase Luxury Serif "AROGYADHAM" -->
           <span
-            class="text-base sm:text-lg md:text-[23px] font-cinzel tracking-[0.16em] text-white font-medium transition-colors duration-300 group-hover:text-sanctuaryGold leading-none mb-1 md:mb-1.5">
+            class="text-[15px] sm:text-lg md:text-[23px] font-cinzel tracking-[0.14em] sm:tracking-[0.16em] text-white font-medium transition-colors duration-300 group-hover:text-sanctuaryGold leading-none mb-1 md:mb-1.5 truncate">
             AROGYADHAM
           </span>
           <!-- Sub-brand label "SWASTHYA KUTIR" in gold with high letter-spacing -->
           <span
-            class="text-[9px] sm:text-[10px] md:text-[10.5px] font-serif tracking-[0.24em] font-medium text-sanctuaryGold uppercase leading-none">
+            class="text-[8.5px] sm:text-[10px] md:text-[10.5px] font-serif tracking-[0.22em] sm:tracking-[0.24em] font-medium text-sanctuaryGold uppercase leading-none">
             SWASTHYA KUTIR
           </span>
         </div>
@@ -638,11 +692,11 @@
       </nav>
 
       <!-- ZONE 3: RIGHT UTILITIES (EQUAL SPACING & EXACT ALIGNMENT) -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 ml-4 xl:ml-8">
-        <!-- Instagram Button -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 ml-2 sm:ml-4 xl:ml-8">
+        <!-- Instagram Button (Hidden < 640px; available inside Mobile Drawer) -->
         <a href="https://www.instagram.com/arogyadham_swasthya_kutir?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw=="
           target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center w-9 h-9 rounded-sm bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md transition-all duration-300 hover:scale-105 hover:opacity-90"
+          class="hidden sm:flex items-center justify-center w-9 h-9 rounded-sm bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md transition-all duration-300 hover:scale-105 hover:opacity-90"
           title="Follow us on Instagram" aria-label="Instagram">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path
@@ -653,7 +707,7 @@
         <!-- WhatsApp Button -->
         <a href="https://wa.me/917670265334?text=Namaste%2C%20I%20would%20like%20to%20enquire%20about%20stay%20and%20wellness%20packages%20at%20Arogyadham%20Swasthya%20Kutir."
           target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center w-9 h-9 rounded-sm bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-md transition-all duration-300 hover:scale-105"
+          class="flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-md transition-all duration-300 hover:scale-105 shrink-0"
           title="Chat on WhatsApp" aria-label="WhatsApp">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
             <path
@@ -663,7 +717,7 @@
 
         <!-- Direct Call Dialer Button (Square, White Background, Black Phone Icon) -->
         <a href="tel:+917670265334"
-          class="flex items-center justify-center w-9 h-9 rounded-sm bg-white hover:bg-gray-100 border border-gray-300 text-black shadow-md transition-all duration-300 hover:scale-105 shrink-0"
+          class="flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-white hover:bg-gray-100 border border-gray-300 text-black shadow-md transition-all duration-300 hover:scale-105 shrink-0"
           title="Call Reception: +91 76702 65334" aria-label="Call Reception">
           <svg class="w-4 h-4 fill-none stroke-black" stroke-width="2.2" viewBox="0 0 24 24" stroke-linecap="round"
             stroke-linejoin="round">
@@ -673,11 +727,11 @@
           </svg>
         </a>
 
-        <!-- BOOK A STAY Button with GA4 Tracking -->
+        <!-- BOOK A STAY Button with GA4 Tracking (Hidden < 640px; inside Mobile Drawer & Hero) -->
         <button
           type="button"
           onclick="gtag('event', 'click_book_stay', {'event_category': 'CTA'}); openBookingDrawer('Mandakini Royal Suite', 12000)"
-          class="sanctuary-interactive-btn sanctuary-btn-nav whitespace-nowrap">
+          class="hidden sm:inline-flex sanctuary-interactive-btn sanctuary-btn-nav whitespace-nowrap">
           <span class="sanctuary-btn-dot" aria-hidden="true"></span>
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
           <span class="sanctuary-btn-label-hover">
@@ -688,8 +742,8 @@
 
         <!-- Mobile Hamburger Icon (< 1024px) -->
         <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
-          class="lg:hidden flex items-center justify-center w-9 h-9 text-white hover:text-sanctuaryGold transition-colors"
-          aria-label="Toggle Menu">
+          class="lg:hidden flex items-center justify-center w-11 h-11 text-white hover:text-sanctuaryGold transition-colors shrink-0"
+          aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav-menu">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
@@ -698,58 +752,64 @@
 
     <!-- MOBILE RESPONSIVE DRAWER (< 1024px) -->
     <div id="mobile-nav-menu"
-      class="hidden lg:hidden bg-black/95 backdrop-blur-xl border-t border-white/10 px-6 py-6 space-y-4 text-xs uppercase tracking-[0.18em] text-white font-medium shadow-2xl">
-      <div class="flex flex-col space-y-3 pb-3 border-b border-white/10">
+      class="hidden lg:hidden bg-black/95 backdrop-blur-xl border-t border-white/10 px-5 py-5 space-y-4 text-xs uppercase tracking-[0.18em] text-white font-medium shadow-2xl max-h-[calc(100vh-5rem)] max-h-[calc(100dvh-5rem)] overflow-y-auto transition-all duration-300">
+      <div class="flex flex-col space-y-1 pb-3 border-b border-white/10">
         <a href="./swasthya-kutir.html#mandakini" onclick="toggleMobileMenu(true);"
-          class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Mandakini Cottage</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
         <a href="./swasthya-kutir.html#paishwani" onclick="toggleMobileMenu(true);"
-          class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Paishwani Cottage</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
         <a href="./swasthya-kutir.html#vaidehi" onclick="toggleMobileMenu(true);"
-          class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Vaidehi Suite &amp; Twin</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
         <a href="./panchvati.html" onclick="toggleMobileMenu(true);"
-          class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Panchwati Wing</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
         <a href="./aahar-vihar-menu.html" onclick="toggleMobileMenu(true);"
-          class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Aahar-Vihar Menu</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
-        <a href="./panchvati-rasoi-menu.html" onclick="toggleMobileMenu(true);"
-          class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+        <a href="./panchvati-pasoee-menu.html" onclick="toggleMobileMenu(true);"
+          class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
           <span>Panchvati Rasoi Menu</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
         <a href="./index.html#services-section" onclick="toggleMobileMenu(true);"
-          class="py-2 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between">
+          class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between">
           <span>Campus Services</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
         </a>
       </div>
 
-      <!-- Direct Tap-to-Call in Mobile Drawer -->
-      <div class="pt-2">
+      <!-- Direct Tap-to-Call & Instagram in Mobile Drawer -->
+      <div class="pt-1 space-y-2.5">
         <a href="tel:+917670265334"
-          class="w-full flex items-center justify-center space-x-2 text-xs font-semibold text-white hover:text-sanctuaryGold tracking-wider transition-colors border border-white/20 hover:border-sanctuaryGold py-3 rounded-sm bg-black/40">
+          class="w-full min-h-[44px] flex items-center justify-center space-x-2 text-xs font-semibold text-white hover:text-sanctuaryGold tracking-wider transition-colors border border-white/20 hover:border-sanctuaryGold py-3 rounded-sm bg-black/40">
           <i data-lucide="phone-call" class="w-4 h-4 text-sanctuaryGold"></i>
           <span>DIRECT CALL: +91 76702 65334</span>
+        </a>
+        <a href="https://www.instagram.com/arogyadham_swasthya_kutir?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw=="
+          target="_blank" rel="noopener noreferrer"
+          class="w-full min-h-[44px] flex items-center justify-center space-x-2 text-xs font-semibold text-white hover:text-sanctuaryGold tracking-wider transition-colors border border-white/20 hover:border-sanctuaryGold py-2.5 rounded-sm bg-black/40">
+          <i data-lucide="instagram" class="w-4 h-4 text-sanctuaryGold"></i>
+          <span>FOLLOW ON INSTAGRAM</span>
         </a>
       </div>
 
       <!-- Book a Stay Button in Mobile Drawer -->
       <div class="pt-1">
         <button type="button" onclick="openBookingDrawer('Mandakini Royal Suite', 12000); toggleMobileMenu(true);"
-          class="w-full sanctuary-interactive-btn">
+          class="w-full min-h-[44px] sanctuary-interactive-btn">
           <span class="sanctuary-btn-dot" aria-hidden="true"></span>
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
           <span class="sanctuary-btn-label-hover">
@@ -767,7 +827,7 @@
 
       <!-- ================= CINEMATIC HERO SECTION ================= -->
       <section id="hero"
-        class="relative min-h-[92vh] sm:min-h-screen flex flex-col items-center justify-end overflow-hidden">
+        class="relative min-h-[82vh] sm:min-h-screen flex flex-col items-center justify-end overflow-hidden">
         <!-- Ambient Looping Video Background -->
         <div class="absolute inset-0 z-0 overflow-hidden bg-sanctuaryNavy">
           <video id="heroVideo" autoplay muted loop playsinline preload="metadata"
@@ -776,7 +836,7 @@
             <source src="https://ik.imagekit.io/exnzknn2n/lv_0_20261021174431.mp4" type="video/mp4" />
           </video>
           <!-- Luxury Sanctuary Vignette Overlay -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40 pointer-events-none z-0">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/45 pointer-events-none z-0">
           </div>
         </div>
 
@@ -784,17 +844,29 @@
         <div
           class="relative z-20 flex flex-col items-center justify-end h-full pb-10 sm:pb-14 px-4 text-center max-w-5xl mx-auto">
           <h1
-            class="text-lg sm:text-2xl md:text-3xl font-cinzel tracking-[0.2em] uppercase text-white font-medium drop-shadow-lg mb-1.5 lg:whitespace-nowrap">
+            class="text-xl sm:text-2xl md:text-3xl font-cinzel tracking-[0.14em] sm:tracking-[0.2em] leading-snug uppercase text-white font-medium drop-shadow-lg mb-1.5 lg:whitespace-nowrap">
             AROGYADHAM SWASTHYA KUTIR
           </h1>
-          <p class="text-xs sm:text-base font-serif italic text-sanctuaryGoldLight tracking-wide drop-shadow-md">
+          <p class="text-xs sm:text-base font-serif italic text-sanctuaryGoldLight tracking-wide drop-shadow-md max-w-md sm:max-w-none">
             "A Sacred Sanctuary of Heritage &amp; Rejuvenation in Chitrakoot"
           </p>
+          <!-- Primary Mobile Above-the-Fold CTA -->
+          <button
+            type="button"
+            onclick="gtag('event', 'click_book_stay', {'event_category': 'CTA', 'event_label': 'mobile_hero'}); openBookingDrawer('Mandakini Royal Suite', 12000)"
+            class="mt-5 inline-flex sm:hidden sanctuary-interactive-btn min-h-[44px] px-7">
+            <span class="sanctuary-btn-dot" aria-hidden="true"></span>
+            <span class="sanctuary-btn-label-default">BOOK A STAY</span>
+            <span class="sanctuary-btn-label-hover">
+              <span>BOOK A STAY</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </span>
+          </button>
         </div>
       </section>
 
       <!-- ================= 2. PRIMARY ROOMS & SUITES SECTION (2 MAIN GRAND WINGS) ================= -->
-      <section id="rooms-section" class="py-20 sm:py-28 bg-white border-b border-sanctuary-border relative">
+      <section id="rooms-section" class="py-12 sm:py-24 bg-white border-b border-sanctuary-border relative">
         <a id="rooms-wings" class="sr-only"></a>
         <div id="rooms-pillars" class="absolute -top-28"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -819,7 +891,7 @@
             <div
               class="sanctuary-white-card flex flex-col justify-between group overflow-hidden border border-sanctuary-border hover:border-sanctuary-gold/80 transition-all duration-500 shadow-sm hover:shadow-xl">
               <div>
-                <div class="relative w-full h-64 sm:h-72 overflow-hidden rounded-t-sm bg-black"
+                <div class="relative w-full h-56 sm:h-72 overflow-hidden rounded-t-sm bg-black"
                   id="swasthyaKutirCardSlider" data-sanctuary-carousel>
                   <!-- 4 Slides -->
                   <img src="https://ik.imagekit.io/exnzknn2n/retouch_2026110515345391.jpg?updatedAt=1794407095277"
@@ -902,12 +974,12 @@
               </div>
 
               <div
-                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-wrap items-center justify-between gap-3">
+                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div>
                   <span class="text-xs text-sanctuary-charcoal font-semibold block">₹5,500 + GST / night</span>
                   <span class="text-[10px] text-sanctuary-muted">Royal waterfront &amp; wellness retreat</span>
                 </div>
-                <a href="./swasthya-kutir.html" class="sanctuary-interactive-btn">
+                <a href="./swasthya-kutir.html" class="sanctuary-interactive-btn w-full sm:w-auto justify-center min-h-[44px]">
                   <span class="sanctuary-btn-dot" aria-hidden="true"></span>
                   <span class="sanctuary-btn-label-default">EXPLORE SUITES</span>
                   <span class="sanctuary-btn-label-hover">
@@ -923,7 +995,7 @@
             <div
               class="sanctuary-white-card flex flex-col justify-between group overflow-hidden border border-sanctuary-border hover:border-emerald-700/80 transition-all duration-500 shadow-sm hover:shadow-xl">
               <div>
-                <div class="relative w-full h-64 sm:h-72 overflow-hidden rounded-t-sm bg-black" id="panchvatiCardSlider" data-sanctuary-carousel>
+                <div class="relative w-full h-56 sm:h-72 overflow-hidden rounded-t-sm bg-black" id="panchvatiCardSlider" data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
                   <img 
                     src="https://ik.imagekit.io/exnzknn2n/retouch_2026111315501619.jpg?updatedAt=1794565756384" 
@@ -1017,12 +1089,12 @@
               </div>
 
               <div
-                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-wrap items-center justify-between gap-3">
+                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div>
                   <span class="text-xs text-sanctuary-charcoal font-semibold block">₹2,500 + GST / night</span>
                   <span class="text-[10px] text-sanctuary-muted">Ideal for families, retreats &amp; pilgrims</span>
                 </div>
-                <a href="./panchvati.html" class="sanctuary-interactive-btn">
+                <a href="./panchvati.html" class="sanctuary-interactive-btn w-full sm:w-auto justify-center min-h-[44px]">
                   <span class="sanctuary-btn-dot" aria-hidden="true"></span>
                   <span class="sanctuary-btn-label-default">EXPLORE SUITES</span>
                   <span class="sanctuary-btn-label-hover">
@@ -1039,7 +1111,7 @@
       </section>
 
       <!-- ================= 4. DINING & RESTAURANT OVERVIEW (AAHAR-VIHAR & PANCHVATI RASOEE) ================= -->
-      <section id="dining-section" class="py-20 sm:py-28 bg-white border-b border-sanctuary-border">
+      <section id="dining-section" class="py-12 sm:py-24 bg-white border-b border-sanctuary-border">
         <a id="dining" class="sr-only"></a>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1124,7 +1196,7 @@
             <!-- A) LEFT COLUMN — AAHAR-VIHAR -->
             <div class="sanctuary-white-card flex flex-col justify-between overflow-hidden">
               <div>
-                <div class="relative w-full h-64 sm:h-72 overflow-hidden bg-black" id="aaharViharSlider" data-sanctuary-carousel>
+                <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="aaharViharSlider" data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
                   <img 
                     src="https://ik.imagekit.io/exnzknn2n/retouch_2026111320004717.jpg?updatedAt=1794580391341" 
@@ -1199,24 +1271,24 @@
                     indigenous Gaushala.
                   </p>
 
-                  <div class="grid grid-cols-2 gap-2.5 text-xs text-sanctuary-muted pt-1">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-sanctuary-muted pt-1">
                     <span class="flex items-center gap-1.5"><i data-lucide="check"
-                        class="w-3.5 h-3.5 text-sanctuary-gold"></i> 100% Satvik Pure Vegetarian</span>
+                        class="w-3.5 h-3.5 text-sanctuary-gold shrink-0"></i> 100% Satvik Pure Vegetarian</span>
                     <span class="flex items-center gap-1.5"><i data-lucide="check"
-                        class="w-3.5 h-3.5 text-sanctuary-gold"></i> Indigenous Desi Cow Dairy</span>
+                        class="w-3.5 h-3.5 text-sanctuary-gold shrink-0"></i> Indigenous Desi Cow Dairy</span>
                     <span class="flex items-center gap-1.5"><i data-lucide="check"
-                        class="w-3.5 h-3.5 text-sanctuary-gold"></i> Organic In-House Gardens</span>
+                        class="w-3.5 h-3.5 text-sanctuary-gold shrink-0"></i> Organic In-House Gardens</span>
                     <span class="flex items-center gap-1.5"><i data-lucide="check"
-                        class="w-3.5 h-3.5 text-sanctuary-gold"></i> Zero Onion &amp; Zero Garlic</span>
+                        class="w-3.5 h-3.5 text-sanctuary-gold shrink-0"></i> Zero Onion &amp; Zero Garlic</span>
                   </div>
                 </div>
               </div>
 
               <div
-                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-wrap items-center justify-between gap-3">
+                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <span class="text-xs text-sanctuary-muted">Breakfast, Lunch &amp; Dinner</span>
                 <a href="./aahar-vihar-menu.html"
-                  class="btn-sanctuary-primary min-h-[44px] px-6 py-2.5 flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer gap-2">
+                  class="btn-sanctuary-primary min-h-[44px] px-6 py-2.5 w-full sm:w-auto flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer gap-2">
                   <span>VIEW MENU →</span>
                 </a>
               </div>
@@ -1225,7 +1297,7 @@
             <!-- B) RIGHT COLUMN — PANCHVATI RASOI -->
             <div class="sanctuary-white-card flex flex-col justify-between overflow-hidden">
               <div>
-                <div class="relative w-full h-64 sm:h-72 overflow-hidden bg-black" id="panchvatiRasoiSlider" data-sanctuary-carousel>
+                <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="panchvatiRasoiSlider" data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
                   <img src="https://ik.imagekit.io/exnzknn2n/DSC00229.JPG" alt="Panchvati Rasoi Dining Hall"
                     class="rasoi-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-100 z-10" />
@@ -1321,10 +1393,10 @@
               </div>
 
               <div
-                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-wrap items-center justify-between gap-3">
+                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <span class="text-xs text-sanctuary-muted">Pilgrim &amp; Community Dining</span>
                 <a href="./panchvati-pasoee-menu.html"
-                  class="btn-sanctuary-primary min-h-[44px] px-6 py-2.5 flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer gap-2">
+                  class="btn-sanctuary-primary min-h-[44px] px-6 py-2.5 w-full sm:w-auto flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer gap-2">
                   <span>VIEW MENU →</span>
                 </a>
               </div>
@@ -1346,13 +1418,13 @@
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
               <a href="./aahar-vihar-menu.html"
-                class="btn-sanctuary-primary min-h-[44px] px-5 py-2.5 flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer whitespace-nowrap sm:whitespace-normal gap-2">
+                class="btn-sanctuary-primary min-h-[44px] px-5 py-2.5 w-full sm:w-auto flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer whitespace-nowrap sm:whitespace-normal gap-2">
                 <span>VIEW AAHAR-VIHAR MENU →</span>
               </a>
               <a href="./panchvati-pasoee-menu.html"
-                class="btn-sanctuary-outline-dark min-h-[44px] px-5 py-2.5 flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer whitespace-nowrap sm:whitespace-normal gap-2">
+                class="btn-sanctuary-outline-dark min-h-[44px] px-5 py-2.5 w-full sm:w-auto flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer whitespace-nowrap sm:whitespace-normal gap-2">
                 <span>VIEW PANCHVATI MENU →</span>
               </a>
             </div>
@@ -1363,7 +1435,7 @@
 
       <!-- ================= 5. PART 1: INTEGRATIVE HEALTH & HEALING ================= -->
       <section id="wellness-health-part1"
-        class="bg-[#FAF8F5] py-16 sm:py-24 overflow-hidden border-t border-gray-200/60">
+        class="bg-[#FAF8F5] py-12 sm:py-20 overflow-hidden border-t border-gray-200/60">
         <a id="services-section" class="sr-only"></a>
         <a id="wellness-facilities" class="sr-only"></a>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
@@ -1380,12 +1452,12 @@
         </div>
 
         <!-- 3D Coverflow Carousel Wrapper -->
-        <div id="wellnessCoverflow" class="w-full select-none" style="--cf-card: clamp(210px, 26vw, 310px);"
+        <div id="wellnessCoverflow" class="w-full select-none"
           role="region" aria-roledescription="carousel" aria-label="Integrative Health and Healing">
           <div class="relative max-w-6xl mx-auto">
             <!-- Ambient Golden Aura behind Center Card -->
             <div aria-hidden="true"
-              class="cf-ambient-aura pointer-events-none absolute left-1/2 top-1/2 w-[360px] sm:w-[480px] h-[360px] sm:h-[480px] rounded-full blur-3xl -z-0"
+              class="cf-ambient-aura pointer-events-none absolute left-1/2 top-1/2 w-[300px] sm:w-[480px] h-[300px] sm:h-[480px] rounded-full blur-3xl -z-0"
               style="background: radial-gradient(circle, rgba(192,160,96,0.22) 0%, transparent 70%);"></div>
 
             <!-- 3D Perspective Frame -->
@@ -1398,13 +1470,13 @@
 
             <!-- Left & Right Navigation Buttons -->
             <button type="button" id="cfPrevBtn" aria-label="Previous slide"
-              class="absolute left-3 sm:left-6 top-1/2 z-[200] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-white/85 hover:bg-white text-gray-900 border border-gray-200 shadow-lg backdrop-blur transition hover:scale-105">
+              class="absolute left-2 sm:left-6 top-1/2 z-[200] -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white/85 hover:bg-white text-gray-900 border border-gray-200 shadow-lg backdrop-blur transition hover:scale-105">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <button type="button" id="cfNextBtn" aria-label="Next slide"
-              class="absolute right-3 sm:right-6 top-1/2 z-[200] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-white/85 hover:bg-white text-gray-900 border border-gray-200 shadow-lg backdrop-blur transition hover:scale-105">
+              class="absolute right-2 sm:right-6 top-1/2 z-[200] -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white/85 hover:bg-white text-gray-900 border border-gray-200 shadow-lg backdrop-blur transition hover:scale-105">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
@@ -1425,7 +1497,7 @@
 
       <!-- ================= 6. PART 2: SANCTUARY FACILITIES & AMENITIES ================= -->
       <section id="sanctuary-facilities-part2"
-        class="relative isolate w-full overflow-hidden bg-white py-16 sm:py-24 border-t border-gray-200/80 select-none">
+        class="relative isolate w-full overflow-hidden bg-white py-12 sm:py-20 border-t border-gray-200/80 select-none">
         <!-- Subtle Gallery Wall Ambient Radial Glow -->
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10"
           style="background: radial-gradient(75% 60% at 50% 45%, rgba(192,160,96,0.06), transparent 78%);"></div>
@@ -1441,7 +1513,7 @@
         </header>
 
         <!-- Interactive Brass Picture Rail Stage -->
-        <div id="prStage" class="relative mt-10 w-full max-w-7xl mx-auto px-4 overflow-x-auto md:overflow-visible pb-6">
+        <div id="prStage" class="relative mt-10 w-full max-w-7xl mx-auto px-4 snap-x snap-mandatory overflow-x-auto md:overflow-visible pb-6 pr-stage-scroll">
           <!-- Top Brass Gallery Rail -->
           <div aria-hidden="true" class="pr-rail w-full h-3 rounded-full relative z-10"></div>
 
@@ -1455,11 +1527,10 @@
         <!-- Active Frame Live Caption Bar -->
         <div class="relative z-10 flex flex-col items-center gap-3 px-6 pt-4 text-center max-w-xl mx-auto">
           <div id="prCaptionBox" aria-live="polite" class="min-h-[3.5rem] transition-all duration-300">
-            <p class="text-sm font-medium text-gray-900">Hover or tap any framed sanctuary exhibit to illuminate • Click
-              to lift &amp; inspect</p>
+            <p class="text-sm font-medium text-gray-900">Swipe left/right &amp; tap any frame to inspect</p>
           </div>
           <a href="#booking-widget"
-            class="mt-2 inline-flex items-center gap-2 rounded-sm bg-sanctuaryGold hover:bg-sanctuaryGoldHover px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-sm transition">
+            class="mt-2 inline-flex items-center justify-center min-h-[44px] gap-2 rounded-sm bg-sanctuaryGold hover:bg-sanctuaryGoldHover px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-sm transition">
             EXPLORE CAMPUS STAY <span>&rarr;</span>
           </a>
         </div>
@@ -1467,7 +1538,7 @@
 
       <!-- ================= 6. CREDENTIALS & GOOGLE RATINGS INTEGRATION ================= -->
       <section id="verified-reviews"
-        class="bg-white py-16 sm:py-24 border-t border-gray-200/70 overflow-hidden select-none">
+        class="bg-white py-12 sm:py-20 border-t border-gray-200/70 overflow-hidden select-none">
         <a id="reviews" class="sr-only"></a>
         <!-- Existing Sanctuary Header -->
         <div class="max-w-4xl mx-auto px-4 text-center mb-12">
@@ -1500,7 +1571,7 @@
 
 
       <!-- ================= SANCTUARY LUXURY FOOTER ================= -->
-      <footer class="bg-sanctuary-charcoal text-white/70 py-16 text-xs mt-16 border-t border-sanctuary-gold/20">
+      <footer class="bg-sanctuary-charcoal text-white/70 py-12 sm:py-16 text-xs mt-12 sm:mt-16 border-t border-sanctuary-gold/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
 
@@ -1566,7 +1637,7 @@
               </div>
               <div class="pt-2">
                 <button onclick="openBookingDrawer('Mandakini Royal Suite', 12000)"
-                  class="btn-sanctuary-primary py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer">
+                  class="btn-sanctuary-primary min-h-[44px] py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer w-full sm:w-auto">
                   Book a Stay
                 </button>
               </div>
@@ -1600,13 +1671,13 @@
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;" role="dialog" aria-modal="true" aria-labelledby="meal-plan-modal-title">
     <div
-      class="modal-card w-full max-w-2xl bg-white border-2 border-sanctuary-gold shadow-2xl overflow-hidden text-sanctuary-charcoal animate-fadeIn max-h-[92vh] flex flex-col">
+      class="modal-card w-full max-w-2xl bg-white border-2 border-sanctuary-gold shadow-2xl overflow-hidden text-sanctuary-charcoal animate-fadeIn max-h-[90dvh] flex flex-col">
 
       <!-- Modal Header -->
       <div
         class="bg-gradient-to-r from-sanctuary-cream via-white to-sanctuary-cream p-5 sm:p-6 border-b border-sanctuary-border relative flex-shrink-0">
         <button onclick="closeMealPlanModal()" data-action="close-modal"
-          class="absolute right-4 top-4 w-9 h-9 rounded-full bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-center text-sanctuary-charcoal hover:text-white hover:bg-sanctuary-charcoal hover:border-sanctuary-charcoal transition-all p-1 cursor-pointer shadow-sm"
+          class="absolute right-4 top-4 w-10 h-10 rounded-full bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-center text-sanctuary-charcoal hover:text-white hover:bg-sanctuary-charcoal hover:border-sanctuary-charcoal transition-all cursor-pointer shadow-sm"
           aria-label="Close Meal Plan Options">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -1659,12 +1730,12 @@
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/75 backdrop-blur-sm hidden"
     style="display: none;">
     <div
-      class="modal-card w-full max-w-2xl bg-white border border-sanctuary-border shadow-2xl overflow-hidden text-sanctuary-charcoal">
+      class="modal-card w-full max-w-2xl bg-white border border-sanctuary-border shadow-2xl overflow-hidden text-sanctuary-charcoal max-h-[90dvh] flex flex-col">
 
       <!-- Drawer Header -->
-      <div class="bg-sanctuary-cream p-5 border-b border-sanctuary-border flex items-center justify-between">
+      <div class="bg-sanctuary-cream p-4 sm:p-5 border-b border-sanctuary-border flex items-center justify-between flex-shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 border border-sanctuary-gold flex items-center justify-center text-sanctuary-gold">
+          <div class="w-8 h-8 border border-sanctuary-gold flex items-center justify-center text-sanctuary-gold shrink-0">
             <i data-lucide="crown" class="w-4 h-4"></i>
           </div>
           <div>
@@ -1672,13 +1743,14 @@
             <p class="text-[11px] text-sanctuary-muted">Arogya Dham Rd, Parisar, Chitrakoot, MP 485334</p>
           </div>
         </div>
-        <button onclick="closeBookingDrawer()" class="p-1.5 text-sanctuary-charcoal hover:text-sanctuary-gold transition-colors">
+        <button onclick="closeBookingDrawer()" aria-label="Close Booking Drawer"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-sanctuary-charcoal hover:text-sanctuary-gold hover:bg-white/70 transition-colors shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <!-- Drawer Body Form -->
-      <form id="drawer-reservation-form" class="p-6 sm:p-8 space-y-5 max-h-[80vh] overflow-y-auto">
+      <form id="drawer-reservation-form" class="p-5 sm:p-8 space-y-5 overflow-y-auto flex-1">
 
         <!-- Logged-in Verified Member Status Badge -->
         <div id="drawer-user-badge"
@@ -1698,7 +1770,7 @@
         <div class="space-y-1.5">
           <label class="block text-xs font-bold uppercase tracking-wider text-sanctuary-charcoal">Select Category</label>
           <select id="drawer-room-select"
-            class="w-full bg-white border border-sanctuary-border p-2.5 text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none font-semibold">
+            class="w-full min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none font-semibold">
             <optgroup label="The 4 Main Pillars">
               <option value="12000" data-name="Mandakini Royal Suite">Mandakini Royal Suite — ₹12,000 / night</option>
               <option value="10000" data-name="Paishwani Heritage Suite">Paishwani Heritage Suite — ₹10,000 / night
@@ -1741,39 +1813,39 @@
             <label class="block text-xs font-semibold uppercase tracking-wider text-sanctuary-charcoal mb-1">Check-in
               Date</label>
             <input type="date" id="drawer-checkin" value="2026-10-18"
-              class="w-full bg-white border border-sanctuary-border p-2.5 text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
+              class="w-full min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
           </div>
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-sanctuary-charcoal mb-1">Check-out
               Date</label>
             <input type="date" id="drawer-checkout" value="2026-10-19"
-              class="w-full bg-white border border-sanctuary-border p-2.5 text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
+              class="w-full min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
           </div>
         </div>
 
         <!-- Guest Details -->
         <div class="space-y-3 pt-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-sanctuary-charcoal block">Primary Guest
               Information</span>
-            <span class="text-[10px] text-sanctuary-gold font-semibold uppercase tracking-wider">Auto-filled from Verified
+            <span class="text-[10px] text-sanctuary-gold font-semibold uppercase tracking-wider text-right">Auto-filled from Verified
               Account</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input type="text" id="drawer-guest-name" required placeholder="Full Name (e.g. Vansh Yadav)"
-              class="w-full bg-white border border-sanctuary-border p-2.5 text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
+              class="w-full min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
             <input type="tel" id="drawer-guest-phone" required placeholder="Phone / WhatsApp (+91 ...)"
-              class="w-full bg-white border border-sanctuary-border p-2.5 text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
+              class="w-full min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
           </div>
           <input type="email" id="drawer-guest-email" required placeholder="Email Address for Voucher Confirmation"
-            class="w-full bg-white border border-sanctuary-border p-2.5 text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
+            class="w-full min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none">
         </div>
 
         <!-- Promo Code -->
         <div class="flex items-center gap-2">
           <input type="text" id="drawer-promo-code" placeholder="Promo Code (Use 'SANCTUARY10')"
-            class="flex-1 bg-white border border-sanctuary-border p-2.5 text-xs text-sanctuary-charcoal uppercase tracking-wider focus:border-sanctuary-gold focus:outline-none">
-          <button type="button" id="drawer-apply-promo" class="btn-sanctuary-outline-dark py-2.5 px-4 text-[10px]">
+            class="flex-1 min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal uppercase tracking-wider focus:border-sanctuary-gold focus:outline-none">
+          <button type="button" id="drawer-apply-promo" class="btn-sanctuary-outline-dark min-h-[44px] py-2.5 px-4 text-[10px]">
             Apply
           </button>
         </div>
@@ -1821,7 +1893,7 @@
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
     <div
-      class="modal-card w-full max-w-4xl bg-white border border-sanctuary-border shadow-2xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto text-sanctuary-charcoal">
+      class="modal-card w-full max-w-4xl bg-white border border-sanctuary-border shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
 
       <!-- Modal Header -->
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-4 mb-4">
@@ -1830,7 +1902,7 @@
             Gastronomy</span>
           <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-sanctuary-charcoal">AAHAR-VIHAR AUTHENTIC MENU</h3>
         </div>
-        <button onclick="closeMenuModal()" class="p-1 text-sanctuary-charcoal hover:text-sanctuary-gold">
+        <button onclick="closeMenuModal()" aria-label="Close Menu Modal" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-6 h-6"></i>
         </button>
       </div>
@@ -1960,19 +2032,19 @@
   <div id="facility-modal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
-    <div class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 text-sanctuary-charcoal">
+    <div class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-3 mb-4">
         <h3 id="facility-modal-title" class="font-cinzel text-lg font-bold text-sanctuary-charcoal">Facility Details</h3>
-        <button onclick="closeFacilityModal()" class="text-sanctuary-charcoal hover:text-sanctuary-gold">
+        <button onclick="closeFacilityModal()" aria-label="Close Facility Details" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <p id="facility-modal-body" class="text-xs sm:text-sm text-sanctuary-body leading-relaxed mb-6"></p>
       <div class="flex gap-3">
-        <a href="tel:+917670265334" class="flex-1 btn-sanctuary-outline-dark py-2.5 text-[10px] text-center">
+        <a href="tel:+917670265334" class="flex-1 min-h-[44px] flex items-center justify-center btn-sanctuary-outline-dark py-2.5 text-[10px] text-center">
           Inquire Now
         </a>
-        <button onclick="closeFacilityModal()" class="flex-1 btn-sanctuary-primary py-2.5 text-[10px]">
+        <button onclick="closeFacilityModal()" class="flex-1 min-h-[44px] btn-sanctuary-primary py-2.5 text-[10px]">
           Close
         </button>
       </div>
@@ -1984,12 +2056,12 @@
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
     <div
-      class="modal-card w-full max-w-md bg-[#FAF8F5] border-2 border-sanctuary-gold shadow-2xl overflow-hidden text-sanctuary-charcoal animate-fadeIn">
+      class="modal-card w-full max-w-md bg-[#FAF8F5] border-2 border-sanctuary-gold shadow-2xl overflow-y-auto max-h-[90dvh] text-sanctuary-charcoal animate-fadeIn">
 
       <!-- Modal Header -->
       <div class="bg-sanctuary-cream p-6 border-b border-sanctuary-border relative text-center">
         <button onclick="closeAuthModal()"
-          class="absolute right-4 top-4 text-sanctuary-charcoal hover:text-sanctuary-gold transition-colors p-1 cursor-pointer"
+          class="absolute right-3 top-3 w-10 h-10 flex items-center justify-center rounded-full text-sanctuary-charcoal hover:text-sanctuary-gold transition-colors cursor-pointer"
           aria-label="Close Authentication">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -2066,7 +2138,7 @@
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
     <div
-      class="modal-card w-full max-w-2xl bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 text-sanctuary-charcoal max-h-[85vh] overflow-y-auto">
+      class="modal-card w-full max-w-2xl bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 text-sanctuary-charcoal max-h-[90dvh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-4 mb-5">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 border border-sanctuary-gold flex items-center justify-center text-sanctuary-gold">
@@ -2077,7 +2149,7 @@
             <p class="text-[11px] text-sanctuary-muted">Arogyadham Swasthya Kutir, Chitrakoot</p>
           </div>
         </div>
-        <button onclick="closeMyBookingsModal()" class="text-sanctuary-charcoal hover:text-sanctuary-gold p-1">
+        <button onclick="closeMyBookingsModal()" aria-label="Close Reservations" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2115,10 +2187,10 @@
   <div id="profile-modal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
-    <div class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 text-sanctuary-charcoal">
+    <div class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-4 mb-5">
         <h3 class="font-cinzel text-lg font-bold text-sanctuary-charcoal">Guest Member Profile</h3>
-        <button onclick="closeUserProfileModal()" class="text-sanctuary-charcoal hover:text-sanctuary-gold p-1">
+        <button onclick="closeUserProfileModal()" aria-label="Close Profile" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2177,13 +2249,13 @@
   <div id="saved-kutirs-modal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
-    <div class="modal-card w-full max-w-lg bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 text-sanctuary-charcoal">
+    <div class="modal-card w-full max-w-lg bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-4 mb-5">
         <div class="flex items-center gap-2.5">
           <i data-lucide="bookmark" class="w-5 h-5 text-sanctuary-gold"></i>
           <h3 class="font-cinzel text-lg font-bold text-sanctuary-charcoal">Saved Sanctuary Kutirs</h3>
         </div>
-        <button onclick="closeSavedKutirsModal()" class="text-sanctuary-charcoal hover:text-sanctuary-gold p-1">
+        <button onclick="closeSavedKutirsModal()" aria-label="Close Saved Kutirs" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2239,13 +2311,13 @@
     <div id="prModalBackdrop"
       class="absolute inset-0 bg-black/85 backdrop-blur-md transition-opacity duration-300 opacity-0"></div>
 
-    <button type="button" id="prModalClose"
-      class="absolute right-5 top-5 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur transition cursor-pointer">
-      Close <span>&times;</span>
+    <button type="button" id="prModalClose" aria-label="Close Inspection Modal"
+      class="absolute right-4 top-4 z-20 inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] rounded-full bg-white/15 hover:bg-white/25 px-3.5 py-2 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur transition cursor-pointer">
+      Close <span class="text-base leading-none">&times;</span>
     </button>
 
     <div id="prModalDialog"
-      class="relative z-10 grid w-full max-w-4xl items-center gap-8 md:grid-cols-2 bg-[#FAF8F5] p-6 sm:p-10 rounded-sm shadow-2xl border border-sanctuaryGold/30 transition-all duration-300 transform opacity-0 scale-95">
+      class="relative z-10 grid w-full max-w-4xl max-h-[90dvh] overflow-y-auto items-center gap-6 sm:gap-8 md:grid-cols-2 bg-[#FAF8F5] p-5 sm:p-10 rounded-sm shadow-2xl border border-sanctuaryGold/30 transition-all duration-300 transform opacity-0 scale-95">
       <!-- Left: 3D Flippable Frame -->
       <div class="pr-flip-scene w-full aspect-[4/5] max-w-[320px] mx-auto cursor-pointer" id="prFlipScene"
         title="Click frame to flip Front / Back">
@@ -2538,21 +2610,39 @@
 
       frame.addEventListener("pointerdown", (e) => {
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-        frame.setPointerCapture(e.pointerId);
+        if (e.pointerType !== "touch") {
+          try { frame.setPointerCapture(e.pointerId); } catch (_) {}
+        }
         target = pos;
-        drag = { id: e.pointerId, x: e.clientX, startPos: pos, v: 0, t: performance.now(), moved: 0 };
+        drag = { id: e.pointerId, pointerType: e.pointerType, x: e.clientX, y: e.clientY, startPos: pos, v: 0, t: performance.now(), moved: 0, captured: e.pointerType !== "touch" };
         isUserInteracting = true;
         stopAutoPlay();
       });
 
       frame.addEventListener("pointermove", (e) => {
         if (!drag || drag.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        if (!drag.captured && drag.pointerType === "touch") {
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+            drag = null;
+            isUserInteracting = false;
+            pauseAndResumeAutoPlay();
+            return;
+          }
+          if (Math.abs(dx) > 8) {
+            try { frame.setPointerCapture(e.pointerId); } catch (_) {}
+            drag.captured = true;
+          } else {
+            return;
+          }
+        }
         const pitch = cardWidth * (1 + gap);
         if (!pitch) return;
 
         const now = performance.now();
         const prev = pos;
-        drag.moved = e.clientX - drag.x;
+        drag.moved = dx;
         pos = drag.startPos - drag.moved / pitch;
         drag.v = ((pos - prev) / Math.max(now - drag.t, 1)) * 1000;
         drag.t = now;
@@ -2777,7 +2867,7 @@
         const initialTilt = (((idx * 37 + 11) % 5) - 2) * 0.6;
 
         const wrapper = document.createElement("div");
-        wrapper.className = "relative flex flex-col items-center group cursor-pointer shrink-0";
+        wrapper.className = "relative flex flex-col items-center group cursor-pointer shrink-0 snap-center";
         wrapper.style.marginTop = `${item.drop}px`;
 
         wrapper.innerHTML = `
@@ -3000,7 +3090,7 @@
         const sourceBadge = rev.meta.includes("Tripadvisor") ? "Tripadvisor" : "Google";
 
         return `
-        <article class="w-[310px] sm:w-[350px] shrink-0 rounded-xl bg-[#FAF8F5] border border-sanctuaryGold/30 p-5 shadow-sm hover:shadow-md hover:border-sanctuaryGold transition-all duration-300 flex flex-col justify-between">
+        <article class="w-[275px] sm:w-[350px] shrink-0 rounded-xl bg-[#FAF8F5] border border-sanctuaryGold/30 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-sanctuaryGold transition-all duration-300 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3 mb-3">
               <div class="flex items-center gap-3 min-w-0">

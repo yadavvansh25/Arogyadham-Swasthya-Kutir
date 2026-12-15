@@ -1239,13 +1239,18 @@ function closeSavedKutirsModal() {
 
 function toggleMobileMenu(forceClose = false) {
   const mobileMenu = document.getElementById('mobile-nav-menu');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
   if (mobileMenu) {
+    let isHidden;
     if (forceClose === true) {
       mobileMenu.classList.add('hidden');
-      document.body.style.overflow = '';
+      isHidden = true;
     } else {
-      const isHidden = mobileMenu.classList.toggle('hidden');
-      document.body.style.overflow = isHidden ? '' : 'hidden';
+      isHidden = mobileMenu.classList.toggle('hidden');
+    }
+    document.body.style.overflow = isHidden ? '' : 'hidden';
+    if (mobileBtn) {
+      mobileBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
     }
   }
 }
@@ -1253,18 +1258,13 @@ function toggleMobileMenu(forceClose = false) {
 /* ================= SANCTUARY NAVBAR SCROLL EFFECT ================= */
 function initSanctuaryNavbarScroll() {
   const nav = document.getElementById('sanctuary-nav');
-  const brandTitle = document.querySelector('.nav-brand-title');
-  const brandSub = document.querySelector('.nav-brand-sub');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const phoneBtn = document.querySelector('.nav-phone-btn');
-  const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-nav-menu');
 
-  if (mobileBtn) {
-    mobileBtn.addEventListener('click', () => {
-      toggleMobileMenu();
-    });
-  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      toggleMobileMenu(true);
+    }
+  });
 
   function handleScroll() {
     if (window.scrollY > 40) {
