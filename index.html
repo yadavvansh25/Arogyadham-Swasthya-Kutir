@@ -398,6 +398,15 @@
       will-change: transform;
     }
 
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     /* Testimonials Dual-Row Infinite Marquee */
     @keyframes marqueeLeft {
       0% {
@@ -1541,16 +1550,33 @@
           </p>
         </header>
 
-        <!-- Interactive Brass Picture Rail Stage -->
-        <div id="prStage" class="relative mt-10 w-full max-w-[1360px] mx-auto px-4 snap-x snap-mandatory overflow-x-auto min-[1620px]:overflow-visible pb-6 pr-stage-scroll">
-          <div class="relative inline-flex flex-col min-w-full w-max">
-            <!-- Top Brass Gallery Rail -->
-            <div aria-hidden="true" class="pr-rail left-0 right-0 w-full h-3 rounded-full relative z-10"></div>
+        <!-- Interactive Brass Picture Rail Gallery Wrapper -->
+        <div class="relative mt-10 max-w-[1440px] mx-auto">
+          <!-- Subtle Desktop Scroll Left/Right Arrows -->
+          <button type="button" id="prScrollPrev" aria-label="Scroll facilities left"
+            class="hidden md:flex items-center justify-center absolute left-3 top-[46%] -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 hover:bg-sanctuaryGold text-gray-800 hover:text-white border border-sanctuaryGold/40 shadow-lg backdrop-blur transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" id="prScrollNext" aria-label="Scroll facilities right"
+            class="hidden md:flex items-center justify-center absolute right-3 top-[46%] -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 hover:bg-sanctuaryGold text-gray-800 hover:text-white border border-sanctuaryGold/40 shadow-lg backdrop-blur transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
 
-            <!-- Hanging Frames Track -->
-            <div id="prTrack"
-              class="relative flex items-start justify-start min-[1620px]:justify-center gap-4 sm:gap-5 lg:gap-6 pt-8 px-4 w-full">
-              <!-- Frames injected via Vanilla JS -->
+          <!-- Interactive Brass Picture Rail Stage -->
+          <div id="prStage"
+            class="relative w-full overflow-x-auto no-scrollbar pr-stage-scroll py-6 px-6 sm:px-10 snap-x snap-mandatory scroll-smooth">
+            <div class="relative inline-flex items-start min-w-max mx-auto pt-4">
+              <!-- Continuous Golden Brass Rod spanning edge-to-edge above all 7 frames -->
+              <div aria-hidden="true" class="pr-rail absolute top-4 left-0 right-0 w-full h-[6px] rounded-full z-20 pointer-events-none"></div>
+
+              <!-- Hanging Frames Track -->
+              <div id="prTrack" class="relative flex items-start gap-6 sm:gap-8">
+                <!-- Frames injected via Vanilla JS -->
+              </div>
             </div>
           </div>
         </div>
@@ -2878,22 +2904,32 @@
           image: "https://ik.imagekit.io/exnzknn2n/Screenshot_20261215_144241_Video%20Player.jpg?updatedAt=1797326873736",
           frame: "black",
           mat: true,
-          drop: 8,
           tag: "55-Acre Sanctuary",
           details: ["Vedic & Wellness Reference Library", "Modern Cardio & Fitness Studio", "55-Acre Medicinal Flora Gardens", "Quiet Reading Verandahs"]
         },
         {
-          id: "gramodaya-ghee-bakery",
-          category: "ARTISANAL IN-HOUSE PRODUCE",
-          title: "Gramodaya Ghee & Bakery Products",
-          subtitle: "Pure A2 bilona ghee crafted from our Gaushala dairy alongside fresh, wholesome satvik bakery products prepared daily on campus.",
-          // TODO: Replace with Gramodaya Ghee & Bakery photo URL
-          image: "https://ik.imagekit.io/exnzknn2n/DSC00240.JPG",
+          id: "gramodaya-ghee",
+          category: "PURE A2 BILONA DAIRY",
+          title: "Gramodaya Ghee",
+          subtitle: "Traditional hand-churned A2 bilona ghee crafted from our indigenous Gaushala milk for pure nourishment and Ayurvedic vitality.",
+          // TODO: Replace with Gramodaya Ghee photo URL
+          image: "https://ik.imagekit.io/exnzknn2n/Screenshot_20261215_145439_Video%20Player.jpg?updatedAt=1797326873991",
           frame: "white",
           mat: true,
-          drop: 16,
-          tag: "Gramodaya Ghee & Bakery",
-          details: ["Pure A2 Bilona Desi Cow Ghee", "Fresh Satvik Campus Bakery", "Small-Batch Artisanal Preparation", "Zero Refined Preservatives"]
+          tag: "Gramodaya Ghee",
+          details: ["Traditional Hand-Churned Bilona Method", "100% Indigenous Gaushala A2 Milk", "Pure Satvik Culinary & Therapeutic Grade", "Small-Batch Campus Craftsmanship"]
+        },
+        {
+          id: "bakery-products",
+          category: "IN-HOUSE SATVIK BAKERY",
+          title: "Bakery Products",
+          subtitle: "Freshly baked whole-grain breads, biscuits, and wholesome satvik treats prepared daily in our hygienic campus bakery.",
+          // TODO: Replace with Bakery Products photo URL
+          image: "https://ik.imagekit.io/exnzknn2n/DSC00240.JPG",
+          frame: "oak",
+          mat: true,
+          tag: "Bakery Products",
+          details: ["Daily Baked Whole-Grain Breads", "Artisanal Millet & Satvik Biscuits", "Zero Preservatives or Eggs", "Hygienic In-House Campus Bakery"]
         }
       ];
 
@@ -2941,32 +2977,44 @@
         itemEl.classList.add("is-swinging");
       }
 
-      // Render Hanging Frames on the Brass Rail
+      const scrollPrevBtn = document.getElementById("prScrollPrev");
+      const scrollNextBtn = document.getElementById("prScrollNext");
+
+      if (scrollPrevBtn && stage) {
+        scrollPrevBtn.addEventListener("click", () => {
+          stage.scrollBy({ left: -292, behavior: "smooth" });
+        });
+      }
+      if (scrollNextBtn && stage) {
+        scrollNextBtn.addEventListener("click", () => {
+          stage.scrollBy({ left: 292, behavior: "smooth" });
+        });
+      }
+
+      // Render Hanging Frames on the Brass Rail (aligned on one clean horizontal baseline)
       FACILITIES.forEach((item, idx) => {
         const frameClass = item.frame === "oak" ? "pr-frame-oak" : item.frame === "white" ? "pr-frame-white" : "pr-frame-black";
-        const initialTilt = (((idx * 37 + 11) % 5) - 2) * 0.6;
 
         const wrapper = document.createElement("div");
-        wrapper.className = "pr-frame-item relative flex flex-col items-center group cursor-pointer shrink-0 snap-center";
-        wrapper.style.marginTop = `${item.drop}px`;
+        wrapper.className = "pr-frame-item relative flex flex-col items-center group cursor-pointer shrink-0 snap-center w-[240px] sm:w-[260px]";
 
         wrapper.innerHTML = `
-        <!-- Brass Rail Hook -->
-        <div aria-hidden="true" class="w-2.5 h-4 -mt-9 rounded-b-sm bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow pointer-events-none"></div>
-        
+        <!-- Brass Rail Hook sitting cleanly on the golden rod -->
+        <div aria-hidden="true" class="w-3 h-3 -mt-0.5 rounded-b-sm bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow relative z-30 pointer-events-none"></div>
+
         <!-- Swing Unit Container (Hanging Wires + Picture Lamp + Framed Print) -->
-        <div class="pr-swing-unit flex flex-col items-center" style="--base-tilt: ${initialTilt}deg;">
+        <div class="pr-swing-unit w-full flex flex-col items-center">
           <!-- Hanging Steel Wires -->
-          <svg aria-hidden="true" class="w-44 h-6 overflow-visible pointer-events-none" viewBox="0 0 176 24">
+          <svg aria-hidden="true" class="w-44 h-6 mx-auto -mt-1 overflow-visible pointer-events-none" viewBox="0 0 176 24">
             <line x1="88" y1="0" x2="34" y2="24" stroke="#6b7280" stroke-width="1" stroke-opacity="0.65" />
             <line x1="88" y1="0" x2="142" y2="24" stroke="#6b7280" stroke-width="1" stroke-opacity="0.65" />
           </svg>
 
           <!-- Brass Picture Lamp Hood -->
-          <div aria-hidden="true" class="w-28 h-2 rounded-full bg-gradient-to-r from-amber-700 via-amber-400 to-amber-700 shadow-md -mb-1 z-20 transition-transform duration-300 group-hover:scale-105 pointer-events-none"></div>
+          <div aria-hidden="true" class="w-28 h-2 mx-auto -mt-0.5 rounded-full bg-gradient-to-r from-amber-700 via-amber-400 to-amber-700 shadow-md relative z-20 transition-transform duration-300 group-hover:scale-105 pointer-events-none"></div>
 
-          <!-- Framed Print Body -->
-          <div class="pr-frame-body relative w-[220px] sm:w-[245px] h-[155px] sm:h-[170px] bg-white transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:shadow-2xl ${frameClass} ${item.mat ? 'pr-mat' : ''}" style="aspect-ratio: 16 / 11;">
+          <!-- Uniform Landscape Frame Box -->
+          <div class="pr-frame-body relative w-[240px] sm:w-[260px] h-[165px] sm:h-[178px] bg-white transition-all duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03] group-hover:shadow-2xl ${frameClass} ${item.mat ? 'pr-mat' : ''}" style="aspect-ratio: 16 / 11;">
             <div class="relative w-full h-full overflow-hidden bg-gray-100">
               <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none" />
               <!-- Warm Gallery Spotlight Cone -->
@@ -2975,10 +3023,12 @@
           </div>
         </div>
 
-        <!-- Wall Museum Tag -->
-        <span class="mt-3 px-2.5 py-1 rounded-[2px] border border-gray-200 bg-[#FAF8F5] text-[10px] font-medium tracking-wider text-gray-700 shadow-sm group-hover:border-sanctuaryGold group-hover:text-sanctuaryGold transition-colors pointer-events-none">
-          ${item.tag}
-        </span>
+        <!-- Bottom Frame Nameplate Pill -->
+        <div class="mt-3.5 text-center w-full flex justify-center pointer-events-none">
+          <span class="min-h-[32px] flex items-center justify-center px-3.5 py-1 rounded-[2px] border border-gray-200 bg-[#FAF8F5] text-[11px] font-medium tracking-wider text-gray-700 shadow-sm whitespace-nowrap group-hover:border-sanctuaryGold group-hover:text-sanctuaryGold transition-colors">
+            ${item.tag}
+          </span>
+        </div>
       `;
 
         const swingUnit = wrapper.querySelector(".pr-swing-unit");
