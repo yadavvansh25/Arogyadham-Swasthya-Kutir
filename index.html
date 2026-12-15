@@ -392,6 +392,8 @@
 
     .pr-frame-item.is-swinging {
       animation: prPendulumSwing 0.95s cubic-bezier(0.25, 1, 0.5, 1);
+      animation-iteration-count: 1;
+      animation-fill-mode: forwards;
       transform-origin: 50% 0%;
       will-change: transform;
     }
@@ -2894,6 +2896,8 @@
 
       function triggerItemPendulum(itemEl) {
         if (!itemEl) return;
+        itemEl.style.transition = "";
+        itemEl.style.transform = "";
         itemEl.classList.remove("is-swinging");
         void itemEl.offsetWidth;
         itemEl.classList.add("is-swinging");
@@ -2943,8 +2947,8 @@
         allSwingUnits.push(swingUnit);
         allFrameItems.push(wrapper);
 
-        wrapper.addEventListener("animationend", (e) => {
-          if (e.target === wrapper) wrapper.classList.remove("is-swinging");
+        wrapper.addEventListener("animationend", () => {
+          wrapper.classList.remove("is-swinging");
         });
 
         if (swingUnit) {
@@ -2985,45 +2989,67 @@
         track.appendChild(wrapper);
       });
 
-      // Mobile horizontal scroll pendulum shake & active caption sync
-      if (stage) {
-        let lastScrollLeft = stage.scrollLeft;
-        let lastSwingBurst = 0;
-        let scrollRaf = null;
+      // Debounced inertia-tilt + single smooth settle back to 0deg on horizontal scroll
+      const scroller = stage || track;
+      if (scroller && allFrameItems.length) {
+        let lastScrollLeft = scroller.scrollLeft;
+        let isScrolling = false;
+        let settleTimer = null;
 
-        stage.addEventListener("scroll", () => {
-          if (scrollRaf) return;
-          scrollRaf = requestAnimationFrame(() => {
-            scrollRaf = null;
-            const now = Date.now();
-            const currentScroll = stage.scrollLeft;
-            const delta = Math.abs(currentScroll - lastScrollLeft);
-            lastScrollLeft = currentScroll;
+        // Ensure smooth spring return pivots cleanly from top rail hook
+        allFrameItems.forEach((frame) => {
+          frame.style.transformOrigin = "50% 0%";
+          frame.style.willChange = "transform";
+        });
 
-            if (delta > 2 && now - lastSwingBurst > 520) {
-              lastSwingBurst = now;
-              allFrameItems.forEach((itemEl) => triggerItemPendulum(itemEl));
-            }
+        scroller.addEventListener("scroll", () => {
+          const currentScrollLeft = scroller.scrollLeft;
+          const delta = currentScrollLeft - lastScrollLeft;
+          lastScrollLeft = currentScrollLeft;
 
-            // Update live caption to the frame closest to the visible stage center
-            const stageRect = stage.getBoundingClientRect();
-            const stageCenter = stageRect.left + stageRect.width / 2;
-            let closestIdx = activeIndex;
-            let minDist = Infinity;
-            allFrameItems.forEach((itemEl, i) => {
-              const rect = itemEl.getBoundingClientRect();
-              const itemCenter = rect.left + rect.width / 2;
-              const dist = Math.abs(itemCenter - stageCenter);
-              if (dist < minDist) {
-                minDist = dist;
-                closestIdx = i;
-              }
-            });
-            if (closestIdx !== activeIndex) {
-              activeIndex = closestIdx;
-              setCaption(closestIdx);
+          // Subtle tilt proportional to swipe direction while moving (clamped to ±4.5deg)
+          const tilt = Math.max(-4.5, Math.min(4.5, -delta * 0.22));
+
+          if (!isScrolling) {
+            isScrolling = true;
+            // Remove any lingering animation class before applying live drag tilt
+            allFrameItems.forEach((f) => f.classList.remove("is-swinging"));
+          }
+
+          allFrameItems.forEach((frame) => {
+            frame.style.transition = "transform 120ms ease-out";
+            frame.style.transform = `rotate(${tilt}deg)`;
+          });
+
+          // Update live caption to the frame closest to the visible stage center
+          const stageRect = scroller.getBoundingClientRect();
+          const stageCenter = stageRect.left + stageRect.width / 2;
+          let closestIdx = activeIndex;
+          let minDist = Infinity;
+          allFrameItems.forEach((itemEl, i) => {
+            const rect = itemEl.getBoundingClientRect();
+            const itemCenter = rect.left + rect.width / 2;
+            const dist = Math.abs(itemCenter - stageCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = i;
             }
           });
+          if (closestIdx !== activeIndex) {
+            activeIndex = closestIdx;
+            setCaption(closestIdx);
+          }
+
+          // Reset debounce timer on every scroll tick
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            isScrolling = false;
+            // Smooth damped settle back to 0deg once finger/scroll stops
+            allFrameItems.forEach((frame) => {
+              frame.style.transition = "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)";
+              frame.style.transform = "rotate(0deg)";
+            });
+          }, 110);
         }, { passive: true });
       }
 
