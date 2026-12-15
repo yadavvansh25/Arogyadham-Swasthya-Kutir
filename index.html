@@ -1194,7 +1194,7 @@
           <!-- TWO-COLUMN BALANCED DINING SHOWCASE (AAHAR-VIHAR & PANCHVATI RASOI) -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-12">
             <!-- A) LEFT COLUMN — AAHAR-VIHAR -->
-            <div class="sanctuary-white-card flex flex-col justify-between overflow-hidden">
+            <div class="sanctuary-white-card flex flex-col justify-between h-full overflow-hidden">
               <div>
                 <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="aaharViharSlider" data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
@@ -1285,17 +1285,23 @@
               </div>
 
               <div
-                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <span class="text-xs text-sanctuary-muted">Breakfast, Lunch &amp; Dinner</span>
+                class="p-6 sm:p-8 pt-4 border-t border-gray-100 flex items-center justify-end">
                 <a href="./aahar-vihar-menu.html"
-                  class="btn-sanctuary-primary min-h-[44px] px-6 py-2.5 w-full sm:w-auto flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer gap-2">
-                  <span>VIEW MENU →</span>
+                  class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
+                  <span class="sanctuary-btn-dot" aria-hidden="true"></span>
+                  <span class="sanctuary-btn-label-default">VIEW MENU</span>
+                  <span class="sanctuary-btn-label-hover">
+                    <span>VIEW MENU</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </a>
               </div>
             </div>
 
             <!-- B) RIGHT COLUMN — PANCHVATI RASOI -->
-            <div class="sanctuary-white-card flex flex-col justify-between overflow-hidden">
+            <div class="sanctuary-white-card flex flex-col justify-between h-full overflow-hidden">
               <div>
                 <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="panchvatiRasoiSlider" data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
@@ -1393,11 +1399,17 @@
               </div>
 
               <div
-                class="p-6 sm:p-8 pt-0 border-t border-sanctuary-border pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <span class="text-xs text-sanctuary-muted">Pilgrim &amp; Community Dining</span>
+                class="p-6 sm:p-8 pt-4 border-t border-gray-100 flex items-center justify-end">
                 <a href="./panchvati-pasoee-menu.html"
-                  class="btn-sanctuary-primary min-h-[44px] px-6 py-2.5 w-full sm:w-auto flex items-center justify-center font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer gap-2">
-                  <span>VIEW MENU →</span>
+                  class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
+                  <span class="sanctuary-btn-dot" aria-hidden="true"></span>
+                  <span class="sanctuary-btn-label-default">VIEW MENU</span>
+                  <span class="sanctuary-btn-label-hover">
+                    <span>VIEW MENU</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </a>
               </div>
             </div>
