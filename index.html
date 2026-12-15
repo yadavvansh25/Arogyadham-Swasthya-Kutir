@@ -47,8 +47,8 @@
         "email": ["reservation@arogydham.co", "reservations@arogyadhamchitrakoot.org"],
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Majhgawan Road, Arogyadham Campus",
-          "addressLocality": "Chitrakoot",
+          "streetAddress": "Arogyadham Parisar",
+          "addressLocality": "Chitrakoot, Satna",
           "addressRegion": "Madhya Pradesh",
           "postalCode": "485334",
           "addressCountry": "IN"
@@ -1542,14 +1542,14 @@
         </header>
 
         <!-- Interactive Brass Picture Rail Stage -->
-        <div id="prStage" class="relative mt-10 w-full max-w-[1360px] mx-auto px-4 snap-x snap-mandatory overflow-x-auto min-[1380px]:overflow-visible pb-6 pr-stage-scroll">
+        <div id="prStage" class="relative mt-10 w-full max-w-[1360px] mx-auto px-4 snap-x snap-mandatory overflow-x-auto min-[1620px]:overflow-visible pb-6 pr-stage-scroll">
           <div class="relative inline-flex flex-col min-w-full w-max">
             <!-- Top Brass Gallery Rail -->
             <div aria-hidden="true" class="pr-rail left-0 right-0 w-full h-3 rounded-full relative z-10"></div>
 
             <!-- Hanging Frames Track -->
             <div id="prTrack"
-              class="relative flex items-start justify-start md:justify-center gap-4 sm:gap-5 lg:gap-6 pt-8 px-4 w-full">
+              class="relative flex items-start justify-start min-[1620px]:justify-center gap-4 sm:gap-5 lg:gap-6 pt-8 px-4 w-full">
               <!-- Frames injected via Vanilla JS -->
             </div>
           </div>
@@ -1617,7 +1617,7 @@
                 </div>
               </div>
               <p class="text-xs text-white/70 leading-relaxed">
-                Parisar, Majhgawan, Chitrakoot, MP 485334
+                Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334
               </p>
               <div class="flex items-center gap-2 text-[11px] text-sanctuary-gold-light">
                 <span>★ 4.7 Verified Google Rating</span>
@@ -1678,14 +1678,14 @@
 
           <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/40">
             <p>© 2026 Arogyadham Swasthya Kutir, Chitrakoot. Sacred Riverside Wellness Sanctuary, Chitrakoot.</p>
-            <div class="flex items-center gap-4">
-              <button type="button" onclick="showPolicyModal('privacy')"
-                class="hover:text-white cursor-pointer bg-transparent border-0 p-0 text-[11px] text-white/60">Privacy
-                Policy</button>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="./privacy-policy.html"
+                class="hover:text-white cursor-pointer text-[11px] text-white/60 transition-colors">Privacy
+                Policy</a>
               <span>•</span>
-              <button type="button" onclick="showPolicyModal('terms')"
-                class="hover:text-white cursor-pointer bg-transparent border-0 p-0 text-[11px] text-white/60">Terms
-                &amp; Conditions</button>
+              <a href="./terms-and-conditions.html"
+                class="hover:text-white cursor-pointer text-[11px] text-white/60 transition-colors">Terms
+                &amp; Conditions</a>
               <span>•</span>
               <button type="button" onclick="showPolicyModal('guidelines')"
                 class="hover:text-white cursor-pointer bg-transparent border-0 p-0 text-[11px] text-white/60">Ayurvedic
@@ -1771,7 +1771,7 @@
           </div>
           <div>
             <h3 class="font-cinzel text-base font-bold text-sanctuary-charcoal tracking-wider">Book A Stay • Arogyadham</h3>
-            <p class="text-[11px] text-sanctuary-muted">Arogya Dham Rd, Parisar, Chitrakoot, MP 485334</p>
+            <p class="text-[11px] text-sanctuary-muted">Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334</p>
           </div>
         </div>
         <button onclick="closeBookingDrawer()" aria-label="Close Booking Drawer"
@@ -2439,6 +2439,22 @@
             { label: "Setting", value: "Waterfront Lawns" },
             { label: "Sessions", value: "Dawn Pranayama" }
           ]
+        },
+        {
+          src: "https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&h=800&fit=crop&q=80",
+          alt: "Matrusadan Maternal and Child Wellness Sanctuary",
+          category: "MATERNAL & CHILD WELLNESS SANCTUARY",
+          title: "Matrusadan",
+          subtitle: "Dedicated holistic maternity, postnatal recovery, and women's wellness care blending classical Ayurvedic nurturing with compassionate medical supervision.",
+          highlights: [
+            "Holistic Antenatal & Postnatal Ayurvedic Care",
+            "Serene Mother & Child Recovery Suites",
+            "24/7 Experienced Clinical & Nursing Support"
+          ],
+          meta: [
+            { label: "Care", value: "Antenatal & Postnatal" },
+            { label: "Suites", value: "Mother & Child" }
+          ]
         }
       ];
 
@@ -2496,6 +2512,14 @@
 
       function renderCaption(idx) {
         const active = SLIDES[idx];
+        const highlightsHtml = active.highlights && active.highlights.length
+          ? `<ul class="mt-4 w-full max-w-[300px] space-y-1.5 text-left text-xs text-gray-700">${active.highlights.map(h => `
+            <li class="flex items-start gap-2">
+              <span class="text-sanctuaryGold font-bold leading-snug">&#10003;</span>
+              <span>${h}</span>
+            </li>`).join("")}
+          </ul>`
+          : "";
         const metaHtml = active.meta.map(row => `
         <div class="flex justify-between py-1.5 border-b border-gray-200/70">
           <dt class="text-gray-500">${row.label}</dt>
@@ -2508,6 +2532,7 @@
           <span class="text-[10px] font-bold tracking-[0.22em] text-sanctuaryGold uppercase">${active.category}</span>
           <h3 class="text-xl sm:text-2xl font-cinzel text-gray-900 mt-1">${active.title}</h3>
           <p class="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">${active.subtitle}</p>
+          ${highlightsHtml}
           <dl class="mt-5 w-full max-w-[260px] text-xs">${metaHtml}</dl>
           <a href="#booking-widget" class="inline-flex items-center gap-1.5 mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-sanctuaryGold hover:text-sanctuaryGoldHover border-b border-sanctuaryGold pb-1 transition-colors">
             LEARN MORE <span>&rarr;</span>
@@ -2856,6 +2881,19 @@
           drop: 8,
           tag: "55-Acre Sanctuary",
           details: ["Vedic & Wellness Reference Library", "Modern Cardio & Fitness Studio", "55-Acre Medicinal Flora Gardens", "Quiet Reading Verandahs"]
+        },
+        {
+          id: "gramodaya-ghee-bakery",
+          category: "ARTISANAL IN-HOUSE PRODUCE",
+          title: "Gramodaya Ghee & Bakery Products",
+          subtitle: "Pure A2 bilona ghee crafted from our Gaushala dairy alongside fresh, wholesome satvik bakery products prepared daily on campus.",
+          // TODO: Replace with Gramodaya Ghee & Bakery photo URL
+          image: "https://ik.imagekit.io/exnzknn2n/DSC00240.JPG",
+          frame: "white",
+          mat: true,
+          drop: 16,
+          tag: "Gramodaya Ghee & Bakery",
+          details: ["Pure A2 Bilona Desi Cow Ghee", "Fresh Satvik Campus Bakery", "Small-Batch Artisanal Preparation", "Zero Refined Preservatives"]
         }
       ];
 

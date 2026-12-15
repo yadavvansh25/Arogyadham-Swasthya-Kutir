@@ -1917,7 +1917,7 @@ function calculateTotals() {
 
 /* ================= COPY ADDRESS TO CLIPBOARD ================= */
 function copyAddress() {
-  const addressText = 'Arogya Dham Rd, Parisar, Majhgawan, Chitrakoot, Madhya Pradesh 485334';
+  const addressText = 'Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334';
   const copyLabel = document.getElementById('copy-btn-label');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(addressText).then(() => {
