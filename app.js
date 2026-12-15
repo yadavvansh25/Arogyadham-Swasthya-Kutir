@@ -994,7 +994,7 @@ function proceedToDjuboBooking(meta = null) {
 
   // Compose pre-filled WhatsApp message
   const waText = `Namaste Arogyadham Swasthya Kutir Concierge, I would like to book a stay:\n\n• Guest: ${guestName}\n• Contact: ${guestPhone}\n• Email: ${guestEmail || 'Not provided'}\n• Room Category: ${roomName}\n• Check-in: ${checkIn || 'To be decided'}\n• Check-out: ${checkOut || 'To be decided'}\n• Estimated Total: ${total}\n\nPlease confirm availability and payment details.`;
-  const waUrl = `https://wa.me/917670265334?text=${encodeURIComponent(waText)}`;
+  const waUrl = `https://wa.me/916261062326?text=${encodeURIComponent(waText)}`;
 
   // Close reservation drawer if open
   if (typeof closeBookingDrawer === 'function') {
@@ -2534,7 +2534,7 @@ function shareOrderOnWhatsApp() {
   text += `----------------------------\n`;
   text += `Kindly confirm table availability and dining reservation.`;
 
-  const url = `https://wa.me/917670265334?text=${encodeURIComponent(text)}`;
+  const url = `https://wa.me/916261062326?text=${encodeURIComponent(text)}`;
   window.open(url, '_blank');
 }
 
@@ -2823,7 +2823,7 @@ function sharePasoeeWhatsApp() {
   text += `----------------------------\n`;
   text += `Kindly confirm dining coupon reservation for our party.`;
 
-  const url = `https://wa.me/917670265334?text=${encodeURIComponent(text)}`;
+  const url = `https://wa.me/916261062326?text=${encodeURIComponent(text)}`;
   window.open(url, '_blank');
 }
 
