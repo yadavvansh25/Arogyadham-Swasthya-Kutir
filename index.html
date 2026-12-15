@@ -945,7 +945,8 @@
       </section>
 
       <!-- ================= 2. PRIMARY ROOMS & SUITES SECTION (2 MAIN GRAND WINGS) ================= -->
-      <section id="rooms-section" class="py-12 sm:py-24 bg-white border-b border-sanctuary-border relative">
+      <section id="rooms-section" class="py-12 sm:py-24 bg-white border-b border-sanctuary-border relative scroll-mt-20">
+        <div id="accommodations" class="absolute -top-20 pointer-events-none" aria-hidden="true"></div>
         <a id="rooms-wings" class="sr-only"></a>
         <div id="rooms-pillars" class="absolute -top-28"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1639,9 +1640,15 @@
           <div id="prCaptionBox" aria-live="polite" class="min-h-[3.5rem] transition-all duration-300">
             <p class="text-sm font-medium text-gray-900">Swipe left/right &amp; tap any frame to inspect</p>
           </div>
-          <a href="#booking-widget"
-            class="mt-2 inline-flex items-center justify-center min-h-[44px] gap-2 rounded-sm bg-sanctuaryGold hover:bg-sanctuaryGoldHover px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-sm transition">
-            EXPLORE CAMPUS STAY <span>&rarr;</span>
+          <a href="#accommodations"
+            onclick="event.preventDefault(); document.getElementById('accommodations')?.scrollIntoView({ behavior: 'smooth', block: 'start' });"
+            class="mt-2 sanctuary-interactive-btn relative z-20 cursor-pointer min-h-[44px]">
+            <span class="sanctuary-btn-dot" aria-hidden="true"></span>
+            <span class="sanctuary-btn-label-default">EXPLORE CAMPUS STAY</span>
+            <span class="sanctuary-btn-label-hover">
+              <span>EXPLORE CAMPUS STAY</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </span>
           </a>
         </div>
       </section>
@@ -2613,7 +2620,7 @@
           <p class="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">${active.subtitle}</p>
           ${highlightsHtml}
           <dl class="mt-5 w-full max-w-[260px] text-xs">${metaHtml}</dl>
-          <a href="#booking-widget" class="inline-flex items-center gap-1.5 mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-sanctuaryGold hover:text-sanctuaryGoldHover border-b border-sanctuaryGold pb-1 transition-colors">
+          <a href="#accommodations" onclick="event.preventDefault(); document.getElementById('accommodations')?.scrollIntoView({ behavior: 'smooth', block: 'start' });" class="inline-flex items-center gap-1.5 mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-sanctuaryGold hover:text-sanctuaryGoldHover border-b border-sanctuaryGold pb-1 transition-colors">
             LEARN MORE <span>&rarr;</span>
           </a>
         </div>
