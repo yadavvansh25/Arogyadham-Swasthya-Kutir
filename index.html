@@ -381,6 +381,21 @@
       animation: frameClickJolt 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    @keyframes prPendulumSwing {
+      0%   { transform: rotate(0deg); }
+      18%  { transform: rotate(4.5deg); }
+      38%  { transform: rotate(-3.5deg); }
+      58%  { transform: rotate(2.2deg); }
+      78%  { transform: rotate(-1.2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .pr-frame-item.is-swinging {
+      animation: prPendulumSwing 0.95s cubic-bezier(0.25, 1, 0.5, 1);
+      transform-origin: 50% 0%;
+      will-change: transform;
+    }
+
     /* Testimonials Dual-Row Infinite Marquee */
     @keyframes marqueeLeft {
       0% {
@@ -1525,14 +1540,16 @@
         </header>
 
         <!-- Interactive Brass Picture Rail Stage -->
-        <div id="prStage" class="relative mt-10 w-full max-w-[1360px] mx-auto px-4 snap-x snap-mandatory overflow-x-auto md:overflow-visible pb-6 pr-stage-scroll">
-          <!-- Top Brass Gallery Rail -->
-          <div aria-hidden="true" class="pr-rail w-full h-3 rounded-full relative z-10"></div>
+        <div id="prStage" class="relative mt-10 w-full max-w-[1360px] mx-auto px-4 snap-x snap-mandatory overflow-x-auto min-[1380px]:overflow-visible pb-6 pr-stage-scroll">
+          <div class="relative inline-flex flex-col min-w-full w-max">
+            <!-- Top Brass Gallery Rail -->
+            <div aria-hidden="true" class="pr-rail left-0 right-0 w-full h-3 rounded-full relative z-10"></div>
 
-          <!-- Hanging Frames Track -->
-          <div id="prTrack"
-            class="relative flex items-start justify-start md:justify-center gap-4 sm:gap-5 lg:gap-6 pt-8 min-w-max md:min-w-0 px-4">
-            <!-- Frames injected via Vanilla JS -->
+            <!-- Hanging Frames Track -->
+            <div id="prTrack"
+              class="relative flex items-start justify-start md:justify-center gap-4 sm:gap-5 lg:gap-6 pt-8 px-4 w-full">
+              <!-- Frames injected via Vanilla JS -->
+            </div>
           </div>
         </div>
 
@@ -2840,6 +2857,7 @@
         }
       ];
 
+      const stage = document.getElementById("prStage");
       const track = document.getElementById("prTrack");
       const captionBox = document.getElementById("prCaptionBox");
       const modal = document.getElementById("prModal");
@@ -2855,6 +2873,7 @@
 
       let activeIndex = 0;
       const allSwingUnits = [];
+      const allFrameItems = [];
 
       function setCaption(idx) {
         const item = FACILITIES[idx];
@@ -2873,13 +2892,20 @@
         unit.classList.add(animationClass);
       }
 
+      function triggerItemPendulum(itemEl) {
+        if (!itemEl) return;
+        itemEl.classList.remove("is-swinging");
+        void itemEl.offsetWidth;
+        itemEl.classList.add("is-swinging");
+      }
+
       // Render Hanging Frames on the Brass Rail
       FACILITIES.forEach((item, idx) => {
         const frameClass = item.frame === "oak" ? "pr-frame-oak" : item.frame === "white" ? "pr-frame-white" : "pr-frame-black";
         const initialTilt = (((idx * 37 + 11) % 5) - 2) * 0.6;
 
         const wrapper = document.createElement("div");
-        wrapper.className = "relative flex flex-col items-center group cursor-pointer shrink-0 snap-center";
+        wrapper.className = "pr-frame-item relative flex flex-col items-center group cursor-pointer shrink-0 snap-center";
         wrapper.style.marginTop = `${item.drop}px`;
 
         wrapper.innerHTML = `
@@ -2915,12 +2941,23 @@
 
         const swingUnit = wrapper.querySelector(".pr-swing-unit");
         allSwingUnits.push(swingUnit);
+        allFrameItems.push(wrapper);
+
+        wrapper.addEventListener("animationend", (e) => {
+          if (e.target === wrapper) wrapper.classList.remove("is-swinging");
+        });
 
         if (swingUnit) {
           swingUnit.addEventListener("animationend", () => {
             swingUnit.classList.remove("is-swinging", "is-clicked");
           });
         }
+
+        wrapper.addEventListener("touchstart", () => {
+          activeIndex = idx;
+          setCaption(idx);
+          triggerItemPendulum(wrapper);
+        }, { passive: true });
 
         wrapper.addEventListener("mouseenter", () => {
           activeIndex = idx;
@@ -2947,6 +2984,48 @@
 
         track.appendChild(wrapper);
       });
+
+      // Mobile horizontal scroll pendulum shake & active caption sync
+      if (stage) {
+        let lastScrollLeft = stage.scrollLeft;
+        let lastSwingBurst = 0;
+        let scrollRaf = null;
+
+        stage.addEventListener("scroll", () => {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = null;
+            const now = Date.now();
+            const currentScroll = stage.scrollLeft;
+            const delta = Math.abs(currentScroll - lastScrollLeft);
+            lastScrollLeft = currentScroll;
+
+            if (delta > 2 && now - lastSwingBurst > 520) {
+              lastSwingBurst = now;
+              allFrameItems.forEach((itemEl) => triggerItemPendulum(itemEl));
+            }
+
+            // Update live caption to the frame closest to the visible stage center
+            const stageRect = stage.getBoundingClientRect();
+            const stageCenter = stageRect.left + stageRect.width / 2;
+            let closestIdx = activeIndex;
+            let minDist = Infinity;
+            allFrameItems.forEach((itemEl, i) => {
+              const rect = itemEl.getBoundingClientRect();
+              const itemCenter = rect.left + rect.width / 2;
+              const dist = Math.abs(itemCenter - stageCenter);
+              if (dist < minDist) {
+                minDist = dist;
+                closestIdx = i;
+              }
+            });
+            if (closestIdx !== activeIndex) {
+              activeIndex = closestIdx;
+              setCaption(closestIdx);
+            }
+          });
+        }, { passive: true });
+      }
 
       function openModal(idx) {
         const item = FACILITIES[idx];
