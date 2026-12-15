@@ -639,6 +639,56 @@
 <body
   class="bg-white text-sanctuary-body font-montserrat antialiased selection:bg-sanctuary-gold selection:text-white overflow-x-hidden">
 
+  <!-- ================= WELCOME TERMS & PRIVACY CONSENT MODAL ================= -->
+  <div id="sanctuaryConsentModal" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
+    <div class="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white border border-sanctuaryGold/40 rounded-sm shadow-2xl">
+      <!-- Top Gold Accent Bar -->
+      <div class="h-1 w-full bg-sanctuaryGold"></div>
+
+      <div class="p-6 sm:p-8 text-left">
+        <p class="text-[10px] font-semibold tracking-[0.22em] uppercase text-sanctuaryGold">
+          AROGYADHAM SWASTHYA KUTIR
+        </p>
+        <h2 id="consentModalTitle" class="font-cinzel text-xl sm:text-2xl text-gray-900 mt-1.5 tracking-wide">
+          Terms &amp; Conditions &amp; Privacy Policy
+        </h2>
+
+        <div class="mt-4 max-h-56 overflow-y-auto pr-2 space-y-3 text-xs sm:text-[13px] text-gray-600 leading-relaxed border-y border-gray-100 py-4">
+          <p>
+            Welcome to <strong class="text-gray-900">Arogyadham Swasthya Kutir</strong> (<span class="text-gray-700">Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334</span>). By accessing and browsing our website or making a reservation, you agree to abide by our sanctuary guidelines and policies:
+          </p>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong class="text-gray-800">Sanctuary Code:</strong> Our campus is strictly a 100% Satvik Pure Vegetarian, alcohol-free, and smoke-free wellness sanctuary.</li>
+            <li><strong class="text-gray-800">Bookings &amp; Tariffs:</strong> All room tariffs are subject to applicable GST and standard check-in/check-out &amp; cancellation policies.</li>
+            <li><strong class="text-gray-800">Privacy &amp; Data Protection:</strong> Any personal or wellness consultation details shared during inquiries or bookings are kept strictly confidential and used solely to serve your stay.</li>
+          </ul>
+          <p class="pt-1">
+            Read full documents anytime:
+            <a href="./terms-and-conditions.html" target="_blank" rel="noopener noreferrer" class="text-sanctuaryGold font-semibold underline hover:opacity-80">Terms &amp; Conditions</a>
+            &nbsp;&bull;&nbsp;
+            <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-sanctuaryGold font-semibold underline hover:opacity-80">Privacy Policy</a>.
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <label class="flex items-center gap-2 min-h-[44px] text-xs text-gray-600 cursor-pointer select-none">
+            <input type="checkbox" id="consentAcknowledgeCheck" checked class="accent-[#c0a060] w-4 h-4 rounded-sm" />
+            <span>I agree to the Terms &amp; Privacy Policy</span>
+          </label>
+
+          <button type="button" id="acceptSanctuaryConsentBtn" class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
+            <span class="sanctuary-btn-dot" aria-hidden="true"></span>
+            <span class="sanctuary-btn-label-default">I AGREE &amp; ENTER</span>
+            <span class="sanctuary-btn-label-hover">
+              <span>I AGREE &amp; ENTER</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= 1. STREAMLINED TOP NAVIGATION (HERITAGE SANCTUARY STYLE) ================= -->
   <header id="sanctuary-nav"
     class="fixed top-0 left-0 right-0 z-50 bg-black/60 backdrop-blur-md border-b border-white/10 text-white transition-all duration-300">
@@ -3468,6 +3518,39 @@
         initAllSliders();
       } else {
         document.addEventListener('DOMContentLoaded', initAllSliders);
+      }
+    })();
+  </script>
+
+  <!-- ================= WELCOME TERMS & PRIVACY CONSENT LOGIC ================= -->
+  <script>
+    (function () {
+      function initSanctuaryConsentModal() {
+        const modal = document.getElementById('sanctuaryConsentModal');
+        const acceptBtn = document.getElementById('acceptSanctuaryConsentBtn');
+        const check = document.getElementById('consentAcknowledgeCheck');
+        if (!modal || !acceptBtn) return;
+
+        // Lock background scroll while initial Terms & Privacy modal is open
+        document.body.style.overflow = 'hidden';
+
+        acceptBtn.addEventListener('click', () => {
+          if (check && !check.checked) {
+            check.focus();
+            return;
+          }
+          modal.classList.add('opacity-0', 'pointer-events-none');
+          document.body.style.overflow = '';
+          setTimeout(() => {
+            modal.style.display = 'none';
+          }, 300);
+        });
+      }
+
+      if (document.readyState !== 'loading') {
+        initSanctuaryConsentModal();
+      } else {
+        document.addEventListener('DOMContentLoaded', initSanctuaryConsentModal);
       }
     })();
   </script>
