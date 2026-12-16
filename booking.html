@@ -421,14 +421,22 @@
 
             <!-- Booking Actions -->
             <div class="space-y-2.5">
+              <a id="proceed-djubo-btn"
+                href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/payment"
+                target="_blank" rel="noopener noreferrer"
+                class="w-full min-h-[46px] bg-[#c0a060] hover:bg-[#a17332] text-white font-bold text-[11px] uppercase tracking-[0.12em] rounded-sm shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 px-4 text-center">
+                <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
+                <span>PROCEED TO SECURE PAYMENT / BOOK NOW</span>
+              </a>
+
               <button type="button" id="confirm-whatsapp-btn"
-                class="w-full min-h-[46px] bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-[11px] uppercase tracking-[0.14em] rounded-sm shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 px-4">
+                class="w-full min-h-[44px] bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-[11px] uppercase tracking-[0.14em] rounded-sm shadow-sm transition-colors cursor-pointer flex items-center justify-center gap-2 px-4">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>CONFIRM &amp; BOOK VIA WHATSAPP</span>
               </button>
 
               <button type="button" id="direct-request-btn"
-                class="w-full min-h-[44px] bg-[#141414] hover:bg-[#c0a060] text-white font-bold text-[11px] uppercase tracking-[0.14em] rounded-sm border border-[#c0a060]/50 transition-colors cursor-pointer flex items-center justify-center gap-2 px-4">
+                class="w-full min-h-[44px] bg-[#141414] hover:bg-[#222222] text-white font-bold text-[11px] uppercase tracking-[0.14em] rounded-sm border border-[#c0a060]/40 transition-colors cursor-pointer flex items-center justify-center gap-2 px-4">
                 <i data-lucide="calendar-check" class="w-4 h-4"></i>
                 <span>DIRECT RESERVATION REQUEST</span>
               </button>
@@ -534,7 +542,8 @@
     }
 
     (function () {
-      // TODO: Connect live Djubo API/booking link if needed
+      const DJUBO_BOOKING_URL = 'https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/payment';
+
       const ROOM_CATEGORIES = [
         {
           id: 'mandakini',
@@ -544,9 +553,9 @@
           description: 'Waterfront heritage deck cottage featuring panoramic river views, teak interiors, and private copper tub.',
           image: 'https://ik.imagekit.io/exnzknn2n/DSC00280%20(1).JPG',
           plans: [
-            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 9600 },
-            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 10800 },
-            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 12000 }
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 9600, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 10800, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 12000, bookingUrl: DJUBO_BOOKING_URL }
           ]
         },
         {
@@ -557,9 +566,9 @@
           description: 'Spacious family stone-verandah cottage with hand-carved teak interiors and serene green lawns.',
           image: 'https://ik.imagekit.io/exnzknn2n/Screenshot_20261105_152604_Video%20Player.jpg?updatedAt=1794407151934',
           plans: [
-            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 8000 },
-            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 9000 },
-            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 10000 }
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 8000, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 9000, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 10000, bookingUrl: DJUBO_BOOKING_URL }
           ]
         },
         {
@@ -570,9 +579,9 @@
           description: 'Garden & river view sanctuary suite with dedicated living lounge, marble bath, and private sit-out.',
           image: 'https://ik.imagekit.io/exnzknn2n/Gemini_Generated_Image_56u08256u08256u0-clean.png',
           plans: [
-            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 6000 },
-            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 6750 },
-            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 7500 }
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 6000, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 6750, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 7500, bookingUrl: DJUBO_BOOKING_URL }
           ]
         },
         {
@@ -583,9 +592,9 @@
           description: 'Tranquil twin-bedded garden retreat with private attached balcony and herbal tea station.',
           image: 'https://ik.imagekit.io/exnzknn2n/Gemini_Generated_Image_6345xa6345xa6345-clean.png',
           plans: [
-            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 4400 },
-            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 4950 },
-            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 5500 }
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 4400, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 4950, bookingUrl: DJUBO_BOOKING_URL },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 5500, bookingUrl: DJUBO_BOOKING_URL }
           ]
         }
       ];
@@ -729,35 +738,44 @@
             const selectedItem = cart.get(k);
             const qty = selectedItem ? selectedItem.qty : 0;
 
-            const actionControl = qty === 0
+            const qtyControl = qty === 0
               ? `<button type="button" data-plan-add="${room.id}::${plan.id}"
-                   class="min-h-[44px] px-5 py-2 bg-[#141414] hover:bg-[#c0a060] text-white text-[11px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer shrink-0">
-                   Select Room
+                   class="min-h-[44px] px-3.5 py-2 bg-white hover:bg-sanctuaryIvory border border-sanctuaryBorder hover:border-[#c0a060] text-sanctuaryDark text-[10px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer shrink-0">
+                   + Estimate
                  </button>`
               : `<div class="inline-flex items-center border border-[#c0a060] rounded-sm overflow-hidden bg-white min-h-[44px] shrink-0">
                    <button type="button" data-plan-dec="${room.id}::${plan.id}" aria-label="Decrease rooms"
-                     class="w-10 h-11 flex items-center justify-center bg-sanctuaryIvory hover:bg-[#c0a060] hover:text-white text-sanctuaryDark font-bold transition-colors cursor-pointer">−</button>
-                   <span class="w-9 text-center text-xs font-bold text-sanctuaryDark">${qty}</span>
+                     class="w-9 h-11 flex items-center justify-center bg-sanctuaryIvory hover:bg-[#c0a060] hover:text-white text-sanctuaryDark font-bold transition-colors cursor-pointer">−</button>
+                   <span class="w-8 text-center text-xs font-bold text-sanctuaryDark">${qty}</span>
                    <button type="button" data-plan-inc="${room.id}::${plan.id}" aria-label="Increase rooms"
-                     class="w-10 h-11 flex items-center justify-center bg-sanctuaryIvory hover:bg-[#c0a060] hover:text-white text-sanctuaryDark font-bold transition-colors cursor-pointer">+</button>
+                     class="w-9 h-11 flex items-center justify-center bg-sanctuaryIvory hover:bg-[#c0a060] hover:text-white text-sanctuaryDark font-bold transition-colors cursor-pointer">+</button>
                  </div>`;
+
+            const bookNowBtn = `<a href="${plan.bookingUrl}" target="_blank" rel="noopener noreferrer" data-plan-book="${room.id}::${plan.id}"
+              class="min-h-[44px] px-5 py-2 bg-[#141414] hover:bg-[#c0a060] text-white text-[11px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0">
+              <span>BOOK NOW</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </a>`;
 
             return `
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 bg-sanctuaryIvory/70 border ${qty > 0 ? 'border-[#c0a060] bg-[#FAF6EE]' : 'border-sanctuaryBorder'} rounded-sm transition-colors">
                 <div class="min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-xs sm:text-sm font-bold text-sanctuaryDark">${plan.label}</span>
-                    ${qty > 0 ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-[#c0a060]/15 text-[#9e7436] rounded-sm">Selected</span>' : ''}
+                    ${qty > 0 ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-[#c0a060]/15 text-[#9e7436] rounded-sm">In Summary</span>' : ''}
                   </div>
                   <p class="text-[11px] text-sanctuaryMuted mt-0.5">${plan.note}</p>
                 </div>
 
-                <div class="flex items-center justify-between sm:justify-end gap-4">
+                <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3">
                   <div class="text-left sm:text-right">
                     <div class="font-cinzel text-lg sm:text-xl font-bold text-sanctuaryDark">₹${plan.price.toLocaleString('en-IN')}</div>
                     <span class="text-[10px] text-sanctuaryMuted block">+ GST / night (${nights} ${nights === 1 ? 'night' : 'nights'}: ₹${(plan.price * nights).toLocaleString('en-IN')})</span>
                   </div>
-                  ${actionControl}
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${qtyControl}
+                    ${bookNowBtn}
+                  </div>
                 </div>
               </div>
             `;
@@ -856,7 +874,7 @@
           if (!items.length) {
             summaryItemsEl.innerHTML = `
               <div class="p-4 border border-dashed border-sanctuaryBorder bg-sanctuaryIvory/50 rounded-sm text-center text-xs text-sanctuaryMuted">
-                No room plan selected yet. Click <strong>Select Room</strong> on any rate plan on the left.
+                No room plan estimated yet. Click <strong>+ Estimate</strong> to calculate totals, or click <strong>BOOK NOW</strong> for instant payment.
               </div>
             `;
           } else {
