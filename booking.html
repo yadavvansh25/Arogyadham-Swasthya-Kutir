@@ -335,8 +335,14 @@
     <div class="flex flex-col lg:flex-row items-start gap-8">
 
       <!-- LEFT COLUMN (70% desktop): ROOM CATEGORIES & 3 PRICING PLANS -->
-      <div class="w-full lg:w-[70%] space-y-6" id="rooms-rate-list">
-        <!-- Populated dynamically via JS -->
+      <div class="w-full lg:w-[70%]">
+        <div id="rooms-nav-bar" class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <a href="./swasthya-kutir.html" class="text-xs uppercase tracking-widest text-gray-500 hover:text-sanctuaryGold transition-colors min-h-[44px] inline-flex items-center">← Back to Swasthya Kutir Suites</a>
+          <a id="view-all-categories-link" href="./booking.html" class="hidden text-xs uppercase tracking-widest text-sanctuaryGold hover:underline min-h-[44px] inline-flex items-center">View All Categories</a>
+        </div>
+        <div class="space-y-6" id="rooms-rate-list">
+          <!-- Populated dynamically via JS -->
+        </div>
       </div>
 
       <!-- RIGHT COLUMN (30% desktop): STICKY BOOKING SUMMARY -->
@@ -659,13 +665,16 @@
         }
       }
 
-      function getSortedCategories() {
+      function getVisibleCategories() {
         const params = new URLSearchParams(window.location.search);
         const reqRoom = (params.get('room') || '').trim().toLowerCase();
         const matched = ROOM_CATEGORIES.find(r => r.id === reqRoom);
-        if (!matched) return ROOM_CATEGORIES.slice();
+        if (!matched) {
+          highlightedRoomId = null;
+          return ROOM_CATEGORIES.slice();
+        }
         highlightedRoomId = matched.id;
-        return [matched, ...ROOM_CATEGORIES.filter(r => r.id !== matched.id)];
+        return [matched];
       }
 
       function keyFor(roomId, planId) {
@@ -701,7 +710,12 @@
 
       function renderRooms() {
         if (!roomsListEl) return;
-        const categories = getSortedCategories();
+        const categories = getVisibleCategories();
+        const viewAllLink = document.getElementById('view-all-categories-link');
+        if (viewAllLink) {
+          if (highlightedRoomId) viewAllLink.classList.remove('hidden');
+          else viewAllLink.classList.add('hidden');
+        }
         const nights = getNights();
 
         roomsListEl.innerHTML = categories.map(room => {
@@ -968,8 +982,6 @@
 
       function bootBookingPage() {
         initDates();
-        const categories = getSortedCategories();
-        // Pre-select the CP / MAP default or keep 0? Leave selectable, highlight clicked ?room=, and if ?room= exists scroll cleanly
         renderRooms();
         renderSummary();
 
