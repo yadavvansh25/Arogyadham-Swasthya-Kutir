@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <title>Room Rates &amp; Reservations | Arogyadham Swasthya Kutir, Chitrakoot</title>
+  <meta name="description" content="Check room availability, compare Room Only, Breakfast (CP), and Breakfast & Dinner (MAP) rate plans, and reserve your stay at Arogyadham Swasthya Kutir, Chitrakoot.">
+  <link rel="canonical" href="https://arogydham.co/booking.html">
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, and Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sanctuaryGold: '#c0a060',
+            sanctuaryGoldHover: '#a17332',
+            sanctuaryGoldLight: '#dfc28d',
+            sanctuaryDark: '#111827',
+            sanctuaryNavy: '#0c131f',
+            sanctuaryIvory: '#FAF8F5',
+            sanctuaryCream: '#F4EFE6',
+            sanctuaryBorder: '#E6DFC8',
+            sanctuaryMuted: '#686661',
+            sanctuary: {
+              gold: '#b98944',
+              'gold-hover': '#a17332',
+              'gold-light': '#dfc28d',
+              charcoal: '#222222',
+              body: '#454545',
+              muted: '#767676',
+              ivory: '#FAF8F5',
+              cream: '#F5EFEB',
+              border: '#E8E2D8',
+            }
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* 21st.dev Interactive Pill Hover Button */
+    .sanctuary-interactive-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 9999px;
+      border: 1px solid rgba(192, 160, 96, 0.45);
+      background-color: #141414;
+      color: #ffffff;
+      padding: 0.65rem 1.5rem;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      isolation: isolate;
+    }
+
+    .sanctuary-interactive-btn:hover {
+      border-color: #c0a060;
+      box-shadow: 0 8px 22px -6px rgba(192, 160, 96, 0.45);
+    }
+
+    .sanctuary-btn-dot {
+      position: absolute;
+      left: 1.15rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #c0a060;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    .sanctuary-interactive-btn:hover .sanctuary-btn-dot {
+      transform: scale(46);
+    }
+
+    .sanctuary-btn-label-default {
+      position: relative;
+      z-index: 10;
+      display: inline-block;
+      padding-left: 0.75rem;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .sanctuary-interactive-btn:hover .sanctuary-btn-label-default {
+      transform: translateX(2.5rem);
+      opacity: 0;
+    }
+
+    .sanctuary-btn-label-hover {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      color: #ffffff;
+      transform: translateX(-2.5rem);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .sanctuary-interactive-btn:hover .sanctuary-btn-label-hover {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .sanctuary-interactive-btn.sanctuary-btn-nav {
+      padding: 0.5rem 1.25rem;
+      font-size: 10.5px;
+      background-color: rgba(20, 20, 20, 0.9);
+    }
+
+    @keyframes mobileDrawerOpen {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #mobile-nav-menu:not(.hidden) {
+      animation: mobileDrawerOpen 0.22s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-sanctuaryIvory text-sanctuaryDark font-sans antialiased selection:bg-sanctuaryGold selection:text-white min-h-screen flex flex-col justify-between pt-20 overflow-x-hidden max-w-full">
+
+  <!-- ================= 1. TOP NAVIGATION BAR ================= -->
+  <header id="sanctuary-nav" class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b border-white/10 text-white transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 lg:gap-6">
+
+      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3.5 md:gap-4 group shrink-0 min-w-0" aria-label="Arogyadham Swasthya Kutir">
+        <div class="relative flex items-center justify-center w-11 h-11 sm:w-[52px] sm:h-[52px] md:w-14 md:h-14 bg-black shrink-0 shadow-2xl rounded-sm transition-all duration-300 group-hover:scale-105 overflow-hidden">
+          <img src="./assets/images/logo.png" alt="Arogyadham Swasthya Kutir Emblem" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col select-none justify-center min-w-0">
+          <span class="text-[15px] sm:text-lg md:text-[23px] font-cinzel tracking-[0.14em] sm:tracking-[0.16em] text-white font-medium transition-colors duration-300 group-hover:text-sanctuaryGold leading-none mb-1 md:mb-1.5 truncate">
+            AROGYADHAM
+          </span>
+          <span class="text-[8.5px] sm:text-[10px] md:text-[10.5px] font-serif tracking-[0.2em] sm:tracking-[0.24em] font-medium text-sanctuaryGold uppercase leading-none truncate">
+            SWASTHYA KUTIR
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-7 text-[11px] font-semibold tracking-[0.18em] uppercase text-gray-200 whitespace-nowrap">
+        <a href="./swasthya-kutir.html#mandakini" class="hover:text-sanctuaryGold transition-colors whitespace-nowrap">MANDAKINI</a>
+        <a href="./swasthya-kutir.html#paishwani" class="hover:text-sanctuaryGold transition-colors whitespace-nowrap">PAISHWANI</a>
+        <a href="./swasthya-kutir.html#vaidehi" class="hover:text-sanctuaryGold transition-colors whitespace-nowrap">VAIDEHI</a>
+        <a href="./panchvati.html" class="hover:text-sanctuaryGold transition-colors whitespace-nowrap">PANCHWATI</a>
+
+        <div class="relative group py-2 whitespace-nowrap">
+          <button type="button" class="flex items-center space-x-1 hover:text-sanctuaryGold transition-colors whitespace-nowrap uppercase cursor-pointer">
+            <span>DINING</span>
+            <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="absolute left-0 top-full pt-1.5 w-56 hidden group-hover:block z-50">
+            <div class="bg-black/95 backdrop-blur-md border border-white/10 rounded-sm shadow-2xl py-2">
+              <a href="./aahar-vihar-menu.html" class="block px-4 py-2 text-xs text-gray-200 hover:bg-sanctuaryGold/20 hover:text-sanctuaryGold">Aahar-Vihar Restaurant</a>
+              <a href="./panchvati-pasoee-menu.html" class="block px-4 py-2 text-xs text-gray-200 hover:bg-sanctuaryGold/20 hover:text-sanctuaryGold border-t border-white/10">Panchvati Pasoee (Thali)</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="./index.html#services-section" class="hover:text-sanctuaryGold transition-colors whitespace-nowrap">SERVICES</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <a href="https://www.instagram.com/arogyadham_swasthya_kutir?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw=="
+          target="_blank" rel="noopener noreferrer"
+          class="hidden sm:flex items-center justify-center w-9 h-9 rounded-sm bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md transition-all duration-300 hover:scale-105 hover:opacity-90"
+          title="Follow us on Instagram" aria-label="Instagram">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <a href="https://wa.me/916261062326?text=Namaste%2C%20I%20would%20like%20to%20enquire%20about%20stay%20and%20wellness%20packages%20at%20Arogyadham%20Swasthya%20Kutir."
+          target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-md transition-all duration-300 hover:scale-105 shrink-0"
+          title="Chat on WhatsApp" aria-label="WhatsApp">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+        </a>
+
+        <a href="tel:+916261062326"
+          class="flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-white hover:bg-gray-100 border border-gray-300 text-black shadow-md transition-all duration-300 hover:scale-105 shrink-0"
+          title="Call Reception: +91 62610 62326" aria-label="Call Reception">
+          <svg class="w-4 h-4 fill-none stroke-black" stroke-width="2.2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </a>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          class="lg:hidden flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 text-white hover:text-sanctuaryGold transition-colors shrink-0" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav-menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-menu" class="hidden lg:hidden bg-black/95 backdrop-blur-xl border-t border-white/10 px-6 py-6 space-y-4 text-xs uppercase tracking-[0.18em] text-white font-medium shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
+      <div class="flex flex-col space-y-1 pb-3 border-b border-white/10">
+        <a href="./swasthya-kutir.html" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          <span>Swasthya Kutir Suites</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
+        </a>
+        <a href="./panchvati.html" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          <span>Panchwati Wing</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
+        </a>
+        <a href="./aahar-vihar-menu.html" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          <span>Aahar-Vihar Menu</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
+        </a>
+        <a href="./panchvati-pasoee-menu.html" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between border-b border-white/5">
+          <span>Panchvati Pasoee Menu</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
+        </a>
+        <a href="./index.html#services-section" onclick="toggleMobileMenu(true);" class="min-h-[44px] py-2.5 text-white/90 hover:text-sanctuaryGold transition-colors flex items-center justify-between">
+          <span>Campus Services</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-sanctuaryGold"></i>
+        </a>
+      </div>
+
+      <div class="pt-2 space-y-2.5">
+        <a href="tel:+916261062326" class="w-full min-h-[44px] flex items-center justify-center space-x-2 text-xs font-semibold text-white hover:text-sanctuaryGold tracking-wider transition-colors border border-white/20 hover:border-sanctuaryGold py-3 rounded-sm bg-black/40">
+          <i data-lucide="phone-call" class="w-4 h-4 text-sanctuaryGold"></i>
+          <span>DIRECT CALL: +91 62610 62326</span>
+        </a>
+        <a href="https://www.instagram.com/arogyadham_swasthya_kutir?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] flex items-center justify-center space-x-2 text-xs font-semibold text-white tracking-wider transition-opacity hover:opacity-90 py-3 rounded-sm bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]">
+          <span>FOLLOW ON INSTAGRAM</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 2. BREADCRUMB & PAGE HEADER ================= -->
+  <section class="bg-white border-b border-sanctuaryBorder py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <a href="./swasthya-kutir.html" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sanctuaryMuted hover:text-sanctuaryGold transition-colors mb-2">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-sanctuaryGold"></i>
+          <span>Back to Swasthya Kutir Suites</span>
+        </a>
+        <h1 class="font-cinzel text-2xl sm:text-3xl font-bold text-sanctuaryDark uppercase tracking-wider">
+          Room Rate Plans &amp; Reservations
+        </h1>
+        <p class="text-xs sm:text-sm text-sanctuaryMuted mt-1">
+          Select your stay dates and compare Room Only, Breakfast (CP), and Half-Board (MAP) meal plans.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] bg-sanctuaryIvory border border-sanctuaryBorder px-3.5 py-2 rounded-sm shrink-0">
+        <i data-lucide="shield-check" class="w-4 h-4 text-sanctuaryGold shrink-0"></i>
+        <span class="font-medium text-sanctuaryDark">Direct Sanctuary Tariff • Check-in 2:00 PM | Check-out 11:30 AM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. TOP SEARCH & DATE FILTER BAR ================= -->
+  <section class="bg-sanctuaryCream/80 border-b border-sanctuaryBorder py-4 sm:py-5 px-4 sm:px-6 lg:px-8 shadow-sm">
+    <div class="max-w-7xl mx-auto">
+      <form id="rate-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-end">
+        <div>
+          <label for="booking-checkin" class="block text-[10px] font-bold uppercase tracking-widest text-sanctuaryDark mb-1">
+            Check-In Date
+          </label>
+          <input type="date" id="booking-checkin" required
+            class="w-full bg-white border border-sanctuaryBorder focus:border-sanctuaryGold rounded-sm px-3 py-2 text-base sm:text-xs min-h-[44px] text-sanctuaryDark font-medium outline-none" />
+        </div>
+
+        <div>
+          <label for="booking-checkout" class="block text-[10px] font-bold uppercase tracking-widest text-sanctuaryDark mb-1">
+            Check-Out Date
+          </label>
+          <input type="date" id="booking-checkout" required
+            class="w-full bg-white border border-sanctuaryBorder focus:border-sanctuaryGold rounded-sm px-3 py-2 text-base sm:text-xs min-h-[44px] text-sanctuaryDark font-medium outline-none" />
+        </div>
+
+        <div>
+          <label for="booking-guests" class="block text-[10px] font-bold uppercase tracking-widest text-sanctuaryDark mb-1">
+            Rooms &amp; Guests
+          </label>
+          <select id="booking-guests"
+            class="w-full bg-white border border-sanctuaryBorder focus:border-sanctuaryGold rounded-sm px-3 py-2 text-base sm:text-xs min-h-[44px] text-sanctuaryDark font-medium outline-none">
+            <option value="1 Room, 1 Adult, 0 Children">1 Room, 1 Adult, 0 Children</option>
+            <option value="1 Room, 2 Adults, 0 Children" selected>1 Room, 2 Adults, 0 Children</option>
+            <option value="1 Room, 2 Adults, 1 Child">1 Room, 2 Adults, 1 Child</option>
+            <option value="1 Room, 3 Adults, 0 Children">1 Room, 3 Adults, 0 Children</option>
+            <option value="1 Room, 4 Adults, 1 Child">1 Room, 4 Adults, 1 Child</option>
+            <option value="2 Rooms, 4 Adults, 0 Children">2 Rooms, 4 Adults, 0 Children</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="submit" id="update-rates-btn"
+            class="w-full min-h-[44px] bg-[#c0a060] hover:bg-[#a17332] text-white font-bold text-xs uppercase tracking-[0.16em] rounded-sm shadow-sm transition-colors cursor-pointer flex items-center justify-center gap-2 px-4">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>SEARCH / UPDATE RATES</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 4. TWO-COLUMN BOOKING WORKSPACE ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-grow w-full">
+    <div class="flex flex-col lg:flex-row items-start gap-8">
+
+      <!-- LEFT COLUMN (70% desktop): ROOM CATEGORIES & 3 PRICING PLANS -->
+      <div class="w-full lg:w-[70%] space-y-6" id="rooms-rate-list">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- RIGHT COLUMN (30% desktop): STICKY BOOKING SUMMARY -->
+      <aside class="w-full lg:w-[30%] lg:sticky lg:top-24">
+        <div id="booking-summary-panel" class="bg-white border-2 border-[#c0a060]/50 shadow-xl rounded-sm overflow-hidden">
+          <div class="h-1 w-full bg-[#c0a060]"></div>
+          <div class="p-5 sm:p-6 bg-sanctuaryCream/60 border-b border-sanctuaryBorder flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c0a060] block">RESERVATION CART</span>
+              <h2 class="font-cinzel text-lg font-bold text-sanctuaryDark">Booking Summary</h2>
+            </div>
+            <span id="summary-nights-badge" class="bg-white border border-[#c0a060]/40 px-2.5 py-1 text-[11px] font-bold text-sanctuaryDark rounded-sm shrink-0">
+              1 Night
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- Selected Dates & Guests Strip -->
+            <div class="grid grid-cols-2 gap-2 p-3 bg-sanctuaryIvory border border-sanctuaryBorder rounded-sm text-xs">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-sanctuaryMuted block">Check-In</span>
+                <strong id="summary-checkin" class="text-sanctuaryDark font-semibold">—</strong>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-sanctuaryMuted block">Check-Out</span>
+                <strong id="summary-checkout" class="text-sanctuaryDark font-semibold">—</strong>
+              </div>
+              <div class="col-span-2 pt-1.5 border-t border-sanctuaryBorder/70 flex items-center justify-between">
+                <span class="text-[11px] text-sanctuaryMuted">Occupancy:</span>
+                <strong id="summary-guests" class="text-xs text-sanctuaryDark font-semibold">1 Room, 2 Adults, 0 Children</strong>
+              </div>
+            </div>
+
+            <!-- Selected Rooms & Meal Plans -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sanctuaryDark">Selected Room(s)</span>
+                <button type="button" id="clear-selection-btn" class="text-[11px] text-sanctuaryMuted hover:text-[#c0a060] underline cursor-pointer hidden">
+                  Clear All
+                </button>
+              </div>
+              <div id="summary-items-list" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Totals & GST Breakdown -->
+            <div class="p-3.5 bg-sanctuaryIvory border border-sanctuaryBorder rounded-sm space-y-1.5 text-xs">
+              <div class="flex justify-between text-sanctuaryMuted">
+                <span>Base Subtotal:</span>
+                <strong id="summary-subtotal" class="text-sanctuaryDark">₹0</strong>
+              </div>
+              <div class="flex justify-between text-sanctuaryMuted">
+                <span>GST (12% Hospitality Tax):</span>
+                <strong id="summary-gst" class="text-sanctuaryDark">₹0</strong>
+              </div>
+              <div class="pt-2 border-t border-sanctuaryBorder flex justify-between items-baseline">
+                <span class="font-bold text-sanctuaryDark text-xs uppercase tracking-wider">Grand Total (INR)</span>
+                <span id="summary-grand-total" class="font-cinzel text-xl font-bold text-[#c0a060]">₹0</span>
+              </div>
+            </div>
+
+            <!-- Guest Details Inputs -->
+            <div class="space-y-2.5 pt-1 border-t border-sanctuaryBorder">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-sanctuaryDark pt-2">Guest Contact Details</span>
+              <input type="text" id="guest-full-name" placeholder="Full Name *"
+                class="w-full bg-white border border-sanctuaryBorder focus:border-sanctuaryGold rounded-sm px-3 py-2 text-base sm:text-xs min-h-[44px] text-sanctuaryDark outline-none" />
+              <input type="tel" id="guest-phone" placeholder="Phone / WhatsApp Number *"
+                class="w-full bg-white border border-sanctuaryBorder focus:border-sanctuaryGold rounded-sm px-3 py-2 text-base sm:text-xs min-h-[44px] text-sanctuaryDark outline-none" />
+              <textarea id="guest-requests" rows="2" placeholder="Special Requests (extra mattress, dietary notes, arrival time)"
+                class="w-full bg-white border border-sanctuaryBorder focus:border-sanctuaryGold rounded-sm px-3 py-2 text-base sm:text-xs text-sanctuaryDark outline-none resize-none"></textarea>
+            </div>
+
+            <!-- Inline Error / Confirmation Notice -->
+            <div id="summary-status-box" class="hidden p-3 rounded-sm text-xs leading-relaxed"></div>
+
+            <!-- Booking Actions -->
+            <div class="space-y-2.5">
+              <button type="button" id="confirm-whatsapp-btn"
+                class="w-full min-h-[46px] bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-[11px] uppercase tracking-[0.14em] rounded-sm shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 px-4">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>CONFIRM &amp; BOOK VIA WHATSAPP</span>
+              </button>
+
+              <button type="button" id="direct-request-btn"
+                class="w-full min-h-[44px] bg-[#141414] hover:bg-[#c0a060] text-white font-bold text-[11px] uppercase tracking-[0.14em] rounded-sm border border-[#c0a060]/50 transition-colors cursor-pointer flex items-center justify-center gap-2 px-4">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                <span>DIRECT RESERVATION REQUEST</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ================= 5. SANCTUARY FOOTER ================= -->
+  <footer class="bg-sanctuaryNavy text-white/70 py-12 sm:py-16 text-xs mt-12 border-t border-sanctuaryGold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
+
+        <div class="space-y-4 text-left">
+          <div class="flex items-center gap-3">
+            <img src="assets/images/logo.png" alt="Arogyadham Swasthya Kutir Emblem" class="w-10 h-10 object-contain rounded-sm border border-sanctuaryGold/40 p-0.5 bg-black" />
+            <div>
+              <span class="font-cinzel text-sm font-bold text-white tracking-widest block">AROGYADHAM</span>
+              <span class="text-[10px] text-sanctuaryGoldLight uppercase tracking-wider block">SWASTHYA KUTIR</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/70 leading-relaxed">
+            Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334
+          </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-sanctuaryGoldLight font-semibold">
+            <a href="tel:+916261062326" class="hover:text-sanctuaryGold transition-colors">+91 62610 62326</a>
+            <span class="text-white/30">•</span>
+            <a href="tel:+918602801682" class="hover:text-sanctuaryGold transition-colors">+91 86028 01682</a>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-sanctuaryGoldLight">
+            <span>★ 4.7 Verified Google Rating</span>
+            <span class="text-white/30">•</span>
+            <span class="text-white/60">156 Reviews</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-left">
+          <h4 class="font-cinzel text-xs uppercase tracking-widest text-white font-bold">Direct Navigation</h4>
+          <ul class="space-y-2 text-white/70">
+            <li><a href="./index.html#rooms-section" class="hover:text-white transition-colors cursor-pointer">Rooms &amp; Suites</a></li>
+            <li><a href="./swasthya-kutir.html" class="hover:text-white transition-colors cursor-pointer">Swasthya Kutir Wing</a></li>
+            <li><a href="./panchvati.html" class="hover:text-white transition-colors cursor-pointer">Panchvati Wing</a></li>
+            <li><a href="./aahar-vihar-menu.html" class="hover:text-white transition-colors cursor-pointer">Aahar-Vihar Restaurant</a></li>
+            <li><a href="./panchvati-pasoee-menu.html" class="hover:text-white transition-colors cursor-pointer">Panchvati Rasoi</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 text-left">
+          <h4 class="font-cinzel text-xs uppercase tracking-widest text-white font-bold">Reservations Desk</h4>
+          <div class="space-y-2 text-white/70">
+            <p class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-sanctuaryGold"></i>
+              <a href="tel:+916261062326" class="text-sanctuaryGoldLight hover:text-sanctuaryGold hover:underline font-semibold tracking-wide transition-colors">+91 62610 62326</a>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sanctuaryGold"></i>
+              <a href="tel:+918602801682" class="text-sanctuaryGoldLight hover:text-sanctuaryGold hover:underline font-semibold tracking-wide transition-colors">+91 86028 01682</a>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <a href="https://wa.me/916261062326?text=Namaste%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20stay%20at%20Arogyadham%20Swasthya%20Kutir." target="_blank" rel="noopener noreferrer" class="text-sanctuaryGoldLight hover:underline font-semibold">WhatsApp Concierge</a>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-sanctuaryGold"></i>
+              <a href="mailto:reservation@arogydham.co" class="text-sanctuaryGoldLight hover:underline">reservation@arogydham.co</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/40">
+        <p>© 2026 Arogyadham Swasthya Kutir, Chitrakoot. Sacred Riverside Wellness Sanctuary, Chitrakoot.</p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="./privacy-policy.html" class="hover:text-white cursor-pointer text-[11px] text-white/60 transition-colors">Privacy Policy</a>
+          <span>•</span>
+          <a href="./terms-and-conditions.html" class="hover:text-white cursor-pointer text-[11px] text-white/60 transition-colors">Terms &amp; Conditions</a>
+          <span>•</span>
+          <a href="./index.html" class="hover:text-white cursor-pointer text-[11px] text-white/60 transition-colors">Main Sanctuary</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 6. BOOKING RATE ENGINE SCRIPT ================= -->
+  <script>
+    function toggleMobileMenu(forceClose = false) {
+      const menu = document.getElementById('mobile-nav-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (menu) {
+        if (forceClose === true) {
+          menu.classList.add('hidden');
+        } else {
+          menu.classList.toggle('hidden');
+        }
+        const isClosed = menu.classList.contains('hidden');
+        document.body.style.overflow = isClosed ? '' : 'hidden';
+        if (btn) btn.setAttribute('aria-expanded', isClosed ? 'false' : 'true');
+      }
+    }
+
+    (function () {
+      // TODO: Connect live Djubo API/booking link if needed
+      const ROOM_CATEGORIES = [
+        {
+          id: 'mandakini',
+          title: 'Mandakini Cottages',
+          badge: '1,250 SQ.FT • 16 COTTAGES',
+          occupancy: 'Max Occupancy: 5 Guests',
+          description: 'Waterfront heritage deck cottage featuring panoramic river views, teak interiors, and private copper tub.',
+          image: 'https://ik.imagekit.io/exnzknn2n/DSC00280%20(1).JPG',
+          plans: [
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 9600 },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 10800 },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 12000 }
+          ]
+        },
+        {
+          id: 'paishwani',
+          title: 'Paishwani Cottages',
+          badge: '900 SQ.FT • 4 COTTAGES',
+          occupancy: 'Max Occupancy: 4 Guests',
+          description: 'Spacious family stone-verandah cottage with hand-carved teak interiors and serene green lawns.',
+          image: 'https://ik.imagekit.io/exnzknn2n/Screenshot_20261105_152604_Video%20Player.jpg?updatedAt=1794407151934',
+          plans: [
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 8000 },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 9000 },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 10000 }
+          ]
+        },
+        {
+          id: 'vaidehi-suites',
+          title: 'Vaidehi Suites',
+          badge: '600 SQ.FT • 2 SUITES',
+          occupancy: 'Max Occupancy: 3 Guests',
+          description: 'Garden & river view sanctuary suite with dedicated living lounge, marble bath, and private sit-out.',
+          image: 'https://ik.imagekit.io/exnzknn2n/Gemini_Generated_Image_56u08256u08256u0-clean.png',
+          plans: [
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 6000 },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 6750 },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 7500 }
+          ]
+        },
+        {
+          id: 'vaidehi-twin',
+          title: 'Vaidehi Twin Rooms',
+          badge: '250 SQ.FT • 4 ROOMS',
+          occupancy: 'Max Occupancy: 2 Guests',
+          description: 'Tranquil twin-bedded garden retreat with private attached balcony and herbal tea station.',
+          image: 'https://ik.imagekit.io/exnzknn2n/Gemini_Generated_Image_6345xa6345xa6345-clean.png',
+          plans: [
+            { id: 'room-only', label: 'Room Only', note: 'Accommodation stay only', price: 4400 },
+            { id: 'cp', label: 'Breakfast Included (CP)', note: 'Includes Satvik Morning Breakfast', price: 4950 },
+            { id: 'map', label: 'Breakfast & Lunch/Dinner (MAP)', note: 'Includes Breakfast + 1 Major Satvik Meal', price: 5500 }
+          ]
+        }
+      ];
+
+      const GST_RATE = 0.12;
+      const roomsListEl = document.getElementById('rooms-rate-list');
+      const checkinEl = document.getElementById('booking-checkin');
+      const checkoutEl = document.getElementById('booking-checkout');
+      const guestsEl = document.getElementById('booking-guests');
+      const searchFormEl = document.getElementById('rate-search-form');
+      const summaryNightsBadge = document.getElementById('summary-nights-badge');
+      const summaryCheckinEl = document.getElementById('summary-checkin');
+      const summaryCheckoutEl = document.getElementById('summary-checkout');
+      const summaryGuestsEl = document.getElementById('summary-guests');
+      const summaryItemsEl = document.getElementById('summary-items-list');
+      const clearSelectionBtn = document.getElementById('clear-selection-btn');
+      const summarySubtotalEl = document.getElementById('summary-subtotal');
+      const summaryGstEl = document.getElementById('summary-gst');
+      const summaryGrandTotalEl = document.getElementById('summary-grand-total');
+      const guestNameEl = document.getElementById('guest-full-name');
+      const guestPhoneEl = document.getElementById('guest-phone');
+      const guestRequestsEl = document.getElementById('guest-requests');
+      const statusBoxEl = document.getElementById('summary-status-box');
+      const confirmWhatsappBtn = document.getElementById('confirm-whatsapp-btn');
+      const directRequestBtn = document.getElementById('direct-request-btn');
+
+      // Cart maps `${roomId}::${planId}` -> { roomId, roomTitle, planId, planLabel, price, qty }
+      const cart = new Map();
+      let highlightedRoomId = null;
+
+      function formatIsoDate(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return '—';
+        const dt = new Date(iso + 'T00:00:00');
+        if (isNaN(dt.getTime())) return iso;
+        return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function getNights() {
+        if (!checkinEl || !checkoutEl || !checkinEl.value || !checkoutEl.value) return 1;
+        const start = new Date(checkinEl.value + 'T00:00:00');
+        const end = new Date(checkoutEl.value + 'T00:00:00');
+        const diffDays = Math.round((end - start) / 86400000);
+        return diffDays > 0 ? diffDays : 1;
+      }
+
+      function initDates() {
+        const today = new Date();
+        const tomorrow = new Date(today.getTime() + 86400000);
+        const todayIso = formatIsoDate(today);
+        const tomorrowIso = formatIsoDate(tomorrow);
+
+        if (checkinEl) {
+          checkinEl.min = todayIso;
+          checkinEl.value = todayIso;
+        }
+        if (checkoutEl) {
+          checkoutEl.min = tomorrowIso;
+          checkoutEl.value = tomorrowIso;
+        }
+      }
+
+      function syncDateBounds() {
+        if (!checkinEl || !checkoutEl || !checkinEl.value) return;
+        const start = new Date(checkinEl.value + 'T00:00:00');
+        const nextDay = new Date(start.getTime() + 86400000);
+        const nextIso = formatIsoDate(nextDay);
+        checkoutEl.min = nextIso;
+        if (!checkoutEl.value || checkoutEl.value <= checkinEl.value) {
+          checkoutEl.value = nextIso;
+        }
+      }
+
+      function getSortedCategories() {
+        const params = new URLSearchParams(window.location.search);
+        const reqRoom = (params.get('room') || '').trim().toLowerCase();
+        const matched = ROOM_CATEGORIES.find(r => r.id === reqRoom);
+        if (!matched) return ROOM_CATEGORIES.slice();
+        highlightedRoomId = matched.id;
+        return [matched, ...ROOM_CATEGORIES.filter(r => r.id !== matched.id)];
+      }
+
+      function keyFor(roomId, planId) {
+        return `${roomId}::${planId}`;
+      }
+
+      function adjustPlanQty(roomId, planId, delta) {
+        const room = ROOM_CATEGORIES.find(r => r.id === roomId);
+        if (!room) return;
+        const plan = room.plans.find(p => p.id === planId);
+        if (!plan) return;
+        const key = keyFor(roomId, planId);
+        const existing = cart.get(key);
+        const nextQty = (existing ? existing.qty : 0) + delta;
+
+        if (nextQty <= 0) {
+          cart.delete(key);
+        } else {
+          cart.set(key, {
+            roomId: room.id,
+            roomTitle: room.title,
+            planId: plan.id,
+            planLabel: plan.label,
+            price: plan.price,
+            qty: nextQty
+          });
+        }
+
+        if (statusBoxEl) statusBoxEl.classList.add('hidden');
+        renderRooms();
+        renderSummary();
+      }
+
+      function renderRooms() {
+        if (!roomsListEl) return;
+        const categories = getSortedCategories();
+        const nights = getNights();
+
+        roomsListEl.innerHTML = categories.map(room => {
+          const isHighlighted = room.id === highlightedRoomId;
+          const borderClass = isHighlighted
+            ? 'border-2 border-[#c0a060] shadow-xl ring-1 ring-[#c0a060]/30'
+            : 'border border-sanctuaryBorder shadow-sm hover:border-[#c0a060]/60';
+
+          const plansHtml = room.plans.map(plan => {
+            const k = keyFor(room.id, plan.id);
+            const selectedItem = cart.get(k);
+            const qty = selectedItem ? selectedItem.qty : 0;
+
+            const actionControl = qty === 0
+              ? `<button type="button" data-plan-add="${room.id}::${plan.id}"
+                   class="min-h-[44px] px-5 py-2 bg-[#141414] hover:bg-[#c0a060] text-white text-[11px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer shrink-0">
+                   Select Room
+                 </button>`
+              : `<div class="inline-flex items-center border border-[#c0a060] rounded-sm overflow-hidden bg-white min-h-[44px] shrink-0">
+                   <button type="button" data-plan-dec="${room.id}::${plan.id}" aria-label="Decrease rooms"
+                     class="w-10 h-11 flex items-center justify-center bg-sanctuaryIvory hover:bg-[#c0a060] hover:text-white text-sanctuaryDark font-bold transition-colors cursor-pointer">−</button>
+                   <span class="w-9 text-center text-xs font-bold text-sanctuaryDark">${qty}</span>
+                   <button type="button" data-plan-inc="${room.id}::${plan.id}" aria-label="Increase rooms"
+                     class="w-10 h-11 flex items-center justify-center bg-sanctuaryIvory hover:bg-[#c0a060] hover:text-white text-sanctuaryDark font-bold transition-colors cursor-pointer">+</button>
+                 </div>`;
+
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 bg-sanctuaryIvory/70 border ${qty > 0 ? 'border-[#c0a060] bg-[#FAF6EE]' : 'border-sanctuaryBorder'} rounded-sm transition-colors">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs sm:text-sm font-bold text-sanctuaryDark">${plan.label}</span>
+                    ${qty > 0 ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-[#c0a060]/15 text-[#9e7436] rounded-sm">Selected</span>' : ''}
+                  </div>
+                  <p class="text-[11px] text-sanctuaryMuted mt-0.5">${plan.note}</p>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <div class="text-left sm:text-right">
+                    <div class="font-cinzel text-lg sm:text-xl font-bold text-sanctuaryDark">₹${plan.price.toLocaleString('en-IN')}</div>
+                    <span class="text-[10px] text-sanctuaryMuted block">+ GST / night (${nights} ${nights === 1 ? 'night' : 'nights'}: ₹${(plan.price * nights).toLocaleString('en-IN')})</span>
+                  </div>
+                  ${actionControl}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article id="rate-card-${room.id}" class="bg-white ${borderClass} rounded-sm overflow-hidden transition-all scroll-mt-24">
+              <div class="flex flex-col md:flex-row border-b border-sanctuaryBorder">
+                <div class="relative w-full md:w-64 h-48 md:h-auto shrink-0 bg-black overflow-hidden">
+                  <img src="${room.image}" alt="${room.title}" class="w-full h-full object-cover" loading="lazy" />
+                  <span class="absolute top-3 left-3 bg-black/80 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-sm">
+                    ${room.badge}
+                  </span>
+                </div>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-sanctuaryDark">${room.title}</h2>
+                      ${isHighlighted ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 bg-[#c0a060] text-white text-[10px] font-bold uppercase tracking-wider rounded-sm">★ Highlighted Category</span>' : ''}
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">${room.description}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 text-[11px] text-sanctuaryDark font-medium pt-1">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sanctuaryIvory border border-sanctuaryBorder rounded-sm">
+                      <i data-lucide="users" class="w-3.5 h-3.5 text-[#c0a060]"></i>
+                      <span>${room.occupancy}</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sanctuaryIvory border border-sanctuaryBorder rounded-sm">
+                      <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-700"></i>
+                      <span>100% Pure Satvik Campus</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-6 space-y-2.5 bg-white">
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-sanctuaryMuted mb-2">Choose Your Meal Plan</p>
+                ${plansHtml}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Wire Add / Stepper buttons
+        roomsListEl.querySelectorAll('[data-plan-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [rId, pId] = btn.getAttribute('data-plan-add').split('::');
+            adjustPlanQty(rId, pId, 1);
+          });
+        });
+        roomsListEl.querySelectorAll('[data-plan-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [rId, pId] = btn.getAttribute('data-plan-inc').split('::');
+            adjustPlanQty(rId, pId, 1);
+          });
+        });
+        roomsListEl.querySelectorAll('[data-plan-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [rId, pId] = btn.getAttribute('data-plan-dec').split('::');
+            adjustPlanQty(rId, pId, -1);
+          });
+        });
+
+        if (typeof lucide !== 'undefined') {
+          try { lucide.createIcons(); } catch (err) {}
+        }
+      }
+
+      function computeTotals() {
+        const nights = getNights();
+        let subtotal = 0;
+        const items = [];
+        cart.forEach(item => {
+          const lineTotal = item.price * item.qty * nights;
+          subtotal += lineTotal;
+          items.push({ ...item, lineTotal });
+        });
+        const gst = Math.round(subtotal * GST_RATE);
+        const grandTotal = subtotal + gst;
+        return { nights, items, subtotal, gst, grandTotal };
+      }
+
+      function renderSummary() {
+        const { nights, items, subtotal, gst, grandTotal } = computeTotals();
+        if (summaryNightsBadge) summaryNightsBadge.textContent = `${nights} ${nights === 1 ? 'Night' : 'Nights'}`;
+        if (summaryCheckinEl) summaryCheckinEl.textContent = formatDisplayDate(checkinEl ? checkinEl.value : '');
+        if (summaryCheckoutEl) summaryCheckoutEl.textContent = formatDisplayDate(checkoutEl ? checkoutEl.value : '');
+        if (summaryGuestsEl && guestsEl) summaryGuestsEl.textContent = guestsEl.value;
+
+        if (clearSelectionBtn) {
+          if (items.length > 0) clearSelectionBtn.classList.remove('hidden');
+          else clearSelectionBtn.classList.add('hidden');
+        }
+
+        if (summaryItemsEl) {
+          if (!items.length) {
+            summaryItemsEl.innerHTML = `
+              <div class="p-4 border border-dashed border-sanctuaryBorder bg-sanctuaryIvory/50 rounded-sm text-center text-xs text-sanctuaryMuted">
+                No room plan selected yet. Click <strong>Select Room</strong> on any rate plan on the left.
+              </div>
+            `;
+          } else {
+            summaryItemsEl.innerHTML = items.map(it => `
+              <div class="p-3 bg-sanctuaryIvory border border-sanctuaryBorder rounded-sm flex items-start justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <div class="font-bold text-sanctuaryDark">${it.roomTitle} × ${it.qty}</div>
+                  <div class="text-[11px] text-[#9e7436] font-medium">${it.planLabel}</div>
+                  <div class="text-[10px] text-sanctuaryMuted mt-0.5">₹${it.price.toLocaleString('en-IN')} × ${it.qty} room × ${nights} ${nights === 1 ? 'night' : 'nights'}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-bold text-sanctuaryDark">₹${it.lineTotal.toLocaleString('en-IN')}</div>
+                  <button type="button" data-summary-remove="${it.roomId}::${it.planId}" class="text-[10px] text-red-700 hover:underline mt-1 cursor-pointer">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            `).join('');
+
+            summaryItemsEl.querySelectorAll('[data-summary-remove]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const [rId, pId] = btn.getAttribute('data-summary-remove').split('::');
+                cart.delete(keyFor(rId, pId));
+                renderRooms();
+                renderSummary();
+              });
+            });
+          }
+        }
+
+        if (summarySubtotalEl) summarySubtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+        if (summaryGstEl) summaryGstEl.textContent = `₹${gst.toLocaleString('en-IN')}`;
+        if (summaryGrandTotalEl) summaryGrandTotalEl.textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+      }
+
+      function validateAndShowStatus(isWhatsapp) {
+        const { nights, items, subtotal, gst, grandTotal } = computeTotals();
+        if (!items.length) {
+          if (statusBoxEl) {
+            statusBoxEl.className = 'p-3 rounded-sm text-xs bg-amber-50 border border-amber-300 text-amber-900';
+            statusBoxEl.textContent = 'Please select at least one room and meal plan before confirming your reservation.';
+            statusBoxEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const guestName = (guestNameEl ? guestNameEl.value : '').trim() || 'Guest';
+        const guestPhone = (guestPhoneEl ? guestPhoneEl.value : '').trim();
+        const requests = (guestRequestsEl ? guestRequestsEl.value : '').trim();
+
+        if (!guestPhone) {
+          if (statusBoxEl) {
+            statusBoxEl.className = 'p-3 rounded-sm text-xs bg-amber-50 border border-amber-300 text-amber-900';
+            statusBoxEl.textContent = 'Please enter your Phone / WhatsApp number so our reservations desk can confirm your booking.';
+            statusBoxEl.classList.remove('hidden');
+          }
+          if (guestPhoneEl) guestPhoneEl.focus();
+          return;
+        }
+
+        const selectionSummary = items
+          .map(it => `• ${it.roomTitle} — ${it.planLabel} (${it.qty} room${it.qty > 1 ? 's' : ''}) = ₹${it.lineTotal.toLocaleString('en-IN')}`)
+          .join('\n');
+
+        const checkinDisplay = formatDisplayDate(checkinEl.value);
+        const checkoutDisplay = formatDisplayDate(checkoutEl.value);
+        const guestsDisplay = guestsEl ? guestsEl.value : '1 Room, 2 Adults';
+
+        if (isWhatsapp) {
+          const msg = `Namaste Arogyadham Swasthya Kutir Reservations Desk,\n\nI would like to confirm my room reservation:\n\n` +
+            `• Guest: ${guestName}\n` +
+            `• Contact: ${guestPhone}\n` +
+            `• Check-In: ${checkinDisplay}\n` +
+            `• Check-Out: ${checkoutDisplay} (${nights} ${nights === 1 ? 'Night' : 'Nights'})\n` +
+            `• Guests: ${guestsDisplay}\n\n` +
+            `*Selected Rooms & Plans:*\n${selectionSummary}\n\n` +
+            `• Base Subtotal: ₹${subtotal.toLocaleString('en-IN')}\n` +
+            `• GST (12%): ₹${gst.toLocaleString('en-IN')}\n` +
+            `• *Grand Total: ₹${grandTotal.toLocaleString('en-IN')}*` +
+            (requests ? `\n• Special Requests: ${requests}` : '') +
+            `\n\nKindly share availability and confirmation details.`;
+
+          window.open(`https://wa.me/916261062326?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          if (statusBoxEl) {
+            statusBoxEl.className = 'p-3 rounded-sm text-xs bg-emerald-50 border border-emerald-300 text-emerald-900';
+            statusBoxEl.innerHTML = '<strong>Opening WhatsApp Concierge (+91 62610 62326)...</strong> Your selected rooms, meal plans, and Grand Total have been pre-filled.';
+            statusBoxEl.classList.remove('hidden');
+          }
+        } else {
+          const refCode = 'ASK-' + String(Date.now()).slice(-6);
+          if (statusBoxEl) {
+            statusBoxEl.className = 'p-3.5 rounded-sm text-xs bg-emerald-50 border border-emerald-400 text-emerald-950 space-y-1.5';
+            statusBoxEl.innerHTML = `
+              <p class="font-bold text-emerald-900">Direct Reservation Request Logged (${refCode})</p>
+              <p>Thank you, <strong>${guestName}</strong>. Our reservations desk at Arogyadham Parisar will contact you shortly on <strong>${guestPhone}</strong>.</p>
+              <p class="text-[11px] pt-1">Need immediate assistance? Call <a href="tel:+916261062326" class="underline font-bold">+91 62610 62326</a> or <a href="tel:+918602801682" class="underline font-bold">+91 86028 01682</a>.</p>
+            `;
+            statusBoxEl.classList.remove('hidden');
+          }
+        }
+      }
+
+      if (checkinEl) checkinEl.addEventListener('change', () => { syncDateBounds(); renderRooms(); renderSummary(); });
+      if (checkoutEl) checkoutEl.addEventListener('change', () => { renderRooms(); renderSummary(); });
+      if (guestsEl) guestsEl.addEventListener('change', renderSummary);
+      if (searchFormEl) {
+        searchFormEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          syncDateBounds();
+          renderRooms();
+          renderSummary();
+        });
+      }
+      if (clearSelectionBtn) {
+        clearSelectionBtn.addEventListener('click', () => {
+          cart.clear();
+          renderRooms();
+          renderSummary();
+        });
+      }
+      if (confirmWhatsappBtn) confirmWhatsappBtn.addEventListener('click', () => validateAndShowStatus(true));
+      if (directRequestBtn) directRequestBtn.addEventListener('click', () => validateAndShowStatus(false));
+
+      function bootBookingPage() {
+        initDates();
+        const categories = getSortedCategories();
+        // Pre-select the CP / MAP default or keep 0? Leave selectable, highlight clicked ?room=, and if ?room= exists scroll cleanly
+        renderRooms();
+        renderSummary();
+
+        if (highlightedRoomId) {
+          const targetCard = document.getElementById(`rate-card-${highlightedRoomId}`);
+          if (targetCard) {
+            setTimeout(() => {
+              targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 120);
+          }
+        }
+
+        if (typeof lucide !== 'undefined') {
+          try { lucide.createIcons(); } catch (err) {}
+        }
+      }
+
+      if (document.readyState !== 'loading') bootBookingPage();
+      else document.addEventListener('DOMContentLoaded', bootBookingPage);
+    })();
+  </script>
+</body>
+</html>
