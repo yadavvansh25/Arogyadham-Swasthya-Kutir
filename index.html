@@ -691,6 +691,14 @@
       </div>
     </div>
   </div>
+  <script>
+    try {
+      if (localStorage.getItem('arogyadham_terms_accepted_v1') === 'true') {
+        const m = document.getElementById('sanctuaryConsentModal');
+        if (m) m.style.display = 'none';
+      }
+    } catch (e) {}
+  </script>
 
   <!-- ================= 1. STREAMLINED TOP NAVIGATION (HERITAGE SANCTUARY STYLE) ================= -->
   <header id="sanctuary-nav"
@@ -3549,9 +3557,24 @@
         const modal = document.getElementById('sanctuaryConsentModal');
         const acceptBtn = document.getElementById('acceptSanctuaryConsentBtn');
         const check = document.getElementById('consentAcknowledgeCheck');
+        const STORAGE_KEY = 'arogyadham_terms_accepted_v1';
+
         if (!modal || !acceptBtn) return;
 
-        // Lock background scroll while initial Terms & Privacy modal is open
+        // Check if user has already accepted Terms & Privacy Policy
+        let alreadyAccepted = false;
+        try {
+          alreadyAccepted = localStorage.getItem(STORAGE_KEY) === 'true';
+        } catch (e) {}
+
+        if (alreadyAccepted) {
+          modal.style.display = 'none';
+          document.body.style.overflow = '';
+          return;
+        }
+
+        // First-time visitor: show modal and lock background scroll
+        modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
 
         acceptBtn.addEventListener('click', () => {
@@ -3559,6 +3582,12 @@
             check.focus();
             return;
           }
+
+          // Persist acceptance permanently across refreshes and future visits
+          try {
+            localStorage.setItem(STORAGE_KEY, 'true');
+          } catch (e) {}
+
           modal.classList.add('opacity-0', 'pointer-events-none');
           document.body.style.overflow = '';
           setTimeout(() => {
