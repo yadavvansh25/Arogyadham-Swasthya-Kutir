@@ -12,7 +12,7 @@ if (typeof window.gtag !== 'function') {
 }
 
 // Official Djubo Booking Engine Target URL
-const DJUBO_BOOKING_URL = "https://live.ipms247.com/booking/book-rooms-arogyadham";
+const DJUBO_BOOKING_URL = "https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms";
 window.DJUBO_BOOKING_URL = DJUBO_BOOKING_URL;
 
 function openModalElement(modal) {
@@ -769,7 +769,7 @@ const closeMealModal = closeMealPlanModal;
 function handleDjuboAdd(key) {
   let targetLink = window.DJUBO_LINKS && window.DJUBO_LINKS[key];
   if (!targetLink || targetLink === "#") {
-    targetLink = window.DJUBO_BOOKING_URL || "https://live.ipms247.com/booking/book-rooms-arogyadham";
+    targetLink = window.DJUBO_BOOKING_URL || "https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms";
   }
 
   if (typeof showSanctuaryToast === 'function') {

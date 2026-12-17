@@ -815,9 +815,10 @@
         </a>
 
         <!-- BOOK A STAY Button with GA4 Tracking (Hidden < 640px; inside Mobile Drawer & Hero) -->
-        <button
-          type="button"
-          onclick="gtag('event', 'click_book_stay', {'event_category': 'CTA'}); openBookingDrawer('Mandakini Royal Suite', 12000)"
+        <a
+          href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms"
+          target="_blank" rel="noopener noreferrer"
+          onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA'});}"
           class="hidden sm:inline-flex sanctuary-interactive-btn sanctuary-btn-nav whitespace-nowrap">
           <span class="sanctuary-btn-dot" aria-hidden="true"></span>
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
@@ -825,7 +826,7 @@
             <span>BOOK A STAY</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
           </span>
-        </button>
+        </a>
 
         <!-- Mobile Hamburger Icon (< 1024px) -->
         <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
@@ -895,7 +896,9 @@
 
       <!-- Book a Stay Button in Mobile Drawer -->
       <div class="pt-1">
-        <button type="button" onclick="openBookingDrawer('Mandakini Royal Suite', 12000); toggleMobileMenu(true);"
+        <a href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms"
+          target="_blank" rel="noopener noreferrer"
+          onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA', 'event_label': 'mobile_drawer'});} toggleMobileMenu(true);"
           class="w-full min-h-[44px] sanctuary-interactive-btn">
           <span class="sanctuary-btn-dot" aria-hidden="true"></span>
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
@@ -903,7 +906,7 @@
             <span>BOOK A STAY</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
           </span>
-        </button>
+        </a>
       </div>
     </div>
   </header>
@@ -938,9 +941,10 @@
             "A Sacred Sanctuary of Heritage &amp; Rejuvenation in Chitrakoot"
           </p>
           <!-- Primary Mobile Above-the-Fold CTA -->
-          <button
-            type="button"
-            onclick="gtag('event', 'click_book_stay', {'event_category': 'CTA', 'event_label': 'mobile_hero'}); openBookingDrawer('Mandakini Royal Suite', 12000)"
+          <a
+            href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms"
+            target="_blank" rel="noopener noreferrer"
+            onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA', 'event_label': 'mobile_hero'});}"
             class="mt-5 inline-flex sm:hidden sanctuary-interactive-btn min-h-[44px] px-7">
             <span class="sanctuary-btn-dot" aria-hidden="true"></span>
             <span class="sanctuary-btn-label-default">BOOK A STAY</span>
@@ -948,7 +952,7 @@
               <span>BOOK A STAY</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
             </span>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -1771,10 +1775,12 @@
                 </p>
               </div>
               <div class="pt-2">
-                <button onclick="openBookingDrawer('Mandakini Royal Suite', 12000)"
-                  class="btn-sanctuary-primary min-h-[44px] py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer w-full sm:w-auto">
+                <a href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms"
+                  target="_blank" rel="noopener noreferrer"
+                  onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA'});}"
+                  class="btn-sanctuary-primary inline-flex items-center justify-center min-h-[44px] py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer w-full sm:w-auto">
                   Book a Stay
-                </button>
+                </a>
               </div>
             </div>
 
@@ -2401,10 +2407,12 @@
             <h5 class="font-cinzel font-bold text-sm text-sanctuary-charcoal">Mandakini Royal Suite</h5>
             <p class="text-[11px] text-sanctuary-gold font-semibold">₹12,000 + 12% GST / night</p>
           </div>
-          <button onclick="closeSavedKutirsModal(); openBookingDrawer('Mandakini Royal Suite', 12000);"
-            class="btn-sanctuary-primary py-1.5 px-3 text-[10px]">
+          <a href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms"
+            target="_blank" rel="noopener noreferrer"
+            onclick="closeSavedKutirsModal();"
+            class="btn-sanctuary-primary py-1.5 px-3 text-[10px] inline-flex items-center justify-center">
             Book Now
-          </button>
+          </a>
         </div>
 
         <div class="p-3.5 bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-between">
@@ -2412,10 +2420,12 @@
             <h5 class="font-cinzel font-bold text-sm text-sanctuary-charcoal">Paishwani Heritage Suite</h5>
             <p class="text-[11px] text-sanctuary-gold font-semibold">₹10,000 + 12% GST / night</p>
           </div>
-          <button onclick="closeSavedKutirsModal(); openBookingDrawer('Paishwani Heritage Suite', 10000);"
-            class="btn-sanctuary-primary py-1.5 px-3 text-[10px]">
+          <a href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms"
+            target="_blank" rel="noopener noreferrer"
+            onclick="closeSavedKutirsModal();"
+            class="btn-sanctuary-primary py-1.5 px-3 text-[10px] inline-flex items-center justify-center">
             Book Now
-          </button>
+          </a>
         </div>
 
         <div class="p-3.5 bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-between">
@@ -2423,10 +2433,12 @@
             <h5 class="font-cinzel font-bold text-sm text-sanctuary-charcoal">Vaidehi Suite</h5>
             <p class="text-[11px] text-sanctuary-gold font-semibold">₹8,000 + 12% GST / night</p>
           </div>
-          <button onclick="closeSavedKutirsModal(); openBookingDrawer('Vaidehi Suite', 8000);"
-            class="btn-sanctuary-primary py-1.5 px-3 text-[10px]">
+          <a href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms"
+            target="_blank" rel="noopener noreferrer"
+            onclick="closeSavedKutirsModal();"
+            class="btn-sanctuary-primary py-1.5 px-3 text-[10px] inline-flex items-center justify-center">
             Book Now
-          </button>
+          </a>
         </div>
       </div>
 

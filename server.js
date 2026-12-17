@@ -31,7 +31,7 @@ app.use(express.static(path.join(__dirname)));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Configurable Djubo Booking Engine target URL
-const DJUBO_BOOKING_URL = process.env.DJUBO_BOOKING_URL || 'https://live.ipms247.com/booking/book-rooms-arogyadham';
+const DJUBO_BOOKING_URL = process.env.DJUBO_BOOKING_URL || 'https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms';
 
 // Room Catalog
 const ROOM_CATALOG = {
