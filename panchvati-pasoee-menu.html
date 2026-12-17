@@ -7,6 +7,9 @@
   <title>Panchvati Pasoee Menu | Arogyadham Swasthya Kutir, Chitrakoot</title>
   <meta name="description" content="Explore sacred community dining and authentic pure satvik thali offerings at Panchvati Pasoee in Arogyadham Swasthya Kutir, Chitrakoot.">
   <link rel="canonical" href="https://arogydham.co/panchvati-pasoee-menu.html">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="shortcut icon" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
 
   <!-- Social Link Preview (Open Graph & Twitter Meta) -->
   <meta property="og:type" content="website">
@@ -193,6 +196,25 @@
     #mobile-nav-menu:not(.hidden) {
       animation: mobileDrawerOpen 0.22s ease-out;
     }
+
+    @keyframes arogyaFlameGlow {
+      0%, 100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 4px rgba(255, 183, 3, 0.55)) brightness(1);
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.72;
+        filter: drop-shadow(0 0 11px rgba(255, 140, 0, 0.9)) brightness(1.18);
+        transform: scale(1.03);
+      }
+    }
+
+    .arogya-flame-pulse {
+      animation: arogyaFlameGlow 2.4s ease-in-out infinite;
+      transform-origin: center bottom;
+      will-change: opacity, filter, transform;
+    }
   </style>
 </head>
 <body class="bg-sanctuaryIvory text-sanctuaryDark font-sans antialiased selection:bg-sanctuaryGold selection:text-white min-h-screen flex flex-col justify-between pt-20 overflow-x-hidden max-w-full">
@@ -204,7 +226,7 @@
       <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3.5 md:gap-4 group shrink-0 min-w-0" aria-label="Arogyadham Swasthya Kutir">
         <!-- THE REFINED SOLID-BLACK BOXED EMBLEM (EXACT SAME LOGO AS IMAGE) -->
         <div class="relative flex items-center justify-center w-11 h-11 sm:w-[52px] sm:h-[52px] md:w-14 md:h-14 bg-black shrink-0 shadow-2xl rounded-sm transition-all duration-300 group-hover:scale-105 overflow-hidden">
-          <img src="./assets/images/logo.png" alt="Arogyadham Swasthya Kutir Emblem" class="w-full h-full object-contain" />
+          <img src="./assets/images/logo.png" alt="Arogyadham Swasthya Kutir Emblem" class="w-full h-full object-contain arogya-flame-pulse" />
         </div>
 
         <!-- THE BRAND TYPOGRAPHY -->

@@ -777,3 +777,23 @@ body {
   display: none;
 }
 
+/* Navbar Flame Emblem Glow / Pulse */
+@keyframes arogyaFlameGlow {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(255, 183, 3, 0.55)) brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 11px rgba(255, 140, 0, 0.9)) brightness(1.18);
+    transform: scale(1.03);
+  }
+}
+
+.arogya-flame-pulse {
+  animation: arogyaFlameGlow 2.4s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: opacity, filter, transform;
+}
+
