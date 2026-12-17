@@ -33,6 +33,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Configurable Djubo Booking Engine target URL
 const DJUBO_BOOKING_URL = process.env.DJUBO_BOOKING_URL || 'https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms';
 
+// Centralized server-side redirect matching vercel.json (/book -> Djubo Secure Booking Engine)
+app.get('/book', (req, res) => {
+  res.redirect(302, DJUBO_BOOKING_URL);
+});
+
 // Room Catalog
 const ROOM_CATALOG = {
   // Wing 1: Arogyadham Swasthya Kutir

@@ -1,5 +1,12 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/book",
+      "destination": "https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -289,7 +289,7 @@
 
         <!-- BOOK A STAY Button (Desktop & Tablet >= 640px; inside drawer on mobile) -->
         <a 
-          href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms" 
+          data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms" 
           target="_blank" rel="noopener noreferrer"
           onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA'});}"
           class="hidden sm:inline-flex sanctuary-interactive-btn sanctuary-btn-nav whitespace-nowrap"
@@ -357,7 +357,7 @@
 
       <!-- Book a Stay Button in Mobile Drawer -->
       <div class="pt-1">
-        <a href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+        <a data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
           target="_blank" rel="noopener noreferrer"
           onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA', 'event_label': 'mobile_drawer'});} toggleMobileMenu(true);"
           class="w-full min-h-[44px] sanctuary-interactive-btn justify-center">
@@ -542,7 +542,7 @@
             </p>
           </div>
           <div class="pt-2">
-            <a href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA'});}" class="btn-sanctuary-primary min-h-[44px] inline-flex items-center justify-center py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer bg-sanctuaryGold hover:bg-sanctuaryGoldHover text-white rounded-sm">
+            <a data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA'});}" class="btn-sanctuary-primary min-h-[44px] inline-flex items-center justify-center py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer bg-sanctuaryGold hover:bg-sanctuaryGoldHover text-white rounded-sm">
               Book a Stay
             </a>
           </div>
@@ -1820,5 +1820,6 @@
     });
   </script>
 
+  <script src="./booking-config.js"></script>
 </body>
 </html>
