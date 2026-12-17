@@ -52,7 +52,7 @@ const SanctuaryFirebase = {
   auth: null,
   db: null,
   isLive: false,
-  djuboBookingUrl: 'https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/iz3XpwPNYvnmCqicwdVvIQ/#!/rooms',
+  djuboBookingUrl: 'https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms',
   googleClientId: '',
 
   async init() {
