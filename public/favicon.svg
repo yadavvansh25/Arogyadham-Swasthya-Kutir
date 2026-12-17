@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="38%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0b0b0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="outerFlame" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#9e1b32"/>
+      <stop offset="45%" stop-color="#f46036"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+    <linearGradient id="innerFlame" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#ff7b00"/>
+      <stop offset="100%" stop-color="#fff3b0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="6" fill="#0b0b0b" stroke="#c0a060" stroke-width="2.5"/>
+  <circle cx="32" cy="30" r="24" fill="url(#glow)"/>
+  <path d="M10 47 L26 47 L32 41 L38 47 L54 47" fill="none" stroke="#c0a060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 40 C22 33, 21 23, 32 10 C43 23, 42 33, 32 40 Z" fill="url(#outerFlame)"/>
+  <path d="M32 36 C28 31, 28 25, 32 19 C36 25, 36 31, 32 36 Z" fill="url(#innerFlame)" opacity="0.9"/>
+</svg>
