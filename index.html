@@ -9,7 +9,8 @@
   <meta name="description"
     content="Experience 55-acre serene waterfront living in Chitrakoot. Luxury Mandakini & Paishwani cottages, authentic Panchakarma, Naturopathy, Gaushala, and Satvik dining.">
   <link rel="canonical" href="https://arogydham.co/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='46%25' r='38%25'%3E%3Cstop offset='0%25' stop-color='%23ffb703' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%230b0b0b' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='o' x1='50%25' y1='100%25' x2='50%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%239e1b32'/%3E%3Cstop offset='45%25' stop-color='%23f46036'/%3E%3Cstop offset='100%25' stop-color='%23ffd166'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='50%25' y1='100%25' x2='50%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23ff7b00'/%3E%3Cstop offset='100%25' stop-color='%23fff3b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='6' fill='%230b0b0b' stroke='%23c0a060' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='30' r='24' fill='url(%23g)'/%3E%3Cpath d='M10 47 L26 47 L32 41 L38 47 L54 47' fill='none' stroke='%23c0a060' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 40 C22 33, 21 23, 32 10 C43 23, 42 33, 32 40 Z' fill='url(%23o)'/%3E%3Cpath d='M32 36 C28 31, 28 25, 32 19 C36 25, 36 31, 32 36 Z' fill='url(%23i)' opacity='0.9'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='46%25' r='38%25'%3E%3Cstop offset='0%25' stop-color='%23ffb703' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%230b0b0b' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='o' x1='50%25' y1='100%25' x2='50%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%239e1b32'/%3E%3Cstop offset='45%25' stop-color='%23f46036'/%3E%3Cstop offset='100%25' stop-color='%23ffd166'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='50%25' y1='100%25' x2='50%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23ff7b00'/%3E%3Cstop offset='100%25' stop-color='%23fff3b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='6' fill='%230b0b0b' stroke='%23c0a060' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='30' r='24' fill='url(%23g)'/%3E%3Cpath d='M10 47 L26 47 L32 41 L38 47 L54 47' fill='none' stroke='%23c0a060' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 40 C22 33, 21 23, 32 10 C43 23, 42 33, 32 40 Z' fill='url(%23o)'/%3E%3Cpath d='M32 36 C28 31, 28 25, 32 19 C36 25, 36 31, 32 36 Z' fill='url(%23i)' opacity='0.9'/%3E%3C/svg%3E" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="shortcut icon" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
@@ -125,7 +126,8 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    html, body {
+    html,
+    body {
       overflow-x: hidden;
       max-width: 100%;
     }
@@ -388,12 +390,29 @@
     }
 
     @keyframes prPendulumSwing {
-      0%   { transform: rotate(0deg); }
-      18%  { transform: rotate(4.5deg); }
-      38%  { transform: rotate(-3.5deg); }
-      58%  { transform: rotate(2.2deg); }
-      78%  { transform: rotate(-1.2deg); }
-      100% { transform: rotate(0deg); }
+      0% {
+        transform: rotate(0deg);
+      }
+
+      18% {
+        transform: rotate(4.5deg);
+      }
+
+      38% {
+        transform: rotate(-3.5deg);
+      }
+
+      58% {
+        transform: rotate(2.2deg);
+      }
+
+      78% {
+        transform: rotate(-1.2deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
     }
 
     .pr-frame-item.is-swinging {
@@ -620,6 +639,7 @@
         opacity: 0;
         transform: translateY(-8px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -646,8 +666,11 @@
   class="bg-white text-sanctuary-body font-montserrat antialiased selection:bg-sanctuary-gold selection:text-white overflow-x-hidden">
 
   <!-- ================= WELCOME TERMS & PRIVACY CONSENT MODAL ================= -->
-  <div id="sanctuaryConsentModal" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
-    <div class="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white border border-sanctuaryGold/40 rounded-sm shadow-2xl">
+  <div id="sanctuaryConsentModal"
+    class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 transition-opacity duration-300"
+    role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
+    <div
+      class="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white border border-sanctuaryGold/40 rounded-sm shadow-2xl">
       <!-- Top Gold Accent Bar -->
       <div class="h-1 w-full bg-sanctuaryGold"></div>
 
@@ -659,23 +682,40 @@
           Terms &amp; Conditions &amp; Privacy Policy
         </h2>
 
-        <div class="mt-4 max-h-60 overflow-y-auto pr-2 space-y-2.5 text-xs sm:text-[13px] text-gray-600 leading-relaxed border-y border-gray-100 py-4">
+        <div
+          class="mt-4 max-h-60 overflow-y-auto pr-2 space-y-2.5 text-xs sm:text-[13px] text-gray-600 leading-relaxed border-y border-gray-100 py-4">
           <p>
-            Welcome to <strong class="text-gray-900">Arogyadham Swasthya Kutir</strong> (<span class="text-gray-700">Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334</span>). By entering this website or confirming a stay, you acknowledge our property policies:
+            Welcome to <strong class="text-gray-900">Arogyadham Swasthya Kutir</strong> (<span
+              class="text-gray-700">Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334</span>). By entering this
+            website or confirming a stay, you acknowledge our property policies:
           </p>
           <ul class="list-disc pl-4 space-y-1.5">
-            <li><strong class="text-gray-800">Check-In &amp; Check-Out:</strong> Standard Check-in is <strong>2:00 PM</strong> &amp; Check-out is <strong>11:30 AM</strong> (early/late requests subject to availability &amp; applicable charges).</li>
-            <li><strong class="text-gray-800">Guest Eligibility &amp; ID Proof:</strong> Primary guest must be <strong>18+</strong>. Valid Govt. Photo ID (Passport, Aadhaar, Driving License, Voter ID, Ration Card) is mandatory for every adult; unmarried couples are not allowed; local IDs remain subject to right of admission.</li>
-            <li><strong class="text-gray-800">Satvik Code, Dining &amp; Rules:</strong> 100% Pure Satvik Vegetarian sanctuary — non-veg food, outside food, third-party food delivery, smoking, alcohol, private parties, and outside room visitors are strictly not allowed (in-room dining is available).</li>
-            <li><strong class="text-gray-800">Pet Policy:</strong> Maximum <strong>1 pet</strong> (dog or cat only) welcome on leash; strictly not allowed inside Bedrooms.</li>
-            <li><strong class="text-gray-800">Infants &amp; Extra Mattress:</strong> 1 infant (0–2 yrs) complimentary; extra mattress <strong>₹800</strong> per child / <strong>₹1,500</strong> per additional adult payable directly at the property.</li>
-            <li><strong class="text-gray-800">Cancellations, Admission &amp; Privacy:</strong> Cancellations/modifications follow selected room fare rules; Arogyadham Swasthya Kutir reserves the right of admission. Personal &amp; consultation data are kept strictly confidential.</li>
+            <li><strong class="text-gray-800">Check-In &amp; Check-Out:</strong> Standard Check-in is <strong>2:00
+                PM</strong> &amp; Check-out is <strong>11:30 AM</strong> (early/late requests subject to availability
+              &amp; applicable charges).</li>
+            <li><strong class="text-gray-800">Guest Eligibility &amp; ID Proof:</strong> Primary guest must be
+              <strong>18+</strong>. Valid Govt. Photo ID (Passport, Aadhaar, Driving License, Voter ID, Ration Card) is
+              mandatory for every adult; unmarried couples are not allowed; local IDs remain subject to right of
+              admission.</li>
+            <li><strong class="text-gray-800">Satvik Code, Dining &amp; Rules:</strong> 100% Pure Satvik Vegetarian
+              sanctuary — non-veg food, outside food, third-party food delivery, smoking, alcohol, private parties, and
+              outside room visitors are strictly not allowed (in-room dining is available).</li>
+            <li><strong class="text-gray-800">Pet Policy:</strong> Maximum <strong>1 pet</strong> (dog or cat only)
+              welcome on leash; strictly not allowed inside Bedrooms.</li>
+            <li><strong class="text-gray-800">Infants &amp; Extra Mattress:</strong> 1 infant (0–2 yrs) complimentary;
+              extra mattress <strong>₹800</strong> per child / <strong>₹1,500</strong> per additional adult payable
+              directly at the property.</li>
+            <li><strong class="text-gray-800">Cancellations, Admission &amp; Privacy:</strong>
+              Cancellations/modifications follow selected room fare rules; Arogyadham Swasthya Kutir reserves the right
+              of admission. Personal &amp; consultation data are kept strictly confidential.</li>
           </ul>
           <p class="pt-1">
             Read complete documents anytime:
-            <a href="./terms-and-conditions.html" target="_blank" rel="noopener noreferrer" class="text-sanctuaryGold font-semibold underline hover:opacity-80">Terms &amp; Conditions</a>
+            <a href="./terms-and-conditions.html" target="_blank" rel="noopener noreferrer"
+              class="text-sanctuaryGold font-semibold underline hover:opacity-80">Terms &amp; Conditions</a>
             &nbsp;&bull;&nbsp;
-            <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-sanctuaryGold font-semibold underline hover:opacity-80">Privacy Policy</a>.
+            <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer"
+              class="text-sanctuaryGold font-semibold underline hover:opacity-80">Privacy Policy</a>.
           </p>
         </div>
 
@@ -685,12 +725,15 @@
             <span>I agree to the Terms &amp; Privacy Policy</span>
           </label>
 
-          <button type="button" id="acceptSanctuaryConsentBtn" class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
+          <button type="button" id="acceptSanctuaryConsentBtn"
+            class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
             <span class="sanctuary-btn-dot" aria-hidden="true"></span>
             <span class="sanctuary-btn-label-default">I AGREE &amp; ENTER</span>
             <span class="sanctuary-btn-label-hover">
               <span>I AGREE &amp; ENTER</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+              </svg>
             </span>
           </button>
         </div>
@@ -703,7 +746,7 @@
         const m = document.getElementById('sanctuaryConsentModal');
         if (m) m.style.display = 'none';
       }
-    } catch (e) {}
+    } catch (e) { }
   </script>
 
   <!-- ================= 1. STREAMLINED TOP NAVIGATION (HERITAGE SANCTUARY STYLE) ================= -->
@@ -821,8 +864,8 @@
         </a>
 
         <!-- BOOK A STAY Button with GA4 Tracking (Hidden < 640px; inside Mobile Drawer & Hero) -->
-        <a
-          data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+        <a data-booking-link
+          href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
           target="_blank" rel="noopener noreferrer"
           onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA'});}"
           class="hidden sm:inline-flex sanctuary-interactive-btn sanctuary-btn-nav whitespace-nowrap">
@@ -830,7 +873,9 @@
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
           <span class="sanctuary-btn-label-hover">
             <span>BOOK A STAY</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
           </span>
         </a>
 
@@ -902,7 +947,8 @@
 
       <!-- Book a Stay Button in Mobile Drawer -->
       <div class="pt-1">
-        <a data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+        <a data-booking-link
+          href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
           target="_blank" rel="noopener noreferrer"
           onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA', 'event_label': 'mobile_drawer'});} toggleMobileMenu(true);"
           class="w-full min-h-[44px] sanctuary-interactive-btn">
@@ -910,7 +956,9 @@
           <span class="sanctuary-btn-label-default">BOOK A STAY</span>
           <span class="sanctuary-btn-label-hover">
             <span>BOOK A STAY</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
           </span>
         </a>
       </div>
@@ -943,12 +991,13 @@
             class="text-xl sm:text-2xl md:text-3xl font-cinzel tracking-[0.14em] sm:tracking-[0.2em] leading-snug uppercase text-white font-medium drop-shadow-lg mb-1.5 lg:whitespace-nowrap">
             AROGYADHAM SWASTHYA KUTIR
           </h1>
-          <p class="text-xs sm:text-base font-serif italic text-sanctuaryGoldLight tracking-wide drop-shadow-md max-w-md sm:max-w-none">
+          <p
+            class="text-xs sm:text-base font-serif italic text-sanctuaryGoldLight tracking-wide drop-shadow-md max-w-md sm:max-w-none">
             "A Sacred Sanctuary of Heritage &amp; Rejuvenation in Chitrakoot"
           </p>
           <!-- Primary Mobile Above-the-Fold CTA -->
-          <a
-            data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+          <a data-booking-link
+            href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
             target="_blank" rel="noopener noreferrer"
             onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA', 'event_label': 'mobile_hero'});}"
             class="mt-5 inline-flex sm:hidden sanctuary-interactive-btn min-h-[44px] px-7">
@@ -956,14 +1005,17 @@
             <span class="sanctuary-btn-label-default">BOOK A STAY</span>
             <span class="sanctuary-btn-label-hover">
               <span>BOOK A STAY</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+              </svg>
             </span>
           </a>
         </div>
       </section>
 
       <!-- ================= 2. PRIMARY ROOMS & SUITES SECTION (2 MAIN GRAND WINGS) ================= -->
-      <section id="rooms-section" class="py-12 sm:py-24 bg-white border-b border-sanctuary-border relative scroll-mt-20">
+      <section id="rooms-section"
+        class="py-12 sm:py-24 bg-white border-b border-sanctuary-border relative scroll-mt-20">
         <div id="accommodations" class="absolute -top-20 pointer-events-none" aria-hidden="true"></div>
         <a id="rooms-wings" class="sr-only"></a>
         <div id="rooms-pillars" class="absolute -top-28"></div>
@@ -1032,10 +1084,14 @@
                   <!-- Minimal Slider Indicators -->
                   <div
                     class="absolute bottom-2.5 right-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/40 px-2 py-0.5 rounded-full backdrop-blur-sm">
-                    <span class="swasthya-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="swasthya-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span
+                      class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="swasthya-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -1077,12 +1133,15 @@
                   <span class="text-xs text-sanctuary-charcoal font-semibold block">₹5,500 + GST / night</span>
                   <span class="text-[10px] text-sanctuary-muted">Royal waterfront &amp; wellness retreat</span>
                 </div>
-                <a href="./swasthya-kutir.html" class="sanctuary-interactive-btn w-full sm:w-auto justify-center min-h-[44px]">
+                <a href="./swasthya-kutir.html"
+                  class="sanctuary-interactive-btn w-full sm:w-auto justify-center min-h-[44px]">
                   <span class="sanctuary-btn-dot" aria-hidden="true"></span>
                   <span class="sanctuary-btn-label-default">EXPLORE SUITES</span>
                   <span class="sanctuary-btn-label-hover">
                     <span>EXPLORE SUITES</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
                   </span>
                 </a>
               </div>
@@ -1093,40 +1152,34 @@
             <div
               class="sanctuary-white-card flex flex-col justify-between group overflow-hidden border border-sanctuary-border hover:border-emerald-700/80 transition-all duration-500 shadow-sm hover:shadow-xl">
               <div>
-                <div class="relative w-full h-56 sm:h-72 overflow-hidden rounded-t-sm bg-black" id="panchvatiCardSlider" data-sanctuary-carousel>
+                <div class="relative w-full h-56 sm:h-72 overflow-hidden rounded-t-sm bg-black" id="panchvatiCardSlider"
+                  data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/retouch_2026111315501619.jpg?updatedAt=1794565756384" 
-                    alt="Panchvati Pilgrim & Family Complex" 
-                    class="panchvati-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-100 z-10"
-                  />
+                  <img src="https://ik.imagekit.io/exnzknn2n/retouch_2026111315501619.jpg?updatedAt=1794565756384"
+                    alt="Panchvati Pilgrim & Family Complex"
+                    class="panchvati-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-100 z-10" />
 
                   <!-- Slide 2 -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/1794581582746.png?updatedAt=1794581643517" 
-                    alt="Panchvati Courtyard & Rooms" 
+                  <img src="https://ik.imagekit.io/exnzknn2n/1794581582746.png?updatedAt=1794581643517"
+                    alt="Panchvati Courtyard & Rooms"
                     class="panchvati-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0 z-0"
-                    loading="lazy"
-                  />
+                    loading="lazy" />
 
                   <!-- Slide 3 -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/1794576712242_c8v3iPmBQ.png?updatedAt=1794581077661" 
-                    alt="Panchvati Executive Family Suites" 
+                  <img src="https://ik.imagekit.io/exnzknn2n/1794576712242_c8v3iPmBQ.png?updatedAt=1794581077661"
+                    alt="Panchvati Executive Family Suites"
                     class="panchvati-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0 z-0"
-                    loading="lazy"
-                  />
+                    loading="lazy" />
 
                   <!-- Slide 4 -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/retouch_2026111318263848.jpg?updatedAt=1794580410220" 
-                    alt="Panchvati Sanctuary Accommodations" 
+                  <img src="https://ik.imagekit.io/exnzknn2n/retouch_2026111318263848.jpg?updatedAt=1794580410220"
+                    alt="Panchvati Sanctuary Accommodations"
                     class="panchvati-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0 z-0"
-                    loading="lazy"
-                  />
+                    loading="lazy" />
 
                   <!-- Top-Left Badge -->
-                  <span class="absolute top-3 left-3 z-20 bg-emerald-800/90 backdrop-blur-sm text-white text-[10px] tracking-widest uppercase font-semibold px-3 py-1 rounded-sm">
+                  <span
+                    class="absolute top-3 left-3 z-20 bg-emerald-800/90 backdrop-blur-sm text-white text-[10px] tracking-widest uppercase font-semibold px-3 py-1 rounded-sm">
                     SACRED COMMUNITY LIVING
                   </span>
 
@@ -1145,11 +1198,16 @@
                   </button>
 
                   <!-- Minimal Slider Dots Indicator -->
-                  <div class="absolute bottom-3 left-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                    <span class="panchvati-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                  <div
+                    class="absolute bottom-3 left-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                    <span
+                      class="panchvati-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span
+                      class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="panchvati-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -1192,12 +1250,15 @@
                   <span class="text-xs text-sanctuary-charcoal font-semibold block">₹2,500 + GST / night</span>
                   <span class="text-[10px] text-sanctuary-muted">Ideal for families, retreats &amp; pilgrims</span>
                 </div>
-                <a href="./panchvati.html" class="sanctuary-interactive-btn w-full sm:w-auto justify-center min-h-[44px]">
+                <a href="./panchvati.html"
+                  class="sanctuary-interactive-btn w-full sm:w-auto justify-center min-h-[44px]">
                   <span class="sanctuary-btn-dot" aria-hidden="true"></span>
                   <span class="sanctuary-btn-label-default">EXPLORE SUITES</span>
                   <span class="sanctuary-btn-label-hover">
                     <span>EXPLORE SUITES</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
                   </span>
                 </a>
               </div>
@@ -1251,7 +1312,8 @@
                 <i data-lucide="sunrise" class="w-5 h-5"></i>
               </div>
               <div>
-                <span class="text-[10px] uppercase font-bold tracking-widest text-sanctuary-gold block">Morning Repast</span>
+                <span class="text-[10px] uppercase font-bold tracking-widest text-sanctuary-gold block">Morning
+                  Repast</span>
                 <h4 class="font-cinzel text-base font-bold text-sanctuary-charcoal">Breakfast</h4>
                 <p class="text-xs font-semibold text-sanctuary-charcoal mt-0.5">07:00 AM – 10:30 AM</p>
                 <span class="text-[11px] text-sanctuary-muted">Wholesome grains, herbal tea &amp; South Indian</span>
@@ -1266,7 +1328,8 @@
                 <i data-lucide="sun" class="w-5 h-5"></i>
               </div>
               <div>
-                <span class="text-[10px] uppercase font-bold tracking-widest text-sanctuary-gold block">Afternoon Feast</span>
+                <span class="text-[10px] uppercase font-bold tracking-widest text-sanctuary-gold block">Afternoon
+                  Feast</span>
                 <h4 class="font-cinzel text-base font-bold text-sanctuary-charcoal">Lunch</h4>
                 <p class="text-xs font-semibold text-sanctuary-charcoal mt-0.5">12:30 PM – 03:30 PM</p>
                 <span class="text-[11px] text-sanctuary-muted">Royal Thalis, seasonal gravies &amp; millets</span>
@@ -1281,7 +1344,8 @@
                 <i data-lucide="moon" class="w-5 h-5"></i>
               </div>
               <div>
-                <span class="text-[10px] uppercase font-bold tracking-widest text-sanctuary-gold block">Evening Repast</span>
+                <span class="text-[10px] uppercase font-bold tracking-widest text-sanctuary-gold block">Evening
+                  Repast</span>
                 <h4 class="font-cinzel text-base font-bold text-sanctuary-charcoal">Dinner</h4>
                 <p class="text-xs font-semibold text-sanctuary-charcoal mt-0.5">07:00 PM – 10:30 PM</p>
                 <span class="text-[11px] text-sanctuary-muted">Fine dining, light curries, breads &amp; desserts</span>
@@ -1294,40 +1358,34 @@
             <!-- A) LEFT COLUMN — AAHAR-VIHAR -->
             <div class="sanctuary-white-card flex flex-col justify-between h-full overflow-hidden">
               <div>
-                <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="aaharViharSlider" data-sanctuary-carousel>
+                <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="aaharViharSlider"
+                  data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/retouch_2026111320004717.jpg?updatedAt=1794580391341" 
-                    alt="Aahar-Vihar Pure Satvik Restaurant Interior" 
-                    class="aahar-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-100 z-10"
-                  />
+                  <img src="https://ik.imagekit.io/exnzknn2n/retouch_2026111320004717.jpg?updatedAt=1794580391341"
+                    alt="Aahar-Vihar Pure Satvik Restaurant Interior"
+                    class="aahar-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-100 z-10" />
 
                   <!-- Slide 2 -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/retouch_2026111319535389.jpg?updatedAt=1794580390336" 
-                    alt="Aahar-Vihar Fine Dining Seating" 
+                  <img src="https://ik.imagekit.io/exnzknn2n/retouch_2026111319535389.jpg?updatedAt=1794580390336"
+                    alt="Aahar-Vihar Fine Dining Seating"
                     class="aahar-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0 z-0"
-                    loading="lazy"
-                  />
+                    loading="lazy" />
 
                   <!-- Slide 3 -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/retouch_2026111319342487.jpg?updatedAt=1794580391790" 
-                    alt="Aahar-Vihar Farm-to-Table Ambience" 
+                  <img src="https://ik.imagekit.io/exnzknn2n/retouch_2026111319342487.jpg?updatedAt=1794580391790"
+                    alt="Aahar-Vihar Farm-to-Table Ambience"
                     class="aahar-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0 z-0"
-                    loading="lazy"
-                  />
+                    loading="lazy" />
 
                   <!-- Slide 4 -->
-                  <img 
-                    src="https://ik.imagekit.io/exnzknn2n/retouch_2026111319420061.jpg?updatedAt=1794580391728" 
-                    alt="Aahar-Vihar Culinary Experience" 
+                  <img src="https://ik.imagekit.io/exnzknn2n/retouch_2026111319420061.jpg?updatedAt=1794580391728"
+                    alt="Aahar-Vihar Culinary Experience"
                     class="aahar-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0 z-0"
-                    loading="lazy"
-                  />
+                    loading="lazy" />
 
                   <!-- Existing Top-Left Badge -->
-                  <span class="absolute top-3 left-3 z-20 bg-black/80 backdrop-blur-sm text-white text-[10px] tracking-widest uppercase font-semibold px-3 py-1 rounded-sm">
+                  <span
+                    class="absolute top-3 left-3 z-20 bg-black/80 backdrop-blur-sm text-white text-[10px] tracking-widest uppercase font-semibold px-3 py-1 rounded-sm">
                     PURE SATVIK MULTI-CUISINE
                   </span>
 
@@ -1346,11 +1404,16 @@
                   </button>
 
                   <!-- Minimal Slider Dots Indicator -->
-                  <div class="absolute bottom-3 right-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                    <span class="aahar-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                  <div
+                    class="absolute bottom-3 right-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                    <span
+                      class="aahar-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span
+                      class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="aahar-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -1382,10 +1445,8 @@
                 </div>
               </div>
 
-              <div
-                class="p-6 sm:p-8 pt-4 border-t border-gray-100 flex items-center justify-end">
-                <a href="./aahar-vihar-menu.html"
-                  class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
+              <div class="p-6 sm:p-8 pt-4 border-t border-gray-100 flex items-center justify-end">
+                <a href="./aahar-vihar-menu.html" class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
                   <span class="sanctuary-btn-dot" aria-hidden="true"></span>
                   <span class="sanctuary-btn-label-default">VIEW MENU</span>
                   <span class="sanctuary-btn-label-hover">
@@ -1401,7 +1462,8 @@
             <!-- B) RIGHT COLUMN — PANCHVATI RASOI -->
             <div class="sanctuary-white-card flex flex-col justify-between h-full overflow-hidden">
               <div>
-                <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="panchvatiRasoiSlider" data-sanctuary-carousel>
+                <div class="relative w-full h-56 sm:h-72 overflow-hidden bg-black" id="panchvatiRasoiSlider"
+                  data-sanctuary-carousel>
                   <!-- Slide 1 (Active on load) -->
                   <img src="https://ik.imagekit.io/exnzknn2n/DSC00229.JPG" alt="Panchvati Rasoi Dining Hall"
                     class="rasoi-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-100 z-10" />
@@ -1444,10 +1506,14 @@
                   <!-- Minimal Slider Dots Indicator -->
                   <div
                     class="absolute bottom-3 right-3 z-30 pointer-events-auto flex items-center space-x-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                    <span class="rasoi-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
-                    <span class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
-                    <span class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="rasoi-dot slider-dot-btn w-3.5 h-1 rounded-full bg-white transition-all duration-300"></span>
+                    <span
+                      class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
+                    <span
+                      class="rasoi-dot slider-dot-btn w-1.5 h-1 rounded-full bg-white/40 transition-all duration-300"></span>
                   </div>
                 </div>
 
@@ -1468,11 +1534,14 @@
 
                   <!-- Highlight Cards -->
                   <div class="space-y-2.5 pt-1">
-                    <div class="p-3 bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-between">
+                    <div
+                      class="p-3 bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-between">
                       <div>
-                        <h5 class="font-cinzel text-xs sm:text-sm font-bold text-sanctuary-charcoal uppercase">Satvik Thali
+                        <h5 class="font-cinzel text-xs sm:text-sm font-bold text-sanctuary-charcoal uppercase">Satvik
+                          Thali
                           (Lunch / Dinner)</h5>
-                        <p class="text-[11px] text-sanctuary-muted">Seasonal Dal, 2 Sabzi, Phulka, Steamed Rice &amp; Sweet
+                        <p class="text-[11px] text-sanctuary-muted">Seasonal Dal, 2 Sabzi, Phulka, Steamed Rice &amp;
+                          Sweet
                         </p>
                       </div>
                       <div class="text-right flex-shrink-0 ml-3">
@@ -1481,11 +1550,13 @@
                       </div>
                     </div>
 
-                    <div class="p-3 bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-between">
+                    <div
+                      class="p-3 bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-between">
                       <div>
                         <h5 class="font-cinzel text-xs sm:text-sm font-bold text-sanctuary-charcoal uppercase">Morning
                           Breakfast</h5>
-                        <p class="text-[11px] text-sanctuary-muted">Millet Daliya, Herbal Tea, Poha / Idli &amp; Fruits</p>
+                        <p class="text-[11px] text-sanctuary-muted">Millet Daliya, Herbal Tea, Poha / Idli &amp; Fruits
+                        </p>
                       </div>
                       <div class="text-right flex-shrink-0 ml-3">
                         <span class="font-cinzel text-lg font-bold text-sanctuary-gold">₹150</span>
@@ -1496,10 +1567,8 @@
                 </div>
               </div>
 
-              <div
-                class="p-6 sm:p-8 pt-4 border-t border-gray-100 flex items-center justify-end">
-                <a href="./panchvati-pasoee-menu.html"
-                  class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
+              <div class="p-6 sm:p-8 pt-4 border-t border-gray-100 flex items-center justify-end">
+                <a href="./panchvati-pasoee-menu.html" class="sanctuary-interactive-btn w-full sm:w-auto min-h-[44px]">
                   <span class="sanctuary-btn-dot" aria-hidden="true"></span>
                   <span class="sanctuary-btn-label-default">VIEW MENU</span>
                   <span class="sanctuary-btn-label-hover">
@@ -1558,12 +1627,13 @@
           <p class="text-sm sm:text-base font-serif italic text-gray-600 max-w-2xl mx-auto mt-3">
             Authentic Ayurvedic therapies, Kerala Panchakarma, and clinical healing administered by expert physicians.
           </p>
-          <div class="w-16 h-[1.5px] bg-gradient-to-r from-transparent via-sanctuaryGold to-transparent mx-auto mt-4"></div>
+          <div class="w-16 h-[1.5px] bg-gradient-to-r from-transparent via-sanctuaryGold to-transparent mx-auto mt-4">
+          </div>
         </div>
 
         <!-- 3D Coverflow Carousel Wrapper -->
-        <div id="wellnessCoverflow" class="w-full select-none"
-          role="region" aria-roledescription="carousel" aria-label="Integrative Health and Healing">
+        <div id="wellnessCoverflow" class="w-full select-none" role="region" aria-roledescription="carousel"
+          aria-label="Integrative Health and Healing">
           <div class="relative max-w-6xl mx-auto">
             <!-- Ambient Golden Aura behind Center Card -->
             <div aria-hidden="true"
@@ -1643,7 +1713,9 @@
             class="relative w-full overflow-x-auto no-scrollbar pr-stage-scroll py-6 px-6 sm:px-10 snap-x snap-mandatory scroll-smooth">
             <div class="relative inline-flex items-start min-w-max mx-auto pt-4">
               <!-- Continuous Golden Brass Rod spanning edge-to-edge above all 6 frames -->
-              <div aria-hidden="true" class="pr-rail absolute top-4 left-0 right-0 w-full h-[6px] rounded-full z-20 pointer-events-none"></div>
+              <div aria-hidden="true"
+                class="pr-rail absolute top-4 left-0 right-0 w-full h-[6px] rounded-full z-20 pointer-events-none">
+              </div>
 
               <!-- Hanging Frames Track -->
               <div id="prTrack" class="relative flex items-start gap-6 sm:gap-8">
@@ -1665,7 +1737,9 @@
             <span class="sanctuary-btn-label-default">EXPLORE CAMPUS STAY</span>
             <span class="sanctuary-btn-label-hover">
               <span>EXPLORE CAMPUS STAY</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+              </svg>
             </span>
           </a>
         </div>
@@ -1706,7 +1780,8 @@
 
 
       <!-- ================= SANCTUARY LUXURY FOOTER ================= -->
-      <footer class="bg-sanctuary-charcoal text-white/70 py-12 sm:py-16 text-xs mt-12 sm:mt-16 border-t border-sanctuary-gold/20">
+      <footer
+        class="bg-sanctuary-charcoal text-white/70 py-12 sm:py-16 text-xs mt-12 sm:mt-16 border-t border-sanctuary-gold/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
 
@@ -1717,7 +1792,8 @@
                   class="w-10 h-10 object-contain rounded-sm border border-sanctuary-gold/40 p-0.5 bg-black" />
                 <div>
                   <span class="font-cinzel text-sm font-bold text-white tracking-widest block">AROGYADHAM</span>
-                  <span class="text-[10px] text-sanctuary-gold-light uppercase tracking-wider block">SWASTHYA KUTIR</span>
+                  <span class="text-[10px] text-sanctuary-gold-light uppercase tracking-wider block">SWASTHYA
+                    KUTIR</span>
                 </div>
               </div>
               <p class="text-xs text-white/70 leading-relaxed">
@@ -1761,12 +1837,14 @@
                 <p class="flex items-center gap-2">
                   <i data-lucide="phone" class="w-3.5 h-3.5 text-sanctuary-gold"></i>
                   <a href="tel:+916261062326"
-                    class="text-sanctuary-gold-light hover:text-sanctuaryGold hover:underline font-semibold tracking-wide transition-colors">+91 62610 62326</a>
+                    class="text-sanctuary-gold-light hover:text-sanctuaryGold hover:underline font-semibold tracking-wide transition-colors">+91
+                    62610 62326</a>
                 </p>
                 <p class="flex items-center gap-2">
                   <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sanctuary-gold"></i>
                   <a href="tel:+918602801682"
-                    class="text-sanctuary-gold-light hover:text-sanctuaryGold hover:underline font-semibold tracking-wide transition-colors">+91 86028 01682</a>
+                    class="text-sanctuary-gold-light hover:text-sanctuaryGold hover:underline font-semibold tracking-wide transition-colors">+91
+                    86028 01682</a>
                 </p>
                 <p class="flex items-center gap-2">
                   <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
@@ -1781,7 +1859,8 @@
                 </p>
               </div>
               <div class="pt-2">
-                <a data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+                <a data-booking-link
+                  href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
                   target="_blank" rel="noopener noreferrer"
                   onclick="if(typeof gtag==='function'){gtag('event', 'click_book_stay', {'event_category': 'CTA'});}"
                   class="btn-sanctuary-primary inline-flex items-center justify-center min-h-[44px] py-2.5 px-5 text-[10px] uppercase font-bold tracking-wider cursor-pointer w-full sm:w-auto">
@@ -1880,13 +1959,16 @@
       class="modal-card w-full max-w-2xl bg-white border border-sanctuary-border shadow-2xl overflow-hidden text-sanctuary-charcoal max-h-[90dvh] flex flex-col">
 
       <!-- Drawer Header -->
-      <div class="bg-sanctuary-cream p-4 sm:p-5 border-b border-sanctuary-border flex items-center justify-between flex-shrink-0">
+      <div
+        class="bg-sanctuary-cream p-4 sm:p-5 border-b border-sanctuary-border flex items-center justify-between flex-shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 border border-sanctuary-gold flex items-center justify-center text-sanctuary-gold shrink-0">
+          <div
+            class="w-8 h-8 border border-sanctuary-gold flex items-center justify-center text-sanctuary-gold shrink-0">
             <i data-lucide="crown" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="font-cinzel text-base font-bold text-sanctuary-charcoal tracking-wider">Book A Stay • Arogyadham</h3>
+            <h3 class="font-cinzel text-base font-bold text-sanctuary-charcoal tracking-wider">Book A Stay • Arogyadham
+            </h3>
             <p class="text-[11px] text-sanctuary-muted">Arogyadham Parisar, Chitrakoot, Satna (M.P.) 485334</p>
           </div>
         </div>
@@ -1915,7 +1997,8 @@
 
         <!-- Accommodation Selection Dropdown -->
         <div class="space-y-1.5">
-          <label class="block text-xs font-bold uppercase tracking-wider text-sanctuary-charcoal">Select Category</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-sanctuary-charcoal">Select
+            Category</label>
           <select id="drawer-room-select"
             class="w-full min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal focus:border-sanctuary-gold focus:outline-none font-semibold">
             <optgroup label="The 4 Main Pillars">
@@ -1940,7 +2023,8 @@
         <!-- Room Summary Pill -->
         <div class="p-4 bg-sanctuary-ivory border border-sanctuary-border flex items-center justify-between">
           <div>
-            <span class="text-[10px] uppercase font-bold tracking-wider text-sanctuary-muted block">Selected Sanctuary</span>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-sanctuary-muted block">Selected
+              Sanctuary</span>
             <div id="drawer-kutir-name" class="font-cinzel text-base font-bold text-sanctuary-charcoal">
               Mandakini Royal Suite
             </div>
@@ -1975,7 +2059,8 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-sanctuary-charcoal block">Primary Guest
               Information</span>
-            <span class="text-[10px] text-sanctuary-gold font-semibold uppercase tracking-wider text-right">Auto-filled from Verified
+            <span class="text-[10px] text-sanctuary-gold font-semibold uppercase tracking-wider text-right">Auto-filled
+              from Verified
               Account</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1992,7 +2077,8 @@
         <div class="flex items-center gap-2">
           <input type="text" id="drawer-promo-code" placeholder="Promo Code (Use 'SANCTUARY10')"
             class="flex-1 min-h-[44px] bg-white border border-sanctuary-border p-2.5 text-base sm:text-xs text-sanctuary-charcoal uppercase tracking-wider focus:border-sanctuary-gold focus:outline-none">
-          <button type="button" id="drawer-apply-promo" class="btn-sanctuary-outline-dark min-h-[44px] py-2.5 px-4 text-[10px]">
+          <button type="button" id="drawer-apply-promo"
+            class="btn-sanctuary-outline-dark min-h-[44px] py-2.5 px-4 text-[10px]">
             Apply
           </button>
         </div>
@@ -2012,7 +2098,8 @@
             <span id="drawer-calc-tax-label">GST (12% Hospitality Tax):</span>
             <span id="drawer-calc-tax" class="text-sanctuary-charcoal font-semibold">₹1,440</span>
           </div>
-          <div class="pt-2 border-t border-sanctuary-border flex justify-between font-bold text-sm text-sanctuary-charcoal">
+          <div
+            class="pt-2 border-t border-sanctuary-border flex justify-between font-bold text-sm text-sanctuary-charcoal">
             <span>Total Payable Amount:</span>
             <span id="drawer-calc-total" class="font-cinzel text-base text-sanctuary-gold font-bold">₹13,440</span>
           </div>
@@ -2049,13 +2136,15 @@
             Gastronomy</span>
           <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-sanctuary-charcoal">AAHAR-VIHAR AUTHENTIC MENU</h3>
         </div>
-        <button onclick="closeMenuModal()" aria-label="Close Menu Modal" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
+        <button onclick="closeMenuModal()" aria-label="Close Menu Modal"
+          class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-6 h-6"></i>
         </button>
       </div>
 
       <!-- Top Statutory Notice -->
-      <div class="mb-5 p-3.5 bg-sanctuary-ivory border border-sanctuary-gold/50 flex items-center gap-3 text-xs text-sanctuary-charcoal">
+      <div
+        class="mb-5 p-3.5 bg-sanctuary-ivory border border-sanctuary-gold/50 flex items-center gap-3 text-xs text-sanctuary-charcoal">
         <i data-lucide="info" class="w-4 h-4 text-sanctuary-gold flex-shrink-0"></i>
         <span><strong>Statutory Notice:</strong> Government taxes extra as applicable (+5% GST on all food & beverages).
           Kindly inform for any dietary restrictions or allergens.</span>
@@ -2090,9 +2179,11 @@
       <div
         class="mb-6 p-4 bg-sanctuary-ivory border border-sanctuary-gold/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
         <div>
-          <h5 class="font-cinzel text-xs font-bold uppercase text-sanctuary-charcoal">Interactive Bill & 5% GST Estimator
+          <h5 class="font-cinzel text-xs font-bold uppercase text-sanctuary-charcoal">Interactive Bill & 5% GST
+            Estimator
             Active</h5>
-          <p class="text-[11px] text-sanctuary-muted">You can customize, add dishes, and calculate live 5% GST bills in our
+          <p class="text-[11px] text-sanctuary-muted">You can customize, add dishes, and calculate live 5% GST bills in
+            our
             live dining explorer.</p>
         </div>
         <button
@@ -2111,7 +2202,8 @@
             <h4 class="font-cinzel text-xs font-bold text-sanctuary-gold uppercase tracking-wider">Tab 1: Breakfast</h4>
             <span class="text-[10px] text-sanctuary-muted">25 Dishes</span>
           </div>
-          <p class="text-[11px] text-sanctuary-muted">Puri Bhaji (₹165), Parathas (₹55 - ₹89), Idli Sambar (₹165), Dosas (₹165
+          <p class="text-[11px] text-sanctuary-muted">Puri Bhaji (₹165), Parathas (₹55 - ₹89), Idli Sambar (₹165), Dosas
+            (₹165
             - ₹209), Indori Poha (₹109), Fresh Fruit Platter (₹199), Veg Club Sandwich (₹189).</p>
           <span class="text-[10px] text-sanctuary-gold font-medium block">+5% GST applicable on all items</span>
         </div>
@@ -2119,11 +2211,13 @@
         <!-- Tab 2 Highlights -->
         <div class="border border-sanctuary-border p-4 bg-sanctuary-ivory/30 space-y-2">
           <div class="flex items-center justify-between border-b border-sanctuary-border pb-1">
-            <h4 class="font-cinzel text-xs font-bold text-sanctuary-gold uppercase tracking-wider">Tab 2: Starters & Soups
+            <h4 class="font-cinzel text-xs font-bold text-sanctuary-gold uppercase tracking-wider">Tab 2: Starters &
+              Soups
             </h4>
             <span class="text-[10px] text-sanctuary-muted">26 Dishes</span>
           </div>
-          <p class="text-[11px] text-sanctuary-muted">Hara Bhara Kebab (₹219), Dahi Ke Kebab (₹275), Paneer Tikka (₹275),
+          <p class="text-[11px] text-sanctuary-muted">Hara Bhara Kebab (₹219), Dahi Ke Kebab (₹275), Paneer Tikka
+            (₹275),
             Soups (₹165), Mix Millet Soup (₹189), Pizzas (₹219 - ₹265), Chinese Sizzler (₹439).</p>
           <span class="text-[10px] text-sanctuary-gold font-medium block">+5% GST applicable on all items</span>
         </div>
@@ -2131,10 +2225,12 @@
         <!-- Tab 3 Highlights -->
         <div class="border border-sanctuary-border p-4 bg-sanctuary-ivory/30 space-y-2">
           <div class="flex items-center justify-between border-b border-sanctuary-border pb-1">
-            <h4 class="font-cinzel text-xs font-bold text-sanctuary-gold uppercase tracking-wider">Tab 3: Main Course</h4>
+            <h4 class="font-cinzel text-xs font-bold text-sanctuary-gold uppercase tracking-wider">Tab 3: Main Course
+            </h4>
             <span class="text-[10px] text-sanctuary-muted">55 Dishes</span>
           </div>
-          <p class="text-[11px] text-sanctuary-muted">Paneer Gravies (₹329), Mix Millet Khichdi (₹385), Dal Makhani (₹229),
+          <p class="text-[11px] text-sanctuary-muted">Paneer Gravies (₹329), Mix Millet Khichdi (₹385), Dal Makhani
+            (₹229),
             Chinese Mains (₹219 - ₹385), Millet/Makka Rotis (₹55), Subz Dum Biryani (₹385).</p>
           <span class="text-[10px] text-sanctuary-gold font-medium block">+5% GST applicable on all items</span>
         </div>
@@ -2142,7 +2238,8 @@
         <!-- Tab 4 Highlights -->
         <div class="border border-sanctuary-border p-4 bg-sanctuary-ivory/30 space-y-2">
           <div class="flex items-center justify-between border-b border-sanctuary-border pb-1">
-            <h4 class="font-cinzel text-xs font-bold text-sanctuary-gold uppercase tracking-wider">Tab 4: Desserts & Beverages
+            <h4 class="font-cinzel text-xs font-bold text-sanctuary-gold uppercase tracking-wider">Tab 4: Desserts &
+              Beverages
             </h4>
             <span class="text-[10px] text-sanctuary-muted">23 Dishes</span>
           </div>
@@ -2154,7 +2251,8 @@
       </div>
 
       <!-- Bottom Notice -->
-      <div class="mt-5 p-3 bg-sanctuary-ivory border border-sanctuary-gold/40 text-[11px] text-sanctuary-charcoal text-center">
+      <div
+        class="mt-5 p-3 bg-sanctuary-ivory border border-sanctuary-gold/40 text-[11px] text-sanctuary-charcoal text-center">
         Government taxes extra as applicable (+5% GST on all food & beverages). Kindly inform for any dietary
         restrictions or allergens.
       </div>
@@ -2179,16 +2277,20 @@
   <div id="facility-modal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
-    <div class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
+    <div
+      class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-3 mb-4">
-        <h3 id="facility-modal-title" class="font-cinzel text-lg font-bold text-sanctuary-charcoal">Facility Details</h3>
-        <button onclick="closeFacilityModal()" aria-label="Close Facility Details" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
+        <h3 id="facility-modal-title" class="font-cinzel text-lg font-bold text-sanctuary-charcoal">Facility Details
+        </h3>
+        <button onclick="closeFacilityModal()" aria-label="Close Facility Details"
+          class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <p id="facility-modal-body" class="text-xs sm:text-sm text-sanctuary-body leading-relaxed mb-6"></p>
       <div class="flex gap-3">
-        <a href="tel:+916261062326" class="flex-1 min-h-[44px] flex items-center justify-center btn-sanctuary-outline-dark py-2.5 text-[10px] text-center">
+        <a href="tel:+916261062326"
+          class="flex-1 min-h-[44px] flex items-center justify-center btn-sanctuary-outline-dark py-2.5 text-[10px] text-center">
           Inquire Now
         </a>
         <button onclick="closeFacilityModal()" class="flex-1 min-h-[44px] btn-sanctuary-primary py-2.5 text-[10px]">
@@ -2216,9 +2318,11 @@
           class="w-12 h-12 border-2 border-sanctuary-gold text-sanctuary-gold mx-auto flex items-center justify-center mb-3 shadow-sm bg-white">
           <i data-lucide="crown" class="w-6 h-6"></i>
         </div>
-        <h3 id="auth-modal-title" class="font-cinzel text-base sm:text-lg font-bold text-sanctuary-charcoal tracking-wider">
+        <h3 id="auth-modal-title"
+          class="font-cinzel text-base sm:text-lg font-bold text-sanctuary-charcoal tracking-wider">
           Sign In with Google to Proceed to Reservation Desk</h3>
-        <p class="text-[10px] sm:text-[11px] text-sanctuary-muted uppercase tracking-widest mt-1">Arogyadham Swasthya Kutir,
+        <p class="text-[10px] sm:text-[11px] text-sanctuary-muted uppercase tracking-widest mt-1">Arogyadham Swasthya
+          Kutir,
           Chitrakoot</p>
       </div>
 
@@ -2262,7 +2366,8 @@
               <path fill="#EA4335"
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
             </svg>
-            <span class="group-hover:text-sanctuary-gold transition-colors tracking-[0.14em]">Continue with Google</span>
+            <span class="group-hover:text-sanctuary-gold transition-colors tracking-[0.14em]">Continue with
+              Google</span>
           </button>
         </div>
 
@@ -2296,7 +2401,8 @@
             <p class="text-[11px] text-sanctuary-muted">Arogyadham Swasthya Kutir, Chitrakoot</p>
           </div>
         </div>
-        <button onclick="closeMyBookingsModal()" aria-label="Close Reservations" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
+        <button onclick="closeMyBookingsModal()" aria-label="Close Reservations"
+          class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2313,10 +2419,12 @@
           <i data-lucide="bed" class="w-6 h-6"></i>
         </div>
         <h4 class="font-cinzel text-base font-bold text-sanctuary-charcoal">No Active Bookings Yet</h4>
-        <p class="text-xs text-sanctuary-muted max-w-sm mx-auto">You have not reserved any Kutirs or Dining experiences yet.
+        <p class="text-xs text-sanctuary-muted max-w-sm mx-auto">You have not reserved any Kutirs or Dining experiences
+          yet.
           Discover our serene sanctuary suites in Chitrakoot.</p>
         <div class="pt-2">
-          <button onclick="closeMyBookingsModal(); navigateToHomeRooms();" class="btn-sanctuary-primary py-2.5 px-6 text-xs">
+          <button onclick="closeMyBookingsModal(); navigateToHomeRooms();"
+            class="btn-sanctuary-primary py-2.5 px-6 text-xs">
             Explore Rooms & Suites
           </button>
         </div>
@@ -2334,10 +2442,12 @@
   <div id="profile-modal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
-    <div class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
+    <div
+      class="modal-card w-full max-w-md bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-4 mb-5">
         <h3 class="font-cinzel text-lg font-bold text-sanctuary-charcoal">Guest Member Profile</h3>
-        <button onclick="closeUserProfileModal()" aria-label="Close Profile" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
+        <button onclick="closeUserProfileModal()" aria-label="Close Profile"
+          class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2396,13 +2506,15 @@
   <div id="saved-kutirs-modal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden"
     style="display: none;">
-    <div class="modal-card w-full max-w-lg bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
+    <div
+      class="modal-card w-full max-w-lg bg-white border-2 border-sanctuary-gold shadow-2xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-sanctuary-charcoal">
       <div class="flex items-center justify-between border-b border-sanctuary-border pb-4 mb-5">
         <div class="flex items-center gap-2.5">
           <i data-lucide="bookmark" class="w-5 h-5 text-sanctuary-gold"></i>
           <h3 class="font-cinzel text-lg font-bold text-sanctuary-charcoal">Saved Sanctuary Kutirs</h3>
         </div>
-        <button onclick="closeSavedKutirsModal()" aria-label="Close Saved Kutirs" class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
+        <button onclick="closeSavedKutirsModal()" aria-label="Close Saved Kutirs"
+          class="w-10 h-10 flex items-center justify-center text-sanctuary-charcoal hover:text-sanctuary-gold">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2413,9 +2525,9 @@
             <h5 class="font-cinzel font-bold text-sm text-sanctuary-charcoal">Mandakini Royal Suite</h5>
             <p class="text-[11px] text-sanctuary-gold font-semibold">₹12,000 + 12% GST / night</p>
           </div>
-          <a data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
-            target="_blank" rel="noopener noreferrer"
-            onclick="closeSavedKutirsModal();"
+          <a data-booking-link
+            href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+            target="_blank" rel="noopener noreferrer" onclick="closeSavedKutirsModal();"
             class="btn-sanctuary-primary py-1.5 px-3 text-[10px] inline-flex items-center justify-center">
             Book Now
           </a>
@@ -2426,9 +2538,9 @@
             <h5 class="font-cinzel font-bold text-sm text-sanctuary-charcoal">Paishwani Heritage Suite</h5>
             <p class="text-[11px] text-sanctuary-gold font-semibold">₹10,000 + 12% GST / night</p>
           </div>
-          <a data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
-            target="_blank" rel="noopener noreferrer"
-            onclick="closeSavedKutirsModal();"
+          <a data-booking-link
+            href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+            target="_blank" rel="noopener noreferrer" onclick="closeSavedKutirsModal();"
             class="btn-sanctuary-primary py-1.5 px-3 text-[10px] inline-flex items-center justify-center">
             Book Now
           </a>
@@ -2439,9 +2551,9 @@
             <h5 class="font-cinzel font-bold text-sm text-sanctuary-charcoal">Vaidehi Suite</h5>
             <p class="text-[11px] text-sanctuary-gold font-semibold">₹8,000 + 12% GST / night</p>
           </div>
-          <a data-booking-link href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
-            target="_blank" rel="noopener noreferrer"
-            onclick="closeSavedKutirsModal();"
+          <a data-booking-link
+            href="https://www.secure-booking-engine.com/accounts/5FRTSy24dVUoVvTgOxzepQ/properties/dj4o_lnAFLYGGBPj3sbRrw/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/rkZjvZ5TZNfoZ2bkMkp6mg/#!/rooms"
+            target="_blank" rel="noopener noreferrer" onclick="closeSavedKutirsModal();"
             class="btn-sanctuary-primary py-1.5 px-3 text-[10px] inline-flex items-center justify-center">
             Book Now
           </a>
@@ -2472,8 +2584,8 @@
     <div id="prModalDialog"
       class="relative z-10 grid w-full max-w-4xl max-h-[90dvh] overflow-y-auto items-center gap-6 sm:gap-8 md:grid-cols-2 bg-[#FAF8F5] p-5 sm:p-10 rounded-sm shadow-2xl border border-sanctuaryGold/30 transition-all duration-300 transform opacity-0 scale-95">
       <!-- Left: 3D Flippable Frame -->
-      <div class="pr-flip-scene w-full max-w-[440px] h-[290px] sm:h-[310px] mx-auto cursor-pointer" style="aspect-ratio: 16 / 11;" id="prFlipScene"
-        title="Click frame to flip Front / Back">
+      <div class="pr-flip-scene w-full max-w-[440px] h-[290px] sm:h-[310px] mx-auto cursor-pointer"
+        style="aspect-ratio: 16 / 11;" id="prFlipScene" title="Click frame to flip Front / Back">
         <div id="prFlipCard" class="pr-flip-card relative w-full h-full">
           <!-- Front Face -->
           <div id="prModalFront" class="pr-face absolute inset-0 bg-white overflow-hidden shadow-xl"></div>
@@ -2580,10 +2692,10 @@
         },
         {
           src: "https://ik.imagekit.io/exnzknn2n/1797596349744.png?updatedAt=1797596433395",
-          alt: "In-House Pharmacy Ayurvedic Rasshala",
+          alt: "Rasashala Ayurvedic Rasshala",
           category: "CLASSICAL FORMULATIONS • AYURVEDIC RASSHALA",
-          title: "In-House Pharmacy",
-          subtitle: "Authentic in-house pharmacy formulating classical Ayurvedic medicines, herbal decoctions, and wellness preparations from farm-harvested herbs.",
+          title: "Rasashala",
+          subtitle: "Authentic Rasashala formulating classical Ayurvedic medicines, herbal decoctions, and wellness preparations from farm-harvested herbs.",
           highlights: [
             "Classical Ayurvedic Formulations & Rasashala",
             "Fresh Farm-Harvested Medicinal Herbs",
@@ -2805,7 +2917,7 @@
       frame.addEventListener("pointerdown", (e) => {
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
         if (e.pointerType !== "touch") {
-          try { frame.setPointerCapture(e.pointerId); } catch (_) {}
+          try { frame.setPointerCapture(e.pointerId); } catch (_) { }
         }
         target = pos;
         drag = { id: e.pointerId, pointerType: e.pointerType, x: e.clientX, y: e.clientY, startPos: pos, v: 0, t: performance.now(), moved: 0, captured: e.pointerType !== "touch" };
@@ -2825,7 +2937,7 @@
             return;
           }
           if (Math.abs(dx) > 8) {
-            try { frame.setPointerCapture(e.pointerId); } catch (_) {}
+            try { frame.setPointerCapture(e.pointerId); } catch (_) { }
             drag.captured = true;
           } else {
             return;
@@ -3585,7 +3697,7 @@
         let alreadyAccepted = false;
         try {
           alreadyAccepted = localStorage.getItem(STORAGE_KEY) === 'true';
-        } catch (e) {}
+        } catch (e) { }
 
         if (alreadyAccepted) {
           modal.style.display = 'none';
@@ -3606,7 +3718,7 @@
           // Persist acceptance permanently across refreshes and future visits
           try {
             localStorage.setItem(STORAGE_KEY, 'true');
-          } catch (e) {}
+          } catch (e) { }
 
           modal.classList.add('opacity-0', 'pointer-events-none');
           document.body.style.overflow = '';
