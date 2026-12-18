@@ -130,14 +130,16 @@
       max-width: 100%;
     }
 
-    /* Wellness 3D Coverflow Stage */
+    /* Wellness 3D Coverflow Stage (Landscape Framing) */
     #wellnessCoverflow {
-      --cf-card: clamp(220px, 68vw, 300px);
+      --cf-card: clamp(240px, 72vw, 340px);
+      --cf-height: calc(var(--cf-card) * 0.75);
     }
 
     @media (min-width: 640px) {
       #wellnessCoverflow {
-        --cf-card: clamp(240px, 28vw, 310px);
+        --cf-card: clamp(290px, 34vw, 400px);
+        --cf-height: calc(var(--cf-card) * 0.625);
       }
     }
 
@@ -157,7 +159,7 @@
     }
 
     .cf-track {
-      height: var(--cf-card);
+      height: var(--cf-height);
       transform-style: preserve-3d;
     }
 
@@ -2517,7 +2519,7 @@
           ]
         },
         {
-          src: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=800&h=800&fit=crop&q=80",
+          src: "https://ik.imagekit.io/exnzknn2n/Personalized-Panchakarma-Treatment.png",
           alt: "Panchakarma Wellness Therapies",
           category: "Natural Detoxification",
           title: "Panchakarma",
@@ -2539,7 +2541,7 @@
           ]
         },
         {
-          src: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=800&fit=crop&q=80",
+          src: "https://ik.imagekit.io/exnzknn2n/advanced%20physiotherapy%20physical%20therapy%20pune.jpg",
           alt: "Physiotherapy Centre Rehabilitation",
           category: "Mobility Therapy",
           title: "Physiotherapy Centre",
@@ -2618,13 +2620,13 @@
       let selected = 0;
       let drag = null;
 
-      // Build Cards & Dots
+      // Build Cards & Dots (Landscape Frame)
       const cardEls = SLIDES.map((slide, index) => {
         const card = document.createElement("div");
-        card.className = "cf-card absolute aspect-square overflow-hidden rounded-2xl bg-gray-900 shadow-2xl border border-sanctuaryGold/30 cursor-pointer";
+        card.className = "cf-card absolute aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-sm bg-gray-900 shadow-2xl border border-sanctuaryGold/30 cursor-pointer";
         card.setAttribute("role", "group");
         card.setAttribute("aria-label", `${index + 1} of ${count}`);
-        card.innerHTML = `<img src="${slide.src}" alt="${slide.alt}" draggable="false" class="h-full w-full select-none object-cover pointer-events-none" />`;
+        card.innerHTML = `<img src="${slide.src}" alt="${slide.alt}" draggable="false" class="w-full h-full object-cover object-center transition-all duration-500 select-none pointer-events-none" />`;
         card.addEventListener("click", () => {
           if (!drag || Math.abs(drag.moved) < 6) goTo(index);
         });
